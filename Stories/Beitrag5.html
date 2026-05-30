@@ -1,0 +1,1092 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+  <!-- =========================================================
+       EINZELBEITRAG / IRKA-FIRKA STORIES
+       Datei: Stories/Beitrag5.html
+       ========================================================= -->
+
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+  <title>Nicht nur eine Frage der Chemie | Irka-Firka Stories</title>
+  <meta name="description" content="Nicht nur eine Frage der Chemie: Die besondere Verbindung zwischen Mensch und Hund aus wissenschaftlicher Sicht.">
+
+  <link rel="icon" type="image/png" href="../images/favicon.png">
+
+  <meta name="robots" content="noindex,nofollow,noarchive,nosnippet">
+  <meta name="googlebot" content="noindex,nofollow">
+
+  <link rel="stylesheet" href="../assets/fonts/inter/inter.css">
+  <link rel="stylesheet" href="../assets/css/site-shared.css">
+
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+:root{--bg:#17110e;--text:#fff7ef;--muted:#c6b6a8;--accent:#e2c39a;--accent-dark:#b98d62}
+html{scroll-behavior:smooth}
+body{
+  font-family:'Inter',sans-serif;
+  background:linear-gradient(180deg,#3a2a20 0%,#302219 18%,#251a14 42%,#1a120f 72%,#0f0b09 100%);
+  color:var(--text);line-height:1.8;overflow-x:hidden;-webkit-font-smoothing:antialiased
+}
+@media(min-width:921px){body{background:linear-gradient(180deg,#463125 0%,#3a291f 16%,#2b1f18 38%,#1c1410 70%,#0f0b09 100%)}}
+img{max-width:100%;display:block}
+a{color:inherit;text-decoration:none}
+a:focus-visible,button:focus-visible,textarea:focus-visible,input:focus-visible{outline:2px solid var(--accent);outline-offset:4px}
+.container{width:min(1120px,92%);margin:auto}
+
+/* HEADER */
+header{position:fixed;top:18px;left:0;width:100%;padding:0 18px;z-index:1000}
+.header-inner{
+  width:min(1160px,96%);margin:auto;display:flex;justify-content:space-between;align-items:center;gap:22px;
+  padding:7px 22px;border-radius:999px;background:linear-gradient(135deg,rgba(255,255,255,.07),rgba(255,255,255,.015));
+  backdrop-filter:blur(30px);-webkit-backdrop-filter:blur(30px);border:1px solid rgba(255,255,255,.055);
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.07),0 12px 30px rgba(0,0,0,.14)
+}
+.logo{display:flex;align-items:center;justify-content:flex-start;flex:1 1 auto;min-width:0;overflow:hidden}
+.logo img{width:631px;max-width:24vw;max-height:66px;height:auto;object-fit:contain;object-position:left center;transform:translateY(1px);filter:none}
+.nav{display:flex;gap:18px;align-items:center;margin-left:auto;flex-shrink:0}
+.nav a{font-size:.78rem;letter-spacing:.075em;color:var(--muted);transition:.3s ease;position:relative;white-space:nowrap}
+.nav a:hover,.nav a.active{color:var(--text)}
+.nav a::after{content:"";position:absolute;left:0;bottom:-6px;width:0;height:1px;background:var(--accent);transition:.3s ease}
+.nav a:hover::after,.nav a.active::after{width:100%}
+.lang{display:flex;gap:8px;flex-shrink:0}
+.lang button{border:none;background:rgba(255,255,255,.08);color:var(--text);padding:8px 12px;border-radius:999px;font-size:.74rem;letter-spacing:.08em;cursor:pointer;transition:.3s ease}
+.lang button.active,.lang button:hover{background:var(--accent);color:#17110e}
+
+/* ARTIKEL */
+.glass{background:linear-gradient(145deg,rgba(255,255,255,.09),rgba(255,255,255,.03));border:1px solid rgba(255,255,255,.1);backdrop-filter:blur(24px);-webkit-backdrop-filter:blur(24px);box-shadow:inset 0 1px 0 rgba(255,255,255,.08),0 30px 80px rgba(0,0,0,.22)}
+.button,.secondary-button{display:inline-flex;align-items:center;justify-content:center;gap:12px;padding:17px 34px;border-radius:999px;font-weight:800;transition:.3s ease}
+.button{background:linear-gradient(180deg,var(--accent),var(--accent-dark));color:#17110e}
+.button:hover{transform:translateY(-5px) scale(1.03);box-shadow:0 18px 40px rgba(185,141,98,.35)}
+.secondary-button{padding:17px 28px;background:rgba(255,255,255,.055);border:1px solid rgba(255,255,255,.08);color:var(--muted)}
+.secondary-button:hover{color:var(--text);border-color:rgba(226,195,154,.32);transform:translateY(-4px)}
+.article-section{padding:160px 0 90px}
+.article-shell{max-width:920px;padding:52px;border-radius:44px;margin:auto;overflow:hidden;isolation:isolate;clip-path:inset(0 round 44px)}
+.article-headline-row{display:flex;align-items:center;justify-content:space-between;gap:24px;margin-bottom:14px}
+.article-date{display:block;color:var(--muted);font-size:.78rem;letter-spacing:.12em;text-transform:uppercase;white-space:nowrap}
+h1{font-size:clamp(2.45rem,6vw,4.65rem);line-height:.95;letter-spacing:0;color:var(--text);text-shadow:0 18px 32px rgba(0,0,0,.38);margin-bottom:30px}
+.article-intro{color:var(--muted);font-size:1.16rem;line-height:1.95;max-width:760px;margin-bottom:38px}
+
+.article-image{
+  margin:8px 0 42px;
+  border-radius:32px;
+  overflow:hidden;
+  border:1px solid rgba(255,255,255,.08);
+  box-shadow:0 24px 60px rgba(0,0,0,.28);
+  background:rgba(23,17,14,0.34);
+}
+.article-image img{
+  width:100%;
+  height:auto;
+  object-fit:cover;
+  border-radius:0;
+}
+.article-image.infographic img{
+  width:100%;
+  height:auto;
+  object-fit:contain;
+  object-position:center center;
+  background:#f1eadf;
+}
+.article-caption{
+  display:block;
+  padding:14px 18px 16px;
+  color:#ead4b8;
+  font-size:.9rem;
+  line-height:1.65;
+  font-style:italic;
+  text-align:center;
+  background:rgba(23,17,14,0.42);
+}
+.article-image.float-left,.article-image.float-right{width:min(44%,380px);margin-top:8px;margin-bottom:28px}
+.article-image.float-left{float:left;margin-right:28px}
+.article-image.float-right{float:right;margin-left:28px}
+.article-image.mood-image{max-width:720px;margin-left:auto;margin-right:auto}
+
+.article-content h2{clear:both}
+.article-content::after{content:"";display:block;clear:both}
+.article-content{color:var(--muted);font-size:1.06rem;line-height:1.95}
+.article-content h2{color:var(--text);font-size:clamp(1.7rem,3vw,2.4rem);line-height:1.05;letter-spacing:0;margin:44px 0 18px}
+.article-content p{margin-bottom:24px}
+.article-content ul{margin:0 0 28px 22px}
+.article-content li{margin-bottom:16px}
+.article-content strong{color:var(--text)}
+.article-content a{color:var(--accent);text-decoration:underline;text-decoration-color:rgba(226,195,154,.38);text-underline-offset:4px}
+.article-content a:hover{color:var(--text)}
+
+.article-note{
+  margin:30px 0;
+  padding:14px 16px;
+  border-radius:18px;
+  background:rgba(226,195,154,.032);
+  border:1px solid rgba(226,195,154,.055);
+  color:rgba(234,212,184,.66);
+  font-size:.82rem;
+  line-height:1.65;
+}
+.article-note p{margin-bottom:0}
+
+.article-sources{
+  margin-top:46px;
+  padding-top:24px;
+  border-top:1px solid rgba(226,195,154,.14);
+  color:var(--muted);
+  font-size:.84rem;
+  line-height:1.72;
+}
+.article-sources h2{
+  font-size:1.15rem;
+  line-height:1.25;
+  margin:24px 0 14px;
+  color:#ead4b8;
+  text-shadow:none;
+}
+.article-sources h2:first-child{margin-top:0}
+.article-sources ul{margin:0 0 0 18px}
+.article-sources li{margin-bottom:10px}
+
+.article-message{margin:38px 0 0;padding:28px 0 0;border-top:1px solid rgba(226,195,154,.1);display:flex;align-items:center;justify-content:space-between;gap:18px;flex-wrap:wrap;color:var(--muted);font-size:.98rem;line-height:1.7}
+.article-message p{margin:0}
+.article-message .secondary-button{width:auto;padding:12px 22px;font-size:.92rem}
+.article-nav{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;margin-top:28px;padding-top:28px;border-top:1px solid rgba(226,195,154,.14)}
+
+footer{padding:40px 0 60px;text-align:center;color:var(--muted);font-size:.9rem;display:flex;flex-direction:row;flex-wrap:wrap;justify-content:center;gap:8px 12px;align-items:center}
+footer div{flex:0 0 100%}
+footer a:hover{color:var(--accent)}
+.footer-separator{color:rgba(226,195,154,0.72)}
+
+@media(max-width:920px){
+  .article-headline-row{align-items:flex-start;flex-direction:column;gap:8px}
+  .article-image.float-left,.article-image.float-right{float:none;width:100%;margin:8px 0 34px}
+  .article-image.mood-image{max-width:none}
+  .article-caption{padding:14px 18px 18px}
+  .nav{display:none}
+  .logo img{width:347px;max-width:38vw;max-height:49px}
+  .article-section{padding:138px 0 70px}
+  .article-shell{padding:34px;border-radius:34px;clip-path:inset(0 round 34px)}
+  .article-nav{flex-direction:column}
+  .article-nav a,.article-nav span{width:100%}
+}
+@media(max-width:620px){
+  h1{font-size:clamp(2.2rem,12vw,3.35rem)}
+  .button,.secondary-button{width:100%;text-align:center}
+}
+
+/* MOBILE NAVIGATION */
+.mobile-menu-toggle{
+  display:none;width:26px;height:34px;border:none;border-radius:0;background:transparent;color:var(--accent);
+  cursor:pointer;align-items:center;justify-content:center;flex-shrink:0;padding:0;font-size:1.35rem;
+  line-height:1;font-weight:300;letter-spacing:0;transition:0.3s ease
+}
+.mobile-menu-toggle:hover,.mobile-menu-toggle[aria-expanded="true"]{color:var(--text);transform:rotate(45deg)}
+.mobile-nav-scrim{position:fixed;inset:0;z-index:1400;background:rgba(10,7,6,0.34);opacity:0;pointer-events:none;transition:0.28s ease}
+.mobile-nav-panel{
+  position:fixed;left:14px;right:14px;bottom:14px;z-index:1500;padding:18px;border-radius:28px;
+  background:linear-gradient(145deg,rgba(47,34,26,0.82),rgba(18,13,10,0.78));
+  border:1px solid rgba(255,255,255,0.09);box-shadow:0 24px 70px rgba(0,0,0,0.38),inset 0 1px 0 rgba(255,255,255,0.06);
+  backdrop-filter:blur(28px);-webkit-backdrop-filter:blur(28px);transform:translateY(calc(100% + 24px));
+  opacity:0;pointer-events:none;transition:0.34s cubic-bezier(.2,.8,.2,1)
+}
+.mobile-nav-panel.open{transform:translateY(0);opacity:1;pointer-events:auto}
+.mobile-nav-scrim.open{opacity:1;pointer-events:auto}
+.mobile-nav-head{display:flex;align-items:center;justify-content:space-between;gap:16px;padding:2px 2px 12px;color:var(--accent);font-size:0.72rem;letter-spacing:0.18em;text-transform:uppercase}
+.mobile-nav-close{width:36px;height:36px;border:none;border-radius:999px;background:rgba(255,255,255,0.06);color:var(--muted);font-size:1.2rem;line-height:1;cursor:pointer}
+.mobile-nav-links{display:grid}
+.mobile-nav-links a{display:flex;align-items:center;justify-content:space-between;gap:18px;min-height:54px;padding:0 2px;border-top:1px solid rgba(255,255,255,0.075);color:var(--text);font-size:1rem;letter-spacing:0.02em}
+.mobile-nav-links a::after{content:"";width:6px;height:6px;border-top:1px solid var(--accent);border-right:1px solid var(--accent);transform:rotate(45deg);opacity:0.68}
+body.mobile-nav-open{overflow:hidden}
+@media(max-width:920px){
+  .mobile-menu-toggle{display:inline-flex}
+  .header-inner{gap:14px;padding:7px 18px}
+}
+@media(max-width:430px){
+  .header-inner{gap:10px;padding:7px 14px}
+  .logo img{max-width:34vw;max-height:44px}
+  .lang{gap:5px}
+  .lang button{padding:7px 10px}
+}
+@media(max-width:620px){
+  .article-message{justify-content:center;text-align:center;gap:12px}
+  .article-message p{flex:0 0 100%}
+  .article-message .secondary-button{width:auto;min-width:126px;padding:10px 18px;font-size:.86rem}
+}
+</style>
+</head>
+
+<body id="top">
+<a class="skip-link" href="#main-content">Zum Inhalt springen</a>
+
+<header>
+  <div class="header-inner">
+    <a class="logo" href="../index.html" aria-label="Zur Startseite">
+      <img src="../images/irka_firka_logo_gross.png?v=20260521-clean" alt="Irka-Firka Logo" width="1160" height="366">
+    </a>
+
+    <nav class="nav" aria-label="Hauptnavigation">
+      <a href="../index.html#kontakt" id="nav-contact">Gefunden?</a>
+      <a href="../index.html#about" id="nav-about">Über Irka&#8209;Firka</a>
+      <a href="../regeln.html" id="nav-rules">Umgangstipps</a>
+      <a href="../index.html#faq" id="nav-faq">FAQ</a>
+      <a href="../stories.html" id="nav-stories" class="active" aria-current="page">Stories</a>
+      <a href="../index.html#instagram" id="nav-instagram">Instagram</a>
+    </nav>
+
+    <div class="lang">
+      <button class="active" onclick="setLanguage('de')" aria-label="Sprache Deutsch">DE</button>
+      <button onclick="setLanguage('en')" aria-label="Switch to English">EN</button>
+    </div>
+
+    <button class="mobile-menu-toggle" id="mobile-menu-toggle" type="button" aria-label="Navigation öffnen" aria-expanded="false" aria-controls="mobile-nav-panel">+</button>
+  </div>
+</header>
+
+<div class="mobile-nav-scrim" id="mobile-nav-scrim" hidden></div>
+
+<aside class="mobile-nav-panel" id="mobile-nav-panel" aria-hidden="true">
+  <div class="mobile-nav-head">
+    <span id="mobile-nav-title">Navigation</span>
+    <button class="mobile-nav-close" type="button" id="mobile-nav-close" aria-label="Navigation schließen">&times;</button>
+  </div>
+  <nav class="mobile-nav-links" aria-label="Mobile Navigation">
+    <a href="../index.html#kontakt" id="mobile-nav-contact">Gefunden?</a>
+    <a href="../index.html#about" id="mobile-nav-about">Über Irka&#8209;Firka</a>
+    <a href="../regeln.html" id="mobile-nav-rules">Umgangstipps</a>
+    <a href="../index.html#faq" id="mobile-nav-faq">FAQ</a>
+    <a href="../stories.html" id="mobile-nav-stories" aria-current="page">Stories</a>
+    <a href="../index.html#instagram" id="mobile-nav-instagram">Instagram</a>
+  </nav>
+</aside>
+
+<main id="main-content">
+  <section class="article-section">
+    <div class="container">
+      <article class="article-shell glass">
+
+        <div class="article-headline-row">
+          <span class="article-date" id="article-date">24. Mai 2026</span>
+        </div>
+
+        <h1 id="article-title">Nicht nur eine Frage der Chemie</h1>
+
+        <p class="article-intro" id="article-intro">
+          Die spezielle Verbindung von Mensch und Hund.
+        </p>
+
+        <div class="article-content" id="article-content"></div>
+
+        <div class="article-message">
+          <p id="article-message-text">Hast du Gedanken zu diesem Beitrag? Dann schreibe doch eine Nachricht.</p>
+          <a class="secondary-button" href="../nachricht.html?bezug=Nicht%20nur%20eine%20Frage%20der%20Chemie" id="article-message-button">Nachricht</a>
+        </div>
+
+        <div class="article-nav">
+          <a class="secondary-button" href="Beitrag4.html" id="prev-link">Vorheriger Beitrag</a>
+          <a class="button" href="../stories.html" id="back-board">Zur Pinnwand</a>
+          <span></span>
+        </div>
+      </article>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div>© 2026</div>
+  <a href="../impressum.html#impressum" id="footer-imprint">Impressum</a>
+  <span class="footer-separator" aria-hidden="true">·</span>
+  <a href="../impressum.html#datenschutz" id="footer-privacy">Datenschutz</a>
+</footer>
+
+<script>
+const translations = {
+  de:{
+    pageTitle:"Nicht nur eine Frage der Chemie | Irka-Firka Stories",
+
+    navContact:"Gefunden?",
+    navAbout:"Über Irka-Firka",
+    navRules:"Umgangstipps",
+    navFaq:"FAQ",
+    navStories:"Stories",
+    navInstagram:"Instagram",
+
+    date:"24. Mai 2026",
+    title:"Nicht nur eine Frage der Chemie",
+    intro:"Die spezielle Verbindung von Mensch und Hund.",
+
+    articleContent:`
+      <h2>Die Wissenschaft der Zuneigung</h2>
+
+      <p>
+        Die Verbindung zwischen Mensch und Hund gehört zu den außergewöhnlichsten Beziehungen zwischen zwei Arten.
+        Während viele Haustiere eher pragmatische, eigenständige oder distanziertere Beziehungen zu ihren Menschen
+        pflegen, kann das Band zwischen Hund und Mensch in mancher Hinsicht an eine Eltern-Kind-Bindung erinnern.
+      </p>
+
+      <p>
+        Was im Alltag oft als „Zuneigung“, „Treue“ oder schlicht als Liebe zum Hund empfunden wird, lässt sich zumindest
+        teilweise durch wissenschaftliche Befunde, evolutionäre Anpassungen und neurobiologische Prozesse erklären.
+        Der Hund ist also nicht nur ein freundlicher Begleiter mit Fell — er ist auch ein bemerkenswert gut angepasster
+        Sozialpartner des Menschen.
+      </p>
+
+      <h2>Die hormonelle Basis</h2>
+
+      <figure class="article-image infographic">
+        <img src="Stories_Images/beitrag5_oxytocin_diagramm.webp"
+             alt="Grafik zum Oxytocin-Feedback-System zwischen Mensch und Hund"
+             width="1200"
+             height="675"
+             loading="lazy"
+             decoding="async">
+        <figcaption class="article-caption">
+          Blickkontakt, Berührung und vertraute Nähe können das Bindungssystem zwischen Mensch und Hund positiv beeinflussen.
+        </figcaption>
+      </figure>
+
+      <p>
+        Ein besonders faszinierender Aspekt der Mensch-Hund-Bindung ist die biochemische Verbindung zwischen beiden
+        Spezies. Im Zentrum steht dabei Oxytocin, häufig etwas vereinfacht als „Kuschel-“ oder „Bindungshormon“
+        bezeichnet.
+      </p>
+
+      <p>
+        Studien deuten darauf hin, dass intensiver Blickkontakt zwischen Mensch und Hund bei beiden den Oxytocin-Spiegel
+        beeinflussen kann. Ähnliches gilt wahrscheinlich auch für andere Formen positiver Nähe: ruhiges Streicheln,
+        Berührung, gemeinsames Entspannen oder einfach dieses vertraute Nebeneinander, bei dem niemand etwas erklären muss.
+      </p>
+
+      <p>
+        Besonders gut untersucht ist dieser Effekt bei Hunden: Gegenseitiger Blickkontakt zwischen Hund und Mensch kann
+        bei beiden den Oxytocin-Spiegel beeinflussen. Ähnliche hormonelle Reaktionen werden auch bei anderen positiven
+        Mensch-Tier-Interaktionen diskutiert, etwa mit Katzen oder Pferden. Beim Hund scheint dieser Blickkontakt-Kreislauf
+        jedoch besonders ausgeprägt zu sein — vermutlich, weil seine Entwicklung über sehr lange Zeit eng an das Leben mit
+        dem Menschen gekoppelt war.
+      </p>
+
+      <p>
+        Oxytocin spielt auch bei menschlichen Bindungsprozessen eine wichtige Rolle — etwa zwischen Eltern und Kindern
+        oder bei vertrauten sozialen Beziehungen. Bei Hund und Mensch scheint es einen ähnlichen Verstärker-Effekt zu
+        geben: Nähe erzeugt Vertrauen, Vertrauen fördert Zuwendung, und Zuwendung kann wiederum das Bindungssystem
+        aktivieren. Ganz so, als hätte die Evolution hier einen kleinen biochemischen Kreisverkehr eingerichtet.
+      </p>
+
+      <p>
+        Auch beim Thema Stress zeigen viele Untersuchungen positive Effekte. Die Anwesenheit eines vertrauten Hundes,
+        sein ruhiges Atmen, Berührung oder gemeinsames Entspannen können dazu beitragen, das Nervensystem zu beruhigen.
+        Bei manchen Menschen lassen sich dabei günstigere Werte bei Stresshormonen, Puls oder Blutdruck beobachten.
+        Das erklärt, warum ein Hund auf dem Sofa manchmal heilsamer wirkt als jeder gut gemeinte Ratschlag.
+      </p>
+
+      <h2>Der Hund als sicherer Hafen</h2>
+
+      <figure class="article-image float-right">
+        <img src="Stories_Images/beitrag5_sicherer_hafen.webp"
+             alt="Mann und weißer Puli sitzen ruhig am Wasser, von hinten gesehen"
+             width="1200"
+             height="675"
+             loading="lazy"
+             decoding="async">
+        <figcaption class="article-caption">
+          Ein Hund muss oft gar nichts tun. Manchmal reicht es, dass er einfach da ist.
+        </figcaption>
+      </figure>
+
+      <p>
+        Aus psychologischer Sicht lässt sich die Mensch-Hund-Beziehung gut mit Konzepten aus der Bindungstheorie
+        beschreiben. Hunde können für ihre Menschen eine wichtige emotionale Rolle übernehmen — nicht als Ersatz für
+        menschliche Beziehungen, aber als verlässliche, unmittelbare und oft erstaunlich feinfühlige Begleiter.
+      </p>
+
+      <p>
+        In Momenten von Stress, Einsamkeit oder emotionaler Belastung suchen viele Menschen die Nähe ihres Hundes.
+        Der Hund fragt nicht nach Gründen, bewertet nicht und verlangt keine Erklärung. Er ist einfach da. Genau diese
+        urteilsfreie Gegenwart kann entlastend wirken und emotionale Regulation erleichtern.
+      </p>
+
+      <p>
+        Umgekehrt nutzen auch viele Hunde ihren Menschen als Orientierungspunkt. Ist der Mensch in der Nähe, erkunden
+        viele Hunde ihre Umgebung selbstbewusster. Wird etwas unheimlich, suchen sie Blickkontakt, Nähe oder Schutz.
+        Diese Form der wechselseitigen Sicherheit ist ein wichtiger Bestandteil der besonderen Beziehung zwischen Hund
+        und Mensch.
+      </p>
+
+      <p>
+        Hunde wirken außerdem häufig als soziale Türöffner. Menschen in Begleitung eines Hundes werden im öffentlichen
+        Raum häufiger positiv angesprochen. Ein Hund kann Gespräche auslösen, Begegnungen erleichtern und soziale
+        Isolation verringern. Manchmal reicht schon ein wedelnder Schwanz, um aus zwei Fremden zwei Menschen zu machen,
+        die sich kurz unterhalten.
+      </p>
+
+      <h2>Evolution in der Nähe des Menschen</h2>
+
+      <figure class="article-image infographic">
+        <img src="Stories_Images/beitrag5_gemeinsame_geschichte.webp"
+             alt="Grafik zur gemeinsamen Geschichte von Mensch und Hund"
+             width="1200"
+             height="800"
+             loading="lazy"
+             decoding="async">
+        <figcaption class="article-caption">
+          Der Hund entwickelte sich über viele Generationen an der Seite des Menschen zum Partner
+        </figcaption>
+      </figure>
+
+      <p>
+        Ein besonders spannender Punkt ist, dass der Hund nicht einfach „neben“ dem Menschen entstanden ist. Seine
+        Entwicklung fand über sehr lange Zeit in enger Nähe zum Menschen statt. Der Hund ist damit gewissermaßen ein
+        Produkt gemeinsamer Geschichte: nicht vollständig vom Menschen geplant, aber stark durch menschliche Lebensräume,
+        menschliche Auswahl und menschliche Nähe geprägt.
+      </p>
+
+      <p>
+        Der Evolutionsbiologe Brian Hare beschreibt diese Entwicklung als eine Art Selbstdomestikation. Wahrscheinlich
+        hatten jene Tiere einen Vorteil, die weniger scheu waren, menschliche Siedlungen tolerierten, Futterreste nutzten
+        und auf menschliche Signale reagieren konnten. Später verstärkte der Mensch diese Entwicklung gezielter: Hunde,
+        die wachsam, kooperativ, führbar oder besonders sozial waren, wurden eher geduldet, versorgt und weitervermehrt.
+      </p>
+
+      <p>
+        Dadurch entstand eine Form evolutionärer Abstimmung zwischen zwei Spezies. Der Mensch wurde für den Hund zu einem
+        zentralen Teil seiner Umwelt — und der Hund wurde für den Menschen zu einem besonders anpassungsfähigen Partner.
+        Man könnte sagen: Hunde wurden im Laufe ihrer Entwicklung immer besser darin, Menschen zu verstehen, weil genau
+        das für sie überlebenswichtig und vorteilhaft war.
+      </p>
+
+      <p>
+        Diese enge gemeinsame Geschichte erklärt, warum Hunde heute so fein auf menschliche Gesten, Stimmen, Stimmungen
+        und Routinen reagieren. Sie sind keine kleinen Menschen und auch keine zahmen Wölfe im Wohnzimmer. Sie sind eine
+        eigene, durch das Zusammenleben mit dem Menschen geformte Art — spezialisiert auf soziale Nähe, Kooperation und
+        Beobachtung.
+      </p>
+
+      <h2>Hunde als Spezialisten für den Menschen</h2>
+
+      <figure class="article-image float-left">
+        <img src="Stories_Images/beitrag5_hunde_lesen_menschen.webp"
+             alt="Weißer Puli beobachtet aufmerksam eine ruhige Handgeste eines Mannes"
+             width="1200"
+             height="675"
+             loading="lazy"
+             decoding="async">
+        <figcaption class="article-caption">
+          Hunde achten genau auf Gesten, Blicke, Stimmen und Stimmungen
+        </figcaption>
+      </figure>
+
+      <p>
+        Dass Hunde so tief auf uns wirken können, liegt auch an ihrer außergewöhnlichen Fähigkeit, menschliches Verhalten
+        zu lesen. Im Laufe der Domestikation haben sie sich in bemerkenswerter Weise an das Leben mit dem Menschen
+        angepasst.
+      </p>
+
+      <p>
+        Viele Hunde können menschliche Zeigegesten erstaunlich zuverlässig deuten. Forschungen am Max-Planck-Institut
+        für evolutionäre Anthropologie haben gezeigt, dass Hunde verstehen, wohin wir zeigen, auf unsere Körperhaltung
+        achten und sich an unserer Blickrichtung orientieren. In bestimmten Aufgaben schneiden Hunde dabei sogar besser
+        ab als Schimpansen, obwohl diese biologisch viel näher mit uns verwandt sind.
+      </p>
+
+      <p>
+        Hunde reagieren außerdem sensibel auf Tonfall, Mimik, Körperhaltung und Stimmung. Untersuchungen an der
+        Eötvös-Loránd-Universität in Budapest legen nahe, dass das Hundegehirn emotionale Signale und Stimmklänge des
+        Menschen in ähnlichen Gehirnarealen verarbeitet und unterscheidet wie wir selbst.
+      </p>
+
+      <p>
+        Natürlich bedeutet das nicht, dass Hunde unsere Gedanken lesen oder menschliche Gefühle exakt so verstehen wie
+        wir. Aber sie nehmen Veränderungen wahr, reagieren darauf und passen ihr Verhalten häufig erstaunlich fein an.
+        Wer schon einmal traurig auf dem Sofa saß und plötzlich eine Hundenase am Knie hatte, kennt diesen Effekt sehr gut.
+      </p>
+
+      <h2>Biophilie und Alltag</h2>
+
+      <figure class="article-image mood-image">
+        <img src="Stories_Images/beitrag5_biophilie.webp"
+             alt="Mann mit hellbraunem Mantel, dunkler Hose und brauner Ballonmütze geht mit weißem Puli bei warmem Licht auf einem natürlichen Weg"
+             width="1200"
+             height="801"
+             loading="lazy"
+             decoding="async">
+        <figcaption class="article-caption">
+          Ein Hund bringt uns aus dem Kopf heraus und zurück in die Welt.
+        </figcaption>
+      </figure>
+
+      <p>
+        Warum tut uns die Nähe zu Tieren und Natur oft so gut? Der Soziobiologe Edward O. Wilson prägte dafür den Begriff
+        der <em>Biophilie</em> — die Idee, dass Menschen eine evolutionär verankerte Nähe zu Lebendigem und Natürlichem
+        haben.
+      </p>
+
+      <p>
+        Hunde passen besonders gut in dieses Bild. Über lange Zeit waren sie für den Menschen nicht nur Begleiter, sondern
+        auch Helfer: bei der Jagd, beim Bewachen, beim Hüten oder einfach als Frühwarnsystem auf vier Pfoten. Aus dieser
+        langen gemeinsamen Geschichte entstand eine Partnerschaft, die bis heute nachwirkt.
+      </p>
+
+      <p>
+        In der modernen Welt hat sich die Rolle des Hundes verändert. Die meisten Hunde müssen heute keine Herden mehr
+        treiben oder Lagerplätze bewachen. Stattdessen erfüllen sie eine andere, oft unterschätzte Aufgabe: Sie bringen
+        Struktur, Bewegung und Gegenwart in unseren Alltag.
+      </p>
+
+      <p>
+        Ein Hund zwingt uns aus dem Kopf heraus in die Welt hinein. Er interessiert sich nicht für E-Mails, Termine oder
+        abstrakte Sorgen. Er interessiert sich für Gerüche, Wege, Wetter, Futter, Nähe und den nächsten Spaziergang.
+        Genau das kann für Menschen wohltuend sein: Der Hund holt uns zurück ins Hier und Jetzt.
+      </p>
+
+      <h2>Fazit</h2>
+
+      <figure class="article-image mood-image">
+        <img src="Stories_Images/beitrag5_fazit.webp"
+             alt="Mann und weißer Puli sitzen ruhig am Wasser im Abendlicht"
+             width="1200"
+             height="675"
+             loading="lazy"
+             decoding="async">
+        <figcaption class="article-caption">
+          Manchmal liegt die besondere Verbindung nicht in großen Gesten, sondern in stiller Nähe.
+        </figcaption>
+      </figure>
+
+      <p>
+        Die Liebe zum Hund ist nicht nur romantische Verklärung. Sie beruht auf biologischen, psychologischen und
+        evolutionären Mechanismen, die über Jahrtausende gewachsen sind.
+      </p>
+
+      <p>
+        Der Hund ist dabei ein Sonderfall: Seine Entwicklung wurde in besonderem Maß durch die Nähe zum Menschen geprägt.
+        Dadurch entstand eine erstaunliche Abstimmung zwischen zwei Spezies, die ursprünglich keineswegs füreinander
+        gemacht waren — und sich über die Zeit hinweg tief miteinander verwoben haben.
+      </p>
+
+      <p>
+        Blickkontakt, Nähe, Berührung, gemeinsame Routinen und gegenseitiges Vertrauen können Stress reduzieren, Bindung
+        stärken und soziale Sicherheit fördern. Der Hund ist deshalb weit mehr als ein Haustier. Er ist Begleiter,
+        Sozialpartner, Stimmungsleser, Bewegungscoach und manchmal auch ein kleiner Therapeut mit nasser Nase.
+      </p>
+
+      <p>
+        Wenn wir unserem Hund in die Augen schauen, begegnet uns also nicht nur Treue. Es begegnet uns auch ein Stück
+        gemeinsamer Evolutionsgeschichte — warm und lebendig.
+      </p>
+
+      <div class="article-note">
+        <p>
+          Ein kleiner Hinweis zum Schluss: Ich bin weder professioneller Hundeexperte noch Wissenschaftler im Bereich
+          Evolutionsbiologie, Verhaltensforschung oder Neurobiologie. Ich habe mich aber bemüht, die Aussagen in diesem
+          Text sorgfältig zu formulieren und mit seriösen Quellen zu untermauern.
+        </p>
+      </div>
+
+      <div class="article-sources">
+        <h2>Quellen und weiterführende Literatur</h2>
+        <ul>
+          <li><strong>Andics, A. et al. (2014):</strong> <a href="https://doi.org/10.1016/j.cub.2014.01.058" target="_blank" rel="noopener noreferrer">Voice-sensitive regions in the dog and human brain.</a> Current Biology, 24(5), 574–578.</li>
+          <li><strong>Beetz, A. et al. (2012):</strong> <a href="https://doi.org/10.3389/fpsyg.2012.00234" target="_blank" rel="noopener noreferrer">Psychosocial and psychophysiological effects of human-animal interactions: the possible role of oxytocin.</a> Frontiers in Psychology, 3, 234.</li>
+          <li><strong>Hare, B. &amp; Tomasello, M. (2005):</strong> <a href="https://doi.org/10.1016/j.tics.2005.07.003" target="_blank" rel="noopener noreferrer">Human-like social skills in dogs?</a> Trends in Cognitive Sciences, 9(9), 439–444.</li>
+          <li><strong>Kaminski, J. &amp; Nitzschner, M. (2013):</strong> <a href="https://www.sciencedirect.com/science/article/abs/pii/S0023969013000325" target="_blank" rel="noopener noreferrer">Do dogs get the point? A review of dog-human communication ability.</a> Learning and Motivation, 44(4), 294–302.</li>
+          <li><strong>Kaminski, J. et al. (2019):</strong> <a href="https://doi.org/10.1073/pnas.1820653116" target="_blank" rel="noopener noreferrer">Evolution of facial muscle anatomy in dogs.</a> PNAS, 116(29), 14677–14681.</li>
+          <li><strong>Marshall-Pescini, S. et al. (2019):</strong> <a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC6826447/" target="_blank" rel="noopener noreferrer">The Role of Oxytocin in the Dog–Owner Relationship.</a> Animals, 9(10), 792.</li>
+          <li><strong>Nagasawa, M., Kikusui, T. et al. (2015):</strong> <a href="https://doi.org/10.1126/science.1261022" target="_blank" rel="noopener noreferrer">Oxytocin-gaze positive loop and the coevolution of human-dog bonds.</a> Science, 348(6232), 333–336.</li>
+          <li><strong>Odendaal, J. S. J. &amp; Meintjes, R. A. (2003):</strong> <a href="https://pubmed.ncbi.nlm.nih.gov/12672376/" target="_blank" rel="noopener noreferrer">Neurophysiological correlates of affiliative behaviour between humans and dogs.</a> The Veterinary Journal, 165(3), 296–301.</li>
+          <li><strong>Payne, E., Bennett, P. C. &amp; McGreevy, P. D. (2015):</strong> <a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC4348122/" target="_blank" rel="noopener noreferrer">Current perspectives on attachment and bonding in the dog-human relationship.</a> Psychology Research and Behavior Management, 8, 71–79.</li>
+          <li><strong>Teo, J. T. et al. (2022):</strong> <a href="https://www.sciencedirect.com/science/article/abs/pii/S0167876022001787" target="_blank" rel="noopener noreferrer">Psychophysiological mechanisms underlying the potential health benefits of human-dog interactions.</a> Biological Psychology, 170, 108314.</li>
+          <li><strong>Topál, J. et al. (1998):</strong> <a href="https://doi.org/10.1037/0735-7036.112.3.219" target="_blank" rel="noopener noreferrer">Attachment behavior in dogs: A new application of Ainsworth's Strange Situation Test.</a> Journal of Comparative Psychology, 112(3), 219–229.</li>
+          <li><strong>Wilson, E. O. (1984):</strong> <a href="https://www.hup.harvard.edu/books/9780674074422" target="_blank" rel="noopener noreferrer">Biophilia.</a> Harvard University Press.</li>
+          <li><strong>Zilcha-Mano, S., Mikulincer, M. &amp; Shaver, P. R. (2012):</strong> <a href="https://www.sciencedirect.com/science/article/abs/pii/S0092656612001079" target="_blank" rel="noopener noreferrer">Pets as safe havens and secure bases.</a> Journal of Research in Personality, 46(5), 571–580.</li>
+        </ul>
+
+        <h2>Deutschsprachige Einstiege</h2>
+        <ul>
+          <li><strong>Max-Planck-Institut für evolutionäre Anthropologie:</strong> <a href="https://www.eva.mpg.de/de/psychologie/hundekognition/" target="_blank" rel="noopener noreferrer">Hundekognition.</a></li>
+          <li><strong>Max-Planck-Gesellschaft (2019):</strong> <a href="https://www.mpg.de/14130183/gesichtsausdruck-hunde" target="_blank" rel="noopener noreferrer">Hunde zu verstehen, muss man lernen.</a></li>
+          <li><strong>ZEIT Wissen (2015):</strong> <a href="https://www.zeit.de/wissen/2015-04/hunde-menschen-studie-oxytocin-hormone-tiere-biologie" target="_blank" rel="noopener noreferrer">Studie: Hundeblicke wirken bei Mensch und Tier.</a></li>
+          <li><strong>Deutschlandfunk Kultur (2021):</strong> <a href="https://www.deutschlandfunkkultur.de/verhaltensforschung-wie-menschen-und-hunde-kooperieren-100.html" target="_blank" rel="noopener noreferrer">Verhaltensforschung: Wie Menschen und Hunde kooperieren.</a></li>
+          <li><strong>Universität Bonn (2008):</strong> <a href="https://www.uni-bonn.de/de/universitaet/presse-kommunikation/presseservice/archiv-pressemitteilungen/2008/psychologie-der-mensch-hund-beziehung" target="_blank" rel="noopener noreferrer">Psychologie der Mensch-Hund-Beziehung.</a></li>
+        </ul>
+      </div>
+    `,
+
+    previous:"Vorheriger Beitrag",
+    backBoard:"Zur Pinnwand",
+    articleMessageText:"Hast du Gedanken zu diesem Beitrag? Dann schreibe doch eine Nachricht.",
+    articleMessageButton:"Nachricht",
+    footerImprint:"Impressum",
+    footerPrivacy:"Datenschutz",
+    mobileNavTitle:"Navigation",
+    mobileNavOpen:"Navigation öffnen",
+    mobileNavClose:"Navigation schließen"
+  },
+
+  en:{
+    pageTitle:"Not just a matter of chemistry | Irka-Firka Stories",
+
+    navContact:"Found him?",
+    navAbout:"About Irka-Firka",
+    navRules:"Interaction tips",
+    navFaq:"FAQ",
+    navStories:"Stories",
+    navInstagram:"Instagram",
+
+    date:"May 24, 2026",
+    title:"Not just a matter of chemistry",
+    intro:"The special bond between humans and dogs.",
+
+    articleContent:`
+      <h2>The science of affection</h2>
+
+      <p>
+        The bond between humans and dogs is one of the most remarkable relationships between two species. While many pets
+        have rather pragmatic, independent or more distant relationships with their humans, the bond between dog and human
+        can in some respects resemble a parent-child attachment.
+      </p>
+
+      <p>
+        What we often experience in everyday life as “affection”, “loyalty” or simply love for a dog can at least partly
+        be explained by scientific findings, evolutionary adaptations and neurobiological processes. The dog is therefore
+        not just a friendly companion with fur — he is also a remarkably well-adapted social partner for humans.
+      </p>
+
+      <h2>The hormonal basis</h2>
+
+      <figure class="article-image infographic">
+        <img src="Stories_Images/beitrag5_oxytocin_diagramm_en.webp"
+             alt="Graphic about the oxytocin feedback system between humans and dogs"
+             width="1200"
+             height="675"
+             loading="lazy"
+             decoding="async">
+        <figcaption class="article-caption">
+          Eye contact, touch and familiar closeness can positively influence the bonding system between humans and dogs.
+        </figcaption>
+      </figure>
+
+      <p>
+        One particularly fascinating aspect of the human-dog bond is the biochemical connection between the two species.
+        At the centre of this is oxytocin, often somewhat simplified as the “cuddle” or “bonding” hormone.
+      </p>
+
+      <p>
+        Studies suggest that intense eye contact between human and dog can influence oxytocin levels in both. Something
+        similar probably also applies to other forms of positive closeness: calm petting, touch, shared relaxation or
+        simply that familiar togetherness in which nobody has to explain anything.
+      </p>
+
+      <p>
+        This effect has been studied particularly well in dogs: mutual eye contact between dog and human can influence
+        oxytocin levels in both. Similar hormonal reactions are also discussed in other positive human-animal interactions,
+        for example with cats or horses. In dogs, however, this eye-contact feedback loop appears to be especially
+        pronounced — probably because their development was closely linked to life with humans over a very long period.
+      </p>
+
+      <p>
+        Oxytocin also plays an important role in human bonding processes — for example between parents and children or in
+        close social relationships. Between humans and dogs, it seems to act like a similar amplifier: closeness creates
+        trust, trust encourages affection, and affection can in turn activate the bonding system.
+      </p>
+
+      <p>
+        Many studies also show positive effects when it comes to stress. The presence of a familiar dog, calm breathing,
+        touch or shared relaxation can help calm the nervous system. In some people, more favourable values for stress
+        hormones, pulse or blood pressure can be observed. This explains why a dog on the sofa can sometimes feel more
+        healing than any well-meant advice.
+      </p>
+
+      <h2>The dog as a safe haven</h2>
+
+      <figure class="article-image float-right">
+        <img src="Stories_Images/beitrag5_sicherer_hafen.webp"
+             alt="Man and white Puli sitting calmly by the water, seen from behind"
+             width="1200"
+             height="675"
+             loading="lazy"
+             decoding="async">
+        <figcaption class="article-caption">
+          Often, a dog does not have to do anything. Sometimes it is enough that he is simply there.
+        </figcaption>
+      </figure>
+
+      <p>
+        From a psychological perspective, the human-dog relationship can be described well using concepts from attachment
+        theory. Dogs can take on an important emotional role for their humans — not as a replacement for human
+        relationships, but as reliable, immediate and often surprisingly sensitive companions.
+      </p>
+
+      <p>
+        In moments of stress, loneliness or emotional strain, many people seek closeness to their dog. The dog does not
+        ask for reasons, does not judge and does not demand an explanation. He is simply there. This non-judgemental
+        presence can be relieving and can support emotional regulation.
+      </p>
+
+      <p>
+        Conversely, many dogs use their humans as a point of orientation. When the human is nearby, many dogs explore
+        their environment more confidently. If something feels uncertain, they seek eye contact, closeness or protection.
+      </p>
+
+      <p>
+        Dogs also often act as social door-openers. People accompanied by a dog are approached positively in public spaces
+        more often. A dog can start conversations, make encounters easier and reduce social isolation.
+      </p>
+
+      <h2>Evolution close to humans</h2>
+
+      <figure class="article-image infographic">
+        <img src="Stories_Images/beitrag5_gemeinsame_geschichte_en.webp"
+             alt="Graphic about the shared history of humans and dogs"
+             width="1200"
+             height="800"
+             loading="lazy"
+             decoding="async">
+        <figcaption class="article-caption">
+          Over many generations, the dog developed alongside humans into a partner.
+        </figcaption>
+      </figure>
+
+      <p>
+        One particularly interesting point is that the dog did not simply develop “next to” humans. His development took
+        place over a very long period in close proximity to humans. The dog is therefore, in a sense, a product of shared
+        history: not fully planned by humans, but strongly shaped by human living spaces, human selection and human
+        closeness.
+      </p>
+
+      <p>
+        Evolutionary biologist Brian Hare describes this development as a form of self-domestication. Those animals
+        probably had an advantage if they were less shy, tolerated human settlements, used food leftovers and could respond
+        to human signals. Later, humans reinforced this development more deliberately.
+      </p>
+
+      <p>
+        This created a form of evolutionary coordination between two species. Humans became a central part of the dog’s
+        environment — and the dog became a particularly adaptable partner for humans.
+      </p>
+
+      <p>
+        This long shared history helps explain why dogs today respond so finely to human gestures, voices, moods and
+        routines. They are not little humans, and they are not tame wolves in the living room. They are a species shaped by
+        living with humans — specialised in social closeness, cooperation and observation.
+      </p>
+
+      <h2>Dogs as specialists for humans</h2>
+
+      <figure class="article-image float-left">
+        <img src="Stories_Images/beitrag5_hunde_lesen_menschen.webp"
+             alt="White Puli carefully observing a calm hand gesture from a man"
+             width="1200"
+             height="675"
+             loading="lazy"
+             decoding="async">
+        <figcaption class="article-caption">
+          Dogs pay close attention to gestures, looks, voices and moods.
+        </figcaption>
+      </figure>
+
+      <p>
+        That dogs can affect us so deeply is also due to their extraordinary ability to read human behaviour. During
+        domestication, they adapted to life with humans in remarkable ways.
+      </p>
+
+      <p>
+        Many dogs can interpret human pointing gestures surprisingly reliably. Research at the Max Planck Institute for
+        Evolutionary Anthropology has shown that dogs understand where we point, pay attention to our posture and orient
+        themselves by our gaze.
+      </p>
+
+      <p>
+        Dogs also react sensitively to tone of voice, facial expression, posture and mood. Studies at Eötvös Loránd
+        University in Budapest suggest that the dog brain processes and distinguishes emotional signals and human voice
+        sounds in brain regions similar to our own.
+      </p>
+
+      <p>
+        Of course, this does not mean that dogs can read our thoughts or understand human emotions exactly as we do. But
+        they notice changes, respond to them and often adapt their behaviour with surprising subtlety.
+      </p>
+
+      <h2>Biophilia and everyday life</h2>
+
+      <figure class="article-image mood-image">
+        <img src="Stories_Images/beitrag5_biophilie.webp"
+             alt="Man in a light brown coat, dark trousers and brown suede flat cap walking with a white Puli in warm light on a natural path"
+             width="1200"
+             height="801"
+             loading="lazy"
+             decoding="async">
+        <figcaption class="article-caption">
+          A dog pulls us out of our heads and back into the world.
+        </figcaption>
+      </figure>
+
+      <p>
+        Why does closeness to animals and nature often do us good? Sociobiologist Edward O. Wilson coined the term
+        <em>biophilia</em> for this — the idea that humans have an evolutionarily rooted affinity for living things and
+        nature.
+      </p>
+
+      <p>
+        Dogs fit this picture particularly well. For a long time, they were not only companions for humans, but also
+        helpers: in hunting, guarding, herding or simply as early-warning systems on four paws.
+      </p>
+
+      <p>
+        In the modern world, the role of the dog has changed. Most dogs no longer have to drive herds or guard camps.
+        Instead, they fulfil another, often underestimated task: they bring structure, movement and presence into our
+        everyday lives.
+      </p>
+
+      <p>
+        A dog pulls us out of our heads and back into the world. He is not interested in emails, appointments or abstract
+        worries. He is interested in smells, paths, weather, food, closeness and the next walk.
+      </p>
+
+      <h2>Conclusion</h2>
+
+      <figure class="article-image mood-image">
+        <img src="Stories_Images/beitrag5_fazit.webp"
+             alt="Man and white Puli sitting quietly by the water in evening light"
+             width="1200"
+             height="675"
+             loading="lazy"
+             decoding="async">
+        <figcaption class="article-caption">
+          Sometimes the special bond is not found in grand gestures, but in quiet closeness.
+        </figcaption>
+      </figure>
+
+      <p>
+        Love for dogs is not just romantic idealisation. It is based on biological, psychological and evolutionary
+        mechanisms that have grown over thousands of years.
+      </p>
+
+      <p>
+        The dog is a special case: his development was shaped to an unusual degree by closeness to humans. This created a
+        remarkable coordination between two species that were originally not made for each other at all — and that became
+        deeply intertwined over time.
+      </p>
+
+      <p>
+        Eye contact, closeness, touch, shared routines and mutual trust can reduce stress, strengthen bonds and promote
+        social security. The dog is therefore far more than a pet. He is a companion, social partner, mood reader, movement
+        coach and sometimes also a small therapist with a wet nose.
+      </p>
+
+      <p>
+        When we look into our dog’s eyes, we encounter more than loyalty. We also encounter a piece of shared evolutionary
+        history — warm and alive.
+      </p>
+
+      <div class="article-note">
+        <p>
+          A small note at the end: I am neither a professional dog expert nor a scientist in the fields of evolutionary
+          biology, behavioural research or neurobiology. I have tried, however, to formulate the statements in this text
+          carefully and to support them with serious sources.
+        </p>
+      </div>
+
+      <div class="article-sources">
+        <h2>Sources and further reading</h2>
+        <ul>
+          <li><strong>Andics, A. et al. (2014):</strong> <a href="https://doi.org/10.1016/j.cub.2014.01.058" target="_blank" rel="noopener noreferrer">Voice-sensitive regions in the dog and human brain.</a> Current Biology, 24(5), 574–578.</li>
+          <li><strong>Beetz, A. et al. (2012):</strong> <a href="https://doi.org/10.3389/fpsyg.2012.00234" target="_blank" rel="noopener noreferrer">Psychosocial and psychophysiological effects of human-animal interactions: the possible role of oxytocin.</a> Frontiers in Psychology, 3, 234.</li>
+          <li><strong>Hare, B. &amp; Tomasello, M. (2005):</strong> <a href="https://doi.org/10.1016/j.tics.2005.07.003" target="_blank" rel="noopener noreferrer">Human-like social skills in dogs?</a> Trends in Cognitive Sciences, 9(9), 439–444.</li>
+          <li><strong>Kaminski, J. &amp; Nitzschner, M. (2013):</strong> <a href="https://www.sciencedirect.com/science/article/abs/pii/S0023969013000325" target="_blank" rel="noopener noreferrer">Do dogs get the point? A review of dog-human communication ability.</a> Learning and Motivation, 44(4), 294–302.</li>
+          <li><strong>Kaminski, J. et al. (2019):</strong> <a href="https://doi.org/10.1073/pnas.1820653116" target="_blank" rel="noopener noreferrer">Evolution of facial muscle anatomy in dogs.</a> PNAS, 116(29), 14677–14681.</li>
+          <li><strong>Marshall-Pescini, S. et al. (2019):</strong> <a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC6826447/" target="_blank" rel="noopener noreferrer">The Role of Oxytocin in the Dog–Owner Relationship.</a> Animals, 9(10), 792.</li>
+          <li><strong>Nagasawa, M., Kikusui, T. et al. (2015):</strong> <a href="https://doi.org/10.1126/science.1261022" target="_blank" rel="noopener noreferrer">Oxytocin-gaze positive loop and the coevolution of human-dog bonds.</a> Science, 348(6232), 333–336.</li>
+          <li><strong>Odendaal, J. S. J. &amp; Meintjes, R. A. (2003):</strong> <a href="https://pubmed.ncbi.nlm.nih.gov/12672376/" target="_blank" rel="noopener noreferrer">Neurophysiological correlates of affiliative behaviour between humans and dogs.</a> The Veterinary Journal, 165(3), 296–301.</li>
+          <li><strong>Payne, E., Bennett, P. C. &amp; McGreevy, P. D. (2015):</strong> <a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC4348122/" target="_blank" rel="noopener noreferrer">Current perspectives on attachment and bonding in the dog-human relationship.</a> Psychology Research and Behavior Management, 8, 71–79.</li>
+          <li><strong>Teo, J. T. et al. (2022):</strong> <a href="https://www.sciencedirect.com/science/article/abs/pii/S0167876022001787" target="_blank" rel="noopener noreferrer">Psychophysiological mechanisms underlying the potential health benefits of human-dog interactions.</a> Biological Psychology, 170, 108314.</li>
+          <li><strong>Topál, J. et al. (1998):</strong> <a href="https://doi.org/10.1037/0735-7036.112.3.219" target="_blank" rel="noopener noreferrer">Attachment behavior in dogs: A new application of Ainsworth's Strange Situation Test.</a> Journal of Comparative Psychology, 112(3), 219–229.</li>
+          <li><strong>Wilson, E. O. (1984):</strong> <a href="https://www.hup.harvard.edu/books/9780674074422" target="_blank" rel="noopener noreferrer">Biophilia.</a> Harvard University Press.</li>
+          <li><strong>Zilcha-Mano, S., Mikulincer, M. &amp; Shaver, P. R. (2012):</strong> <a href="https://www.sciencedirect.com/science/article/abs/pii/S0092656612001079" target="_blank" rel="noopener noreferrer">Pets as safe havens and secure bases.</a> Journal of Research in Personality, 46(5), 571–580.</li>
+        </ul>
+
+        <h2>Deutschsprachige Einstiege</h2>
+        <ul>
+          <li><strong>Max-Planck-Institut für evolutionäre Anthropologie:</strong> <a href="https://www.eva.mpg.de/de/psychologie/hundekognition/" target="_blank" rel="noopener noreferrer">Hundekognition.</a></li>
+          <li><strong>Max-Planck-Gesellschaft (2019):</strong> <a href="https://www.mpg.de/14130183/gesichtsausdruck-hunde" target="_blank" rel="noopener noreferrer">Hunde zu verstehen, muss man lernen.</a></li>
+          <li><strong>ZEIT Wissen (2015):</strong> <a href="https://www.zeit.de/wissen/2015-04/hunde-menschen-studie-oxytocin-hormone-tiere-biologie" target="_blank" rel="noopener noreferrer">Studie: Hundeblicke wirken bei Mensch und Tier.</a></li>
+          <li><strong>Deutschlandfunk Kultur (2021):</strong> <a href="https://www.deutschlandfunkkultur.de/verhaltensforschung-wie-menschen-und-hunde-kooperieren-100.html" target="_blank" rel="noopener noreferrer">Verhaltensforschung: Wie Menschen und Hunde kooperieren.</a></li>
+          <li><strong>Universität Bonn (2008):</strong> <a href="https://www.uni-bonn.de/de/universitaet/presse-kommunikation/presseservice/archiv-pressemitteilungen/2008/psychologie-der-mensch-hund-beziehung" target="_blank" rel="noopener noreferrer">Psychologie der Mensch-Hund-Beziehung.</a></li>
+        </ul>
+      </div>
+    `,
+
+    previous:"Previous post",
+    backBoard:"Back to pinboard",
+    articleMessageText:"Do you have thoughts about this post? Feel free to send a message.",
+    articleMessageButton:"Message",
+    footerImprint:"Imprint",
+    footerPrivacy:"Privacy",
+    mobileNavTitle:"Navigation",
+    mobileNavOpen:"Open navigation",
+    mobileNavClose:"Close navigation"
+  }
+};
+
+function setText(id, value){
+  const element = document.getElementById(id);
+  if(element) element.innerText = value;
+}
+
+function setHTML(id, value){
+  const element = document.getElementById(id);
+  if(element) element.innerHTML = value;
+}
+
+const LANGUAGE_STORAGE_KEY = "irkaLanguage";
+
+function getLanguagePreference(){
+  try {
+    const lang = localStorage.getItem(LANGUAGE_STORAGE_KEY);
+    return translations[lang] ? lang : "de";
+  } catch(error){
+    return "de";
+  }
+}
+
+function saveLanguagePreference(lang){
+  try {
+    localStorage.setItem(LANGUAGE_STORAGE_KEY, lang);
+  } catch(error){}
+}
+
+function setLanguage(lang){
+  if(!translations[lang]){
+    lang = "de";
+  }
+
+  const t = translations[lang];
+  saveLanguagePreference(lang);
+
+  document.documentElement.lang = lang;
+  document.title = t.pageTitle;
+
+  setText("nav-contact", t.navContact);
+  setText("nav-about", t.navAbout);
+  setText("nav-rules", t.navRules);
+  setText("nav-faq", t.navFaq);
+  setText("nav-stories", t.navStories);
+  setText("nav-instagram", t.navInstagram);
+
+  setText("article-date", t.date);
+  setText("article-title", t.title);
+  setText("article-intro", t.intro);
+  setHTML("article-content", t.articleContent);
+
+  setText("prev-link", t.previous);
+  setText("back-board", t.backBoard);
+  setText("article-message-text", t.articleMessageText);
+  setText("article-message-button", t.articleMessageButton);
+  setText("footer-imprint", t.footerImprint);
+  setText("footer-privacy", t.footerPrivacy);
+
+  document.querySelectorAll(".lang button")
+    .forEach(btn => btn.classList.remove("active"));
+
+  const activeButton = document.querySelector(`.lang button[onclick="setLanguage('${lang}')"]`);
+  if(activeButton){
+    activeButton.classList.add("active");
+  }
+
+  syncMobileNavLabels();
+}
+
+function syncMobileNavLabels(){
+  const pairs = [
+    ["nav-contact", "mobile-nav-contact"],
+    ["nav-about", "mobile-nav-about"],
+    ["nav-rules", "mobile-nav-rules"],
+    ["nav-faq", "mobile-nav-faq"],
+    ["nav-stories", "mobile-nav-stories"],
+    ["nav-instagram", "mobile-nav-instagram"]
+  ];
+
+  pairs.forEach(function(pair){
+    const source = document.getElementById(pair[0]);
+    const target = document.getElementById(pair[1]);
+    if(source && target){
+      target.innerText = source.innerText;
+    }
+  });
+
+  const lang = document.documentElement.lang === "en" ? "en" : "de";
+  const t = translations[lang];
+  const title = document.getElementById("mobile-nav-title");
+  const toggle = document.getElementById("mobile-menu-toggle");
+  const close = document.getElementById("mobile-nav-close");
+
+  if(title){
+    title.innerText = t.mobileNavTitle;
+  }
+
+  if(toggle){
+    toggle.setAttribute("aria-label", t.mobileNavOpen);
+  }
+
+  if(close){
+    close.setAttribute("aria-label", t.mobileNavClose);
+  }
+}
+
+function setMobileNav(open){
+  const panel = document.getElementById("mobile-nav-panel");
+  const scrim = document.getElementById("mobile-nav-scrim");
+  const toggle = document.getElementById("mobile-menu-toggle");
+
+  if(!panel || !scrim || !toggle) return;
+
+  panel.classList.toggle("open", open);
+  scrim.classList.toggle("open", open);
+  document.body.classList.toggle("mobile-nav-open", open);
+  panel.setAttribute("aria-hidden", open ? "false" : "true");
+  toggle.setAttribute("aria-expanded", open ? "true" : "false");
+  scrim.hidden = !open;
+}
+
+function toggleMobileNav(){
+  const panel = document.getElementById("mobile-nav-panel");
+  if(panel){
+    setMobileNav(!panel.classList.contains("open"));
+  }
+}
+
+function initMobileNav(){
+  const toggle = document.getElementById("mobile-menu-toggle");
+  const close = document.getElementById("mobile-nav-close");
+  const scrim = document.getElementById("mobile-nav-scrim");
+
+  if(!toggle || !close || !scrim) return;
+
+  toggle.addEventListener("click", toggleMobileNav);
+  close.addEventListener("click", function(){
+    setMobileNav(false);
+  });
+  scrim.addEventListener("click", function(){
+    setMobileNav(false);
+  });
+  document.querySelectorAll(".mobile-nav-links a").forEach(function(link){
+    link.addEventListener("click", function(){
+      setMobileNav(false);
+    });
+  });
+  document.addEventListener("keydown", function(event){
+    if(event.key === "Escape"){
+      setMobileNav(false);
+    }
+  });
+  window.addEventListener("resize", function(){
+    if(!window.matchMedia("(max-width:920px)").matches){
+      setMobileNav(false);
+    }
+  });
+
+  syncMobileNavLabels();
+}
+
+setLanguage(getLanguagePreference());
+initMobileNav();
+</script>
+</body>
+</html>

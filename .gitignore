@@ -1,0 +1,29 @@
+.DS_Store
+Thumbs.db
+
+# Local/editor files
+.idea/
+.vscode/
+*.swp
+*.swo
+
+# Secrets and local configuration
+.env
+.env.*
+*.key
+*.pem
+id_rsa*
+
+# Backups and archives
+*.bak
+*.backup
+*.backup-*
+*.old
+*.orig
+*.zip
+*.tar
+*.tar.gz
+server-backups/
+
+# Project-specific local backup asset
+images/irka_firka_logo_gross.backup-2026-05-21.png

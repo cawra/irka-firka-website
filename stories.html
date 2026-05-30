@@ -1,0 +1,1688 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+  <!-- =========================================================
+       STORIES.HTML
+       Übersichtsseite für Irka-Firka-Stories
+       ========================================================= -->
+
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+  <title>Stories | Irka-Firka</title>
+  <meta name="description" content="Irka-Firkas Pinnwand mit Geschichten, Anekdoten und Wissenswertem rund um den Puli und das Leben mit einem eigenwilligen Hütehund.">
+
+  <link rel="icon" type="image/png" href="images/favicon.png">
+
+  <meta name="robots" content="noindex,nofollow,noarchive,nosnippet">
+  <meta name="googlebot" content="noindex,nofollow">
+
+  <link rel="stylesheet" href="assets/fonts/inter/inter.css">
+  <link rel="stylesheet" href="assets/fontawesome/css/all.min.css">
+  <link rel="stylesheet" href="assets/css/site-shared.css">
+
+  <style>
+    *{
+      margin:0;
+      padding:0;
+      box-sizing:border-box;
+    }
+
+    :root{
+      --bg:#17110e;
+      --text:#fff7ef;
+      --muted:#c6b6a8;
+      --accent:#e2c39a;
+      --accent-dark:#b98d62;
+    }
+
+    html{
+      scroll-behavior:smooth;
+    }
+
+    body{
+      font-family:'Inter',sans-serif;
+      background:
+        linear-gradient(
+          180deg,
+          #3a2a20 0%,
+          #302219 18%,
+          #251a14 42%,
+          #1a120f 72%,
+          #0f0b09 100%
+        );
+      color:var(--text);
+      line-height:1.7;
+      overflow-x:hidden;
+      -webkit-font-smoothing:antialiased;
+    }
+
+    @media(min-width:921px){
+      body{
+        background:
+          linear-gradient(
+            180deg,
+            #463125 0%,
+            #3a291f 16%,
+            #2b1f18 38%,
+            #1c1410 70%,
+            #0f0b09 100%
+          );
+      }
+    }
+
+    img{
+      max-width:100%;
+      display:block;
+    }
+
+    a{
+      color:inherit;
+      text-decoration:none;
+    }
+
+    a:focus-visible,
+    button:focus-visible,
+    textarea:focus-visible,
+    input:focus-visible{
+      outline:2px solid var(--accent);
+      outline-offset:4px;
+    }
+
+    .container{
+      width:min(1120px,92%);
+      margin:auto;
+    }
+
+    .nowrap{
+      white-space:nowrap;
+    }
+
+    header{
+      position:fixed;
+      top:18px;
+      left:0;
+      width:100%;
+      padding:0 18px;
+      z-index:1000;
+    }
+
+    .header-inner{
+      width:min(1160px,96%);
+      margin:auto;
+      display:flex;
+      justify-content:space-between;
+      align-items:center;
+      gap:22px;
+      padding:7px 22px;
+      border-radius:999px;
+      background:
+        linear-gradient(
+          135deg,
+          rgba(255,255,255,0.07),
+          rgba(255,255,255,0.015)
+        );
+      backdrop-filter:blur(30px);
+      -webkit-backdrop-filter:blur(30px);
+      border:1px solid rgba(255,255,255,0.055);
+      box-shadow:
+        inset 0 1px 0 rgba(255,255,255,0.07),
+        0 12px 30px rgba(0,0,0,0.14);
+    }
+
+    .logo{
+      display:flex;
+      align-items:center;
+      justify-content:flex-start;
+      flex:1 1 auto;
+      min-width:0;
+      overflow:hidden;
+    }
+
+    .logo img{
+      width:631px;
+      max-width:24vw;
+      max-height:66px;
+      height:auto;
+      object-fit:contain;
+      object-position:left center;
+      transform:translateY(1px);
+      filter:none;
+    }
+
+    .nav{
+      display:flex;
+      gap:18px;
+      align-items:center;
+      margin-left:auto;
+      flex-shrink:0;
+    }
+
+    .nav a{
+      font-size:0.78rem;
+      letter-spacing:0.075em;
+      color:var(--muted);
+      transition:0.3s ease;
+      position:relative;
+      white-space:nowrap;
+    }
+
+    .nav a:hover,
+    .nav a.active{
+      color:var(--text);
+    }
+
+    .nav a::after{
+      content:"";
+      position:absolute;
+      left:0;
+      bottom:-6px;
+      width:0;
+      height:1px;
+      background:var(--accent);
+      transition:0.3s ease;
+    }
+
+    .nav a:hover::after,
+    .nav a.active::after{
+      width:100%;
+    }
+
+    .lang{
+      display:flex;
+      gap:8px;
+      flex-shrink:0;
+    }
+
+    .lang button{
+      border:none;
+      background:rgba(255,255,255,0.08);
+      color:var(--text);
+      padding:8px 12px;
+      border-radius:999px;
+      font-size:0.74rem;
+      letter-spacing:0.08em;
+      cursor:pointer;
+      transition:0.3s ease;
+    }
+
+    .lang button.active,
+    .lang button:hover{
+      background:var(--accent);
+      color:#17110e;
+    }
+
+    section{
+      padding:110px 0;
+    }
+
+    .section-title{
+      margin-bottom:42px;
+    }
+
+    .section-title > span{
+      display:block;
+      font-size:0.78rem;
+      letter-spacing:0.18em;
+      text-transform:uppercase;
+      color:var(--accent);
+      margin-bottom:12px;
+    }
+
+    .section-title h1,
+    .section-title h2{
+      font-size:clamp(2.8rem,7vw,5.6rem);
+      letter-spacing:0;
+      line-height:0.95;
+      color:var(--text);
+      text-shadow:0 18px 32px rgba(0,0,0,0.38);
+    }
+
+    .section-title h2{
+      font-size:clamp(2.3rem,5vw,3.5rem);
+      letter-spacing:0;
+      line-height:1;
+    }
+
+    .section-title h1 .nowrap,
+    .section-title h2 .nowrap{
+      display:inline;
+      font-size:inherit;
+      letter-spacing:inherit;
+      text-transform:none;
+      color:inherit;
+      margin-bottom:0;
+    }
+
+    .glass{
+      background:
+        linear-gradient(
+          145deg,
+          rgba(255,255,255,0.09),
+          rgba(255,255,255,0.03)
+        );
+      border:1px solid rgba(255,255,255,0.1);
+      backdrop-filter:blur(24px);
+      -webkit-backdrop-filter:blur(24px);
+      box-shadow:
+        inset 0 1px 0 rgba(255,255,255,0.08),
+        0 30px 80px rgba(0,0,0,0.22);
+    }
+
+    .button,
+    .secondary-button{
+      display:inline-flex;
+      align-items:center;
+      justify-content:center;
+      gap:12px;
+      padding:17px 34px;
+      border-radius:999px;
+      font-weight:800;
+      transition:0.3s ease;
+    }
+
+    .button{
+      background:
+        linear-gradient(
+          180deg,
+          var(--accent),
+          var(--accent-dark)
+        );
+      color:#17110e;
+    }
+
+    .button:hover{
+      transform:translateY(-5px) scale(1.03);
+      box-shadow:0 18px 40px rgba(185,141,98,0.35);
+    }
+
+    .secondary-button{
+      padding:17px 28px;
+      background:rgba(255,255,255,0.055);
+      border:1px solid rgba(255,255,255,0.08);
+      color:var(--muted);
+    }
+
+    .secondary-button:hover{
+      color:var(--text);
+      border-color:rgba(226,195,154,0.32);
+      transform:translateY(-4px);
+    }
+
+    .hero{
+      min-height:86vh;
+      display:flex;
+      align-items:center;
+      padding:160px 0 90px;
+      overflow:hidden;
+    }
+
+    .hero-grid{
+      display:grid;
+      grid-template-columns:1.05fr 0.95fr;
+      gap:70px;
+      align-items:center;
+    }
+
+    .hero-text{
+      color:var(--muted);
+      font-size:1.12rem;
+      line-height:1.9;
+      max-width:700px;
+      margin-top:28px;
+    }
+
+    .hero-actions{
+      display:flex;
+      gap:14px;
+      flex-wrap:wrap;
+      margin-top:36px;
+    }
+
+    .hero-image{
+      position:relative;
+      border-radius:42px;
+      overflow:hidden;
+      border:1px solid rgba(255,255,255,0.08);
+      box-shadow:0 32px 86px rgba(0,0,0,0.34);
+    }
+
+    .hero-image img{
+      width:100%;
+      height:620px;
+      object-fit:cover;
+      object-position:center center;
+      transition:0.55s ease;
+    }
+
+    .hero-image::after{
+      content:"";
+      position:absolute;
+      inset:0;
+      background:
+        linear-gradient(
+          180deg,
+          rgba(23,17,14,0.02),
+          rgba(23,17,14,0.22)
+        );
+      pointer-events:none;
+    }
+
+    .hero-image:hover img{
+      transform:scale(1.035);
+    }
+
+    .board-section{
+      padding-top:60px;
+    }
+
+    .board{
+      position:relative;
+      border-radius:46px;
+      padding:46px;
+      overflow:hidden;
+      isolation:isolate;
+      clip-path:inset(0 round 46px);
+    }
+
+    .board::before{
+      content:"";
+      position:absolute;
+      inset:0;
+      background:
+        linear-gradient(
+          90deg,
+          rgba(226,195,154,0.06) 1px,
+          transparent 1px
+        ),
+        linear-gradient(
+          180deg,
+          rgba(226,195,154,0.045) 1px,
+          transparent 1px
+        );
+      background-size:42px 42px;
+      opacity:0.23;
+      pointer-events:none;
+      z-index:-1;
+    }
+
+    .board-intro{
+      max-width:760px;
+      color:var(--muted);
+      font-size:1.05rem;
+      line-height:1.9;
+      margin-bottom:38px;
+    }
+
+    .story-grid{
+      display:grid;
+      grid-template-columns:repeat(3,1fr);
+      gap:24px;
+      align-items:start;
+    }
+
+    .story-card{
+      position:relative;
+      min-height:320px;
+      padding:30px;
+      border-radius:30px;
+      background:
+        radial-gradient(circle at 85% 10%, rgba(226,195,154,0.18), transparent 34%),
+        linear-gradient(
+          145deg,
+          rgba(255,247,239,0.145),
+          rgba(255,255,255,0.048)
+        );
+      border:1px solid rgba(226,195,154,0.18);
+      box-shadow:
+        inset 0 1px 0 rgba(255,255,255,0.12),
+        inset 0 -1px 0 rgba(0,0,0,0.18),
+        0 24px 58px rgba(0,0,0,0.27);
+      transition:0.35s ease;
+      overflow:hidden;
+      isolation:isolate;
+      clip-path:inset(0 round 30px);
+      background-clip:padding-box;
+    }
+
+    .story-card::before{
+      content:"";
+      position:absolute;
+      top:18px;
+      left:28px;
+      right:28px;
+      height:1px;
+      background:
+        linear-gradient(
+          90deg,
+          transparent,
+          rgba(226,195,154,0.42),
+          transparent
+        );
+    }
+
+    .story-card::after{
+      content:"";
+      position:absolute;
+      width:118px;
+      height:118px;
+      right:-42px;
+      bottom:-42px;
+      border-radius:50%;
+      background:rgba(226,195,154,0.105);
+      filter:blur(2px);
+      pointer-events:none;
+      z-index:-1;
+    }
+
+    .story-card:hover{
+      transform:translateY(-10px) scale(1.018);
+      border-color:rgba(226,195,154,0.44);
+      background:
+        radial-gradient(circle at 85% 10%, rgba(226,195,154,0.24), transparent 34%),
+        linear-gradient(
+          145deg,
+          rgba(255,247,239,0.18),
+          rgba(255,255,255,0.068)
+        );
+      box-shadow:
+        inset 0 1px 0 rgba(255,255,255,0.16),
+        0 38px 92px rgba(0,0,0,0.38),
+        0 0 44px rgba(226,195,154,0.10);
+    }
+
+    .story-card:nth-child(2){
+      transform:translateY(24px) rotate(0.35deg);
+    }
+
+    .story-card:nth-child(3){
+      transform:rotate(-0.4deg);
+    }
+
+    .story-card:nth-child(5){
+      transform:translateY(24px) rotate(-0.35deg);
+    }
+
+    .story-card:nth-child(2):hover,
+    .story-card:nth-child(3):hover,
+    .story-card:nth-child(5):hover{
+      transform:translateY(-10px) scale(1.018);
+    }
+
+    .story-card .story-meta::before{
+      content:"";
+      position:absolute;
+      left:0;
+      top:76px;
+      width:4px;
+      height:88px;
+      border-radius:999px;
+      background:
+        linear-gradient(
+          180deg,
+          rgba(226,195,154,0.15),
+          rgba(226,195,154,0.75),
+          rgba(226,195,154,0.15)
+        );
+      box-shadow:0 0 18px rgba(226,195,154,0.18);
+    }
+
+    .story-card-image{
+      position:relative;
+      width:100%;
+      margin:8px 0 20px;
+      display:flex;
+      justify-content:center;
+      align-items:center;
+      pointer-events:none;
+    }
+
+    .story-card-image img{
+      width:100%;
+      max-width:285px;
+      height:auto;
+      object-fit:contain;
+      filter:
+        drop-shadow(0 18px 28px rgba(0,0,0,0.28))
+        drop-shadow(0 2px 2px rgba(255,255,255,0.08));
+      transform:rotate(-1.25deg);
+      transition:0.35s ease;
+    }
+
+    .story-card:first-child .story-card-image img{
+      width:112%;
+      max-width:320px;
+    }
+
+    .story-card:nth-child(2) .story-card-image img{
+      transform:rotate(1.15deg);
+    }
+
+    .story-card:hover .story-card-image img{
+      transform:rotate(0deg) scale(1.025);
+    }
+
+    .story-meta{
+      display:flex;
+      align-items:center;
+      justify-content:space-between;
+      gap:16px;
+      margin:14px 0 28px;
+      color:var(--accent);
+      font-size:0.72rem;
+      letter-spacing:0.14em;
+      text-transform:uppercase;
+      font-weight:800;
+    }
+
+    .story-number{
+      width:40px;
+      height:40px;
+      display:grid;
+      place-items:center;
+      border-radius:50%;
+      background:
+        linear-gradient(
+          180deg,
+          rgba(255,235,199,1),
+          rgba(226,195,154,1) 48%,
+          rgba(185,141,98,1)
+        );
+      color:#17110e;
+      font-weight:900;
+      letter-spacing:0;
+      flex-shrink:0;
+      box-shadow:
+        0 10px 24px rgba(0,0,0,0.26),
+        0 0 0 7px rgba(226,195,154,0.075);
+    }
+
+    .story-card h3{
+      font-size:clamp(1.42rem,2.18vw,2.05rem);
+      line-height:1.06;
+      letter-spacing:0;
+      margin-bottom:16px;
+    }
+
+    .story-card p{
+      color:var(--muted);
+      font-size:1rem;
+      line-height:1.85;
+      margin-bottom:44px;
+    }
+
+    .story-link{
+      position:absolute;
+      left:28px;
+      bottom:26px;
+      display:inline-flex;
+      align-items:center;
+      gap:10px;
+      color:var(--accent);
+      font-weight:800;
+      transition:0.25s ease;
+    }
+
+    .story-card:hover .story-link{
+      gap:14px;
+      color:var(--text);
+    }
+
+    .story-card.instagram-card{
+      display:flex;
+      flex-direction:column;
+      min-height:390px;
+    }
+
+    .story-card.instagram-card .story-meta{
+      margin:18px 0 18px;
+    }
+
+    .story-card.instagram-card p{
+      margin-bottom:22px;
+    }
+
+    .story-card.instagram-card .story-link{
+      position:static;
+      left:auto;
+      bottom:auto;
+      margin-top:auto;
+    }
+
+    .story-instagram-preview{
+      display:grid;
+      grid-template-columns:repeat(2,minmax(0,1fr));
+      gap:10px;
+      margin:8px 0 18px;
+      pointer-events:none;
+    }
+
+    .story-instagram-preview figure{
+      position:relative;
+      margin:0;
+      border-radius:16px;
+      overflow:hidden;
+      border:1px solid rgba(255,255,255,0.09);
+      box-shadow:
+        0 16px 38px rgba(0,0,0,0.26),
+        inset 0 1px 0 rgba(255,255,255,0.08);
+      background:rgba(255,255,255,0.04);
+    }
+
+    .story-instagram-preview figure:nth-child(1){
+      transform:rotate(-1.2deg);
+    }
+
+    .story-instagram-preview figure:nth-child(2){
+      transform:translateY(8px) rotate(0.8deg);
+    }
+
+    .story-instagram-preview figure:nth-child(3){
+      grid-column:1 / -1;
+      transform:rotate(-0.45deg);
+    }
+
+    .story-instagram-preview img{
+      width:100%;
+      aspect-ratio:4 / 5;
+      object-fit:cover;
+      object-position:center center;
+      transition:0.45s ease;
+    }
+
+    .story-instagram-preview figure:nth-child(3) img{
+      aspect-ratio:16 / 8;
+    }
+
+    .story-instagram-preview figure::after{
+      content:"";
+      position:absolute;
+      inset:0;
+      background:
+        linear-gradient(
+          180deg,
+          rgba(23,17,14,0.04),
+          rgba(23,17,14,0.2)
+        );
+      pointer-events:none;
+    }
+
+    .story-card.instagram-card:hover .story-instagram-preview img{
+      transform:scale(1.035);
+    }
+
+    .board-message{
+      margin-top:34px;
+      padding-top:30px;
+      border-top:1px solid rgba(226,195,154,0.18);
+      display:flex;
+      align-items:center;
+      justify-content:space-between;
+      gap:24px;
+    }
+
+    .board-message p{
+      color:var(--muted);
+      font-size:1rem;
+      line-height:1.75;
+      max-width:660px;
+    }
+
+    .note-section{
+      padding-top:70px;
+    }
+
+    .note-card{
+      padding:46px;
+      border-radius:42px;
+      display:grid;
+      grid-template-columns:1fr auto;
+      gap:32px;
+      align-items:center;
+    }
+
+    .note-card h2{
+      font-size:clamp(2rem,4vw,3.3rem);
+      line-height:1;
+      letter-spacing:0;
+      margin-bottom:18px;
+    }
+
+    .note-card p{
+      color:var(--muted);
+      font-size:1.06rem;
+      line-height:1.9;
+      max-width:780px;
+    }
+
+    footer{
+      padding:40px 0 60px;
+      text-align:center;
+      color:var(--muted);
+      font-size:0.9rem;
+      display:flex;
+      flex-direction:row;
+      flex-wrap:wrap;
+      justify-content:center;
+      gap:8px 12px;
+      align-items:center;
+    }
+
+    footer div{
+      flex:0 0 100%;
+    }
+
+    footer a:hover{
+      color:var(--accent);
+    }
+
+    .footer-separator{
+      color:rgba(226,195,154,0.72);
+    }
+
+    @media(max-width:920px){
+      .nav{
+        display:none;
+      }
+
+      .logo img{
+        width:347px;
+        max-width:38vw;
+        max-height:49px;
+      }
+
+      .hero{
+        display:none;
+      }
+
+      section{
+        padding:80px 0;
+      }
+
+      .board-section{
+        padding-top:132px;
+      }
+
+      .board{
+        padding:34px;
+        border-radius:34px;
+        clip-path:inset(0 round 34px);
+      }
+
+      .story-grid{
+        grid-template-columns:1fr;
+      }
+
+      .board-message{
+        align-items:stretch;
+        flex-direction:column;
+      }
+
+      .story-card,
+      .story-card:nth-child(2),
+      .story-card:nth-child(3),
+      .story-card:nth-child(5){
+        min-height:280px;
+        transform:none;
+      }
+
+      .story-card.instagram-card{
+        min-height:390px;
+      }
+
+      .story-card:hover,
+      .story-card:nth-child(2):hover,
+      .story-card:nth-child(3):hover,
+      .story-card:nth-child(5):hover{
+        transform:translateY(-4px);
+      }
+
+      .story-card-image img{
+        max-width:300px;
+      }
+
+      .note-card{
+        grid-template-columns:1fr;
+        padding:34px;
+        border-radius:34px;
+      }
+
+      .note-card .button{
+        width:100%;
+      }
+    }
+
+    @media(max-width:620px){
+      .hero-actions{
+        flex-direction:column;
+      }
+
+      .button,
+      .secondary-button{
+        width:100%;
+        text-align:center;
+      }
+
+      .section-title h1{
+        font-size:clamp(2.7rem,15vw,4rem);
+      }
+
+      .hero-text{
+        font-size:1.04rem;
+      }
+
+      .story-instagram-preview{
+        gap:9px;
+      }
+    }
+
+    @media(prefers-reduced-motion:reduce){
+      html{
+        scroll-behavior:auto;
+      }
+
+      *,
+      *::before,
+      *::after{
+        transition:none !important;
+      }
+
+      .story-card,
+      .story-card:nth-child(2),
+      .story-card:nth-child(3),
+      .story-card:nth-child(5){
+        transform:none;
+      }
+    }
+
+    .mobile-menu-toggle{
+      display:none;
+      width:26px;
+      height:34px;
+      border:none;
+      border-radius:0;
+      background:transparent;
+      color:var(--accent);
+      cursor:pointer;
+      align-items:center;
+      justify-content:center;
+      flex-shrink:0;
+      padding:0;
+      font-size:1.35rem;
+      line-height:1;
+      font-weight:300;
+      letter-spacing:0;
+      transition:0.3s ease;
+    }
+
+    .mobile-menu-toggle:hover,
+    .mobile-menu-toggle[aria-expanded="true"]{
+      color:var(--text);
+      transform:rotate(45deg);
+    }
+
+    .mobile-nav-scrim{
+      position:fixed;
+      inset:0;
+      z-index:1400;
+      background:rgba(10,7,6,0.34);
+      opacity:0;
+      pointer-events:none;
+      transition:0.28s ease;
+    }
+
+    .mobile-nav-panel{
+      position:fixed;
+      left:14px;
+      right:14px;
+      bottom:14px;
+      z-index:1500;
+      padding:18px;
+      border-radius:28px;
+      background:linear-gradient(145deg,rgba(47,34,26,0.82),rgba(18,13,10,0.78));
+      border:1px solid rgba(255,255,255,0.09);
+      box-shadow:0 24px 70px rgba(0,0,0,0.38),inset 0 1px 0 rgba(255,255,255,0.06);
+      backdrop-filter:blur(28px);
+      -webkit-backdrop-filter:blur(28px);
+      transform:translateY(calc(100% + 24px));
+      opacity:0;
+      pointer-events:none;
+      transition:0.34s cubic-bezier(.2,.8,.2,1);
+    }
+
+    .mobile-nav-panel.open{
+      transform:translateY(0);
+      opacity:1;
+      pointer-events:auto;
+    }
+
+    .mobile-nav-scrim.open{
+      opacity:1;
+      pointer-events:auto;
+    }
+
+    .mobile-nav-head{
+      display:flex;
+      align-items:center;
+      justify-content:space-between;
+      gap:16px;
+      padding:2px 2px 12px;
+      color:var(--accent);
+      font-size:0.72rem;
+      letter-spacing:0.18em;
+      text-transform:uppercase;
+    }
+
+    .mobile-nav-close{
+      width:36px;
+      height:36px;
+      border:none;
+      border-radius:999px;
+      background:rgba(255,255,255,0.06);
+      color:var(--muted);
+      font-size:1.2rem;
+      line-height:1;
+      cursor:pointer;
+    }
+
+    .mobile-nav-links{
+      display:grid;
+    }
+
+    .mobile-nav-links a{
+      display:flex;
+      align-items:center;
+      justify-content:space-between;
+      gap:18px;
+      min-height:54px;
+      padding:0 2px;
+      border-top:1px solid rgba(255,255,255,0.075);
+      color:var(--text);
+      font-size:1rem;
+      letter-spacing:0.02em;
+    }
+
+    .mobile-nav-links a::after{
+      content:"";
+      width:6px;
+      height:6px;
+      border-top:1px solid var(--accent);
+      border-right:1px solid var(--accent);
+      transform:rotate(45deg);
+      opacity:0.68;
+    }
+
+    body.mobile-nav-open{
+      overflow:hidden;
+    }
+
+    @media(max-width:920px){
+      .mobile-menu-toggle{
+        display:inline-flex;
+      }
+
+      .header-inner{
+        gap:14px;
+        padding:7px 18px;
+      }
+    }
+
+    @media(max-width:430px){
+      .header-inner{
+        gap:10px;
+        padding:7px 14px;
+      }
+
+      .logo img{
+        max-width:34vw;
+        max-height:44px;
+      }
+
+      .lang{
+        gap:5px;
+      }
+
+      .lang button{
+        padding:7px 10px;
+      }
+    }
+  </style>
+</head>
+
+<body id="top">
+<a class="skip-link" href="#main-content">Zum Inhalt springen</a>
+
+<header>
+  <div class="header-inner">
+
+    <a class="logo" href="index.html" aria-label="Zur Startseite">
+      <img src="images/irka_firka_logo_gross.png?v=20260521-clean" alt="Irka-Firka Logo" width="1160" height="366">
+    </a>
+
+    <nav class="nav" aria-label="Hauptnavigation">
+      <a href="index.html#kontakt" id="nav-contact">Gefunden?</a>
+      <a href="index.html#about" id="nav-about">Über Irka&#8209;Firka</a>
+      <a href="regeln.html" id="nav-rules">Umgangstipps</a>
+      <a href="index.html#faq" id="nav-faq">FAQ</a>
+      <a href="stories.html" id="nav-stories" class="active" aria-current="page">Stories</a>
+      <a href="index.html#instagram" id="nav-instagram">Instagram</a>
+    </nav>
+
+    <div class="lang">
+      <button class="active" onclick="setLanguage('de')" aria-label="Sprache Deutsch">DE</button>
+      <button onclick="setLanguage('en')" aria-label="Switch to English">EN</button>
+    </div>
+
+    <button class="mobile-menu-toggle" id="mobile-menu-toggle" type="button" aria-label="Navigation öffnen" aria-expanded="false" aria-controls="mobile-nav-panel">+</button>
+
+  </div>
+</header>
+
+<div class="mobile-nav-scrim" id="mobile-nav-scrim" hidden></div>
+
+<aside class="mobile-nav-panel" id="mobile-nav-panel" aria-hidden="true">
+  <div class="mobile-nav-head">
+    <span id="mobile-nav-title">Navigation</span>
+    <button class="mobile-nav-close" type="button" id="mobile-nav-close" aria-label="Navigation schließen">&times;</button>
+  </div>
+  <nav class="mobile-nav-links" aria-label="Mobile Navigation">
+    <a href="index.html#kontakt" id="mobile-nav-contact">Gefunden?</a>
+    <a href="index.html#about" id="mobile-nav-about">Über Irka&#8209;Firka</a>
+    <a href="regeln.html" id="mobile-nav-rules">Umgangstipps</a>
+    <a href="index.html#faq" id="mobile-nav-faq">FAQ</a>
+    <a href="stories.html" id="mobile-nav-stories" aria-current="page">Stories</a>
+    <a href="index.html#instagram" id="mobile-nav-instagram">Instagram</a>
+  </nav>
+</aside>
+
+<main id="main-content">
+
+  <section class="hero">
+    <div class="container hero-grid">
+
+      <div>
+        <div class="section-title">
+          <span id="hero-kicker">Inspiriert durch <span class="nowrap">Irka&#8209;Firka</span></span>
+          <h1 id="hero-title">Stories</h1>
+        </div>
+
+        <p class="hero-text" id="hero-text">
+          Kleine Geschichten, Anekdoten, Gedanken und Wissenswertes rund um <span class="nowrap">Irka&#8209;Firka</span>, den Puli und das Leben mit einem eigenwilligen kleinen Hütehund.
+        </p>
+
+        <div class="hero-actions">
+          <a class="button" href="#stories-board" id="hero-button">Zur Pinnwand</a>
+          <a class="secondary-button" href="index.html" id="hero-back">Zur Startseite</a>
+        </div>
+      </div>
+
+      <div class="hero-image">
+        <img src="images/irka_stories.webp"
+             alt="Irka-Firka auf einer Decke"
+             width="1086"
+             height="1448"
+             loading="lazy"
+             decoding="async">
+      </div>
+
+    </div>
+  </section>
+
+  <section class="board-section" id="stories-board">
+    <div class="container">
+
+      <div class="section-title">
+        <h2 id="board-title-full">Irka&#8209;Firkas Pinnwand</h2>
+      </div>
+
+      <div class="board glass">
+
+        <p class="board-intro" id="board-intro">
+          Dies ist eine Sammlung kleinerer und manchmal auch größerer Beiträge. Manche sind Geschichten aus dem Alltag, manche erklären Besonderheiten der Rasse Puli und andere sind Gedanken über das Zusammenleben mit <span class="nowrap">Irka&#8209;Firka</span>. Viel Vergnügen beim Schmökern.
+        </p>
+
+        <div class="story-grid">
+
+          <a class="story-card" href="Stories/Beitrag1.html">
+            <div class="story-card-image">
+              <img src="Stories/Stories_Images/irka_fotoecken_transparent_website.webp"
+                   alt="Weißer Puli auf einer Wiese in einem Fotoecken-Rahmen"
+                   width="1024"
+                   height="1024"
+                   loading="lazy"
+                   decoding="async">
+            </div>
+
+            <div class="story-meta">
+              <span class="story-number">01</span>
+              <span id="story1-tag">Puli-Wissen</span>
+            </div>
+
+            <h3 id="story1-title">Warum ein Puli?</h3>
+
+            <p id="story1-text">
+              Jede Hunderasse ist interessant. Für mich kam nur ein Puli in Frage.
+            </p>
+
+            <span class="story-link" id="story1-link">
+              Lesen <i class="fa-solid fa-arrow-right"></i>
+            </span>
+          </a>
+
+          <a class="story-card" href="Stories/Beitrag2.html">
+            <div class="story-card-image">
+              <img src="Stories/Stories_Images/irka_nase_polaroid_natuerlich_website.webp"
+                   alt="Nahaufnahme von Irka-Firka im Polaroid-Stil"
+                   width="1419"
+                   height="1546"
+                   loading="lazy"
+                   decoding="async">
+            </div>
+
+            <div class="story-meta">
+              <span class="story-number">02</span>
+              <span id="story2-tag">ALLTAG</span>
+            </div>
+
+            <h3 id="story2-title">Was ein Hund besser macht</h3>
+
+            <p id="story2-text">
+              Warum ein Hund? Ein Plädoyer.
+            </p>
+
+            <span class="story-link" id="story2-link">
+              Lesen <i class="fa-solid fa-arrow-right"></i>
+            </span>
+          </a>
+
+          <a class="story-card" href="Stories/Beitrag3.html">
+            <div class="story-card-image">
+              <img src="Stories/Stories_Images/puli_hirte_historisch_polaroid_website.webp"
+                   alt="Historische Darstellung eines Puli mit Hirtenmotiv im Polaroid-Stil"
+                   width="1296"
+                   height="1183"
+                   loading="lazy"
+                   decoding="async">
+            </div>
+
+            <div class="story-meta">
+              <span class="story-number">03</span>
+              <span id="story3-tag">Herkunft</span>
+            </div>
+
+            <h3 id="story3-title">Die Geschichte des Puli</h3>
+
+            <p id="story3-text">
+              Der Puli ist eine sehr alte Rasse. Hier ein kurzer Überblick.
+            </p>
+
+            <span class="story-link" id="story3-link">
+              Lesen <i class="fa-solid fa-arrow-right"></i>
+            </span>
+          </a>
+
+          <a class="story-card" href="Stories/Beitrag4.html">
+            <div class="story-card-image">
+              <img src="Stories/Stories_Images/puli_zieht_ein_pin_transparent.png"
+                   alt="Puli am Strand auf einem angepinnten Foto"
+                   width="866"
+                   height="1153"
+                   loading="lazy"
+                   decoding="async">
+            </div>
+
+            <div class="story-meta">
+              <span class="story-number">04</span>
+              <span id="story4-tag">ALLTAG</span>
+            </div>
+
+            <h3 id="story4-title">Ein Puli zieht ein</h3>
+
+            <p id="story4-text">
+              Wenn ein junger Hund einzieht, verändert sich so einiges.
+            </p>
+
+            <span class="story-link" id="story4-link">
+              Lesen <i class="fa-solid fa-arrow-right"></i>
+            </span>
+          </a>
+
+          <a class="story-card" href="Stories/Beitrag5.html">
+            <div class="story-card-image">
+              <img src="Stories/Stories_Images/irka_chemie_tv_website_komplett.webp"
+                   alt="Irka-Firka als Wissenschaftler in einem alten Röhrenfernseher"
+                   width="957"
+                   height="1237"
+                   loading="lazy"
+                   decoding="async">
+            </div>
+
+            <div class="story-meta">
+              <span class="story-number">05</span>
+              <span id="story5-tag">WISSEN</span>
+            </div>
+
+            <h3 id="story5-title">Nicht nur eine Frage der Chemie</h3>
+
+            <p id="story5-text">
+              Die spezielle Verbindung von Mensch und Hund.
+            </p>
+
+            <span class="story-link" id="story5-link">
+              Lesen <i class="fa-solid fa-arrow-right"></i>
+            </span>
+          </a>
+
+          <a class="story-card instagram-card"
+             href="https://www.instagram.com/irka_firka_the_puli"
+             target="_blank"
+             rel="noopener noreferrer">
+
+            <div class="story-instagram-preview" aria-label="Fotos von Irka-Firka auf Instagram">
+              <figure>
+                <img src="images/momente/irka-gras.jpeg?v=20260522-2"
+                     alt="Irka-Firka liegt im Gras"
+                     loading="lazy"
+                     decoding="async">
+              </figure>
+
+              <figure>
+                <img src="images/momente/irka-wald.jpeg?v=20260522-2"
+                     alt="Irka-Firka nach einem Spaziergang im Wald"
+                     loading="lazy"
+                     decoding="async">
+              </figure>
+
+              <figure>
+                <img src="images/momente/irka-zuhause.jpeg?v=20260522-2"
+                     alt="Irka-Firka schaut verspielt in die Kamera"
+                     loading="lazy"
+                     decoding="async">
+              </figure>
+            </div>
+
+            <div class="story-meta">
+              <span class="story-number">06</span>
+              <span id="story6-tag">Alltagsmomente</span>
+            </div>
+
+            <h3 id="story6-title">Noch mehr <span class="nowrap">Irka&#8209;Firka</span></h3>
+
+            <p id="story6-text">
+              Schnappschüsse, kurze Videos und kleine Abenteuer aus <span class="nowrap">Irka&#8209;Firkas</span> Alltag.
+            </p>
+
+            <span class="story-link" id="story6-link">
+              Zu Instagram <i class="fa-brands fa-instagram"></i>
+            </span>
+          </a>
+
+        </div>
+
+        <div class="board-message">
+          <p id="board-message-text">
+            Hast du Gedanken zu diesen Beiträgen? Dann schreibe doch eine Nachricht.
+          </p>
+
+          <a class="secondary-button" href="nachricht.html" id="board-message-button">
+            Nachricht
+          </a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="note-section">
+    <div class="container">
+
+      <div class="note-card glass">
+        <div>
+          <h2 id="note-title">Eine wachsende Sammlung</h2>
+
+          <p id="note-text">
+            Die Pinnwand wird nach und nach um neue Beiträge erweitert. Es lohnt sich also, immer mal wieder vorbeizuschauen.
+          </p>
+        </div>
+
+        <a class="button" href="index.html" id="note-button">
+          Zurück zur Startseite
+        </a>
+      </div>
+
+    </div>
+  </section>
+
+</main>
+
+<footer>
+  <div>© 2026</div>
+  <a href="impressum.html#impressum" id="footer-imprint">Impressum</a>
+  <span class="footer-separator" aria-hidden="true">·</span>
+  <a href="impressum.html#datenschutz" id="footer-privacy">Datenschutz</a>
+</footer>
+
+<script>
+  const STORY_COUNT = 6;
+
+  const translations = {
+    de:{
+      navContact:"Gefunden?",
+      navAbout:"Über Irka-Firka",
+      navRules:"Umgangstipps",
+      navFaq:"FAQ",
+      navStories:"Stories",
+      navInstagram:"Instagram",
+
+      heroKicker:"Inspiriert durch Irka-Firka",
+      heroTitle:"Stories",
+      heroText:"Kleine Geschichten, Anekdoten, Gedanken und Wissenswertes rund um Irka-Firka, den Puli und das Leben mit einem eigenwilligen kleinen Hütehund.",
+      heroButton:"Zur Pinnwand",
+      heroBack:"Zur Startseite",
+
+      boardTitle:"Irka&#8209;Firkas Pinnwand",
+      boardIntro:"Dies ist eine Sammlung kleinerer und manchmal auch größerer Beiträge. Manche sind Geschichten aus dem Alltag, manche erklären Besonderheiten der Rasse Puli und andere sind Gedanken über das Zusammenleben mit Irka-Firka. Viel Vergnügen beim Schmökern.",
+
+      story1Tag:"Puli-Wissen",
+      story1Title:"Warum ein Puli?",
+      story1Text:"Jede Hunderasse ist interessant. Für mich kam nur ein Puli in Frage.",
+      story1Link:"Lesen",
+
+      story2Tag:"ALLTAG",
+      story2Title:"Was ein Hund besser macht",
+      story2Text:"Warum ein Hund? Ein Plädoyer.",
+      story2Link:"Lesen",
+
+      story3Tag:"Herkunft",
+      story3Title:"Die Geschichte des Puli",
+      story3Text:"Der Puli ist eine sehr alte Rasse. Hier ein kurzer Überblick.",
+      story3Link:"Lesen",
+
+      story4Tag:"ALLTAG",
+      story4Title:"Ein Puli zieht ein",
+      story4Text:"Wenn ein junger Hund einzieht, verändert sich so einiges.",
+      story4Link:"Lesen",
+
+      story5Tag:"WISSEN",
+      story5Title:"Nicht nur eine Frage der Chemie",
+      story5Text:"Die spezielle Verbindung von Mensch und Hund.",
+      story5Link:"Lesen",
+
+      story6Tag:"Alltagsmomente",
+      story6Title:"Noch mehr Irka-Firka",
+      story6Text:"Schnappschüsse, kurze Videos und kleine Abenteuer aus Irka-Firkas Alltag.",
+      story6Link:"Zu Instagram",
+
+      boardMessageText:"Hast du Gedanken zu diesen Beiträgen? Dann schreibe doch eine Nachricht.",
+      boardMessageButton:"Nachricht",
+
+      noteTitle:"Eine wachsende Sammlung",
+      noteText:"Die Pinnwand wird nach und nach um neue Beiträge erweitert. Es lohnt sich also, immer mal wieder vorbeizuschauen.",
+      noteButton:"Zurück zur Startseite",
+
+      footerImprint:"Impressum",
+      footerPrivacy:"Datenschutz"
+    },
+
+    en:{
+      navContact:"Found him?",
+      navAbout:"About Irka-Firka",
+      navRules:"Interaction tips",
+      navFaq:"FAQ",
+      navStories:"Stories",
+      navInstagram:"Instagram",
+
+      heroKicker:"Inspired by Irka-Firka",
+      heroTitle:"Stories",
+      heroText:"Little stories, anecdotes, thoughts and interesting facts about Irka-Firka, the Puli and life with a strong-willed little herding dog.",
+      heroButton:"Go to board",
+      heroBack:"Back to homepage",
+
+      boardTitle:"Irka&#8209;Firka’s pinboard",
+      boardIntro:"This is a collection of smaller and sometimes larger posts. Some are everyday stories, some explain special features of the Puli breed, and others are thoughts about life with Irka-Firka. Enjoy browsing.",
+
+      story1Tag:"Puli knowledge",
+      story1Title:"Why a Puli?",
+      story1Text:"Every dog breed is interesting. For me, only a Puli was an option.",
+      story1Link:"Read",
+
+      story2Tag:"EVERYDAY LIFE",
+      story2Title:"What a dog makes better",
+      story2Text:"Why a dog? A plea.",
+      story2Link:"Read",
+
+      story3Tag:"Origin",
+      story3Title:"The history of the Puli",
+      story3Text:"The Puli is a very old breed. Here is a brief overview.",
+      story3Link:"Read",
+
+      story4Tag:"EVERYDAY LIFE",
+      story4Title:"A Puli moves in",
+      story4Text:"When a young dog moves in, quite a few things change.",
+      story4Link:"Read",
+
+      story5Tag:"KNOWLEDGE",
+      story5Title:"Not just a matter of chemistry",
+      story5Text:"The special bond between humans and dogs.",
+      story5Link:"Read",
+
+      story6Tag:"Everyday moments",
+      story6Title:"More Irka-Firka",
+      story6Text:"Snapshots, short videos and small adventures from Irka-Firka’s everyday life.",
+      story6Link:"To Instagram",
+
+      boardMessageText:"Do you have thoughts about these posts? Then feel free to write a message.",
+      boardMessageButton:"Message",
+
+      noteTitle:"A growing collection",
+      noteText:"The pinboard will gradually be expanded with new posts. It is worth checking back every now and then.",
+      noteButton:"Back to homepage",
+
+      footerImprint:"Imprint",
+      footerPrivacy:"Privacy"
+    }
+  };
+
+  function noWrapIrka(text){
+    return String(text)
+      .replace(/Irka-Firka’s/g, '<span class="nowrap">Irka&#8209;Firka’s</span>')
+      .replace(/Irka-Firkas/g, '<span class="nowrap">Irka&#8209;Firkas</span>')
+      .replace(/Irka-Firka/g, '<span class="nowrap">Irka&#8209;Firka</span>');
+  }
+
+  function setText(id, value){
+    const element = document.getElementById(id);
+    if(element){
+      element.innerHTML = noWrapIrka(value);
+    }
+  }
+
+  function setHtml(id, value){
+    const element = document.getElementById(id);
+    if(element){
+      element.innerHTML = value;
+    }
+  }
+
+  function setStoryLink(id, value){
+    const element = document.getElementById(id);
+    if(element){
+      const icon = id === "story6-link"
+        ? "fa-brands fa-instagram"
+        : "fa-solid fa-arrow-right";
+
+      element.innerHTML = `${noWrapIrka(value)} <i class="${icon}"></i>`;
+    }
+  }
+
+  const LANGUAGE_STORAGE_KEY = "irkaLanguage";
+
+  function getLanguagePreference(){
+    try {
+      const lang = localStorage.getItem(LANGUAGE_STORAGE_KEY);
+      return translations[lang] ? lang : "de";
+    } catch(error){
+      return "de";
+    }
+  }
+
+  function saveLanguagePreference(lang){
+    try {
+      localStorage.setItem(LANGUAGE_STORAGE_KEY, lang);
+    } catch(error){}
+  }
+
+  function setLanguage(lang){
+    if(!translations[lang]){
+      lang = "de";
+    }
+
+    const t = translations[lang];
+    saveLanguagePreference(lang);
+
+    document.documentElement.lang = lang;
+
+    setText("nav-contact", t.navContact);
+    setText("nav-about", t.navAbout);
+    setText("nav-rules", t.navRules);
+    setText("nav-faq", t.navFaq);
+    setText("nav-stories", t.navStories);
+    setText("nav-instagram", t.navInstagram);
+
+    setText("hero-kicker", t.heroKicker);
+    setText("hero-title", t.heroTitle);
+    setText("hero-text", t.heroText);
+    setText("hero-button", t.heroButton);
+    setText("hero-back", t.heroBack);
+
+    setHtml("board-title-full", t.boardTitle);
+    setText("board-intro", t.boardIntro);
+
+    for(let i = 1; i <= STORY_COUNT; i++){
+      setText(`story${i}-tag`, t[`story${i}Tag`]);
+      setText(`story${i}-title`, t[`story${i}Title`]);
+      setText(`story${i}-text`, t[`story${i}Text`]);
+      setStoryLink(`story${i}-link`, t[`story${i}Link`]);
+    }
+
+    setText("note-title", t.noteTitle);
+    setText("note-text", t.noteText);
+    setText("note-button", t.noteButton);
+    setText("board-message-text", t.boardMessageText);
+    setText("board-message-button", t.boardMessageButton);
+
+    setText("footer-imprint", t.footerImprint);
+    setText("footer-privacy", t.footerPrivacy);
+
+    document.querySelectorAll(".lang button")
+      .forEach(btn => btn.classList.remove("active"));
+
+    const activeButton = document.querySelector(`.lang button[onclick="setLanguage('${lang}')"]`);
+    if(activeButton){
+      activeButton.classList.add("active");
+    }
+
+    syncMobileNavLabels();
+  }
+
+  function syncMobileNavLabels(){
+    const pairs = [
+      ["nav-contact", "mobile-nav-contact"],
+      ["nav-about", "mobile-nav-about"],
+      ["nav-rules", "mobile-nav-rules"],
+      ["nav-faq", "mobile-nav-faq"],
+      ["nav-stories", "mobile-nav-stories"],
+      ["nav-instagram", "mobile-nav-instagram"]
+    ];
+
+    pairs.forEach(function(pair){
+      const source = document.getElementById(pair[0]);
+      const target = document.getElementById(pair[1]);
+      if(source && target){
+        target.innerHTML = source.innerHTML;
+      }
+    });
+
+    const lang = document.documentElement.lang === "en" ? "en" : "de";
+    const title = document.getElementById("mobile-nav-title");
+    const toggle = document.getElementById("mobile-menu-toggle");
+    const close = document.getElementById("mobile-nav-close");
+
+    if(title){
+      title.innerText = "Navigation";
+    }
+
+    if(toggle){
+      toggle.setAttribute("aria-label", lang === "en" ? "Open navigation" : "Navigation öffnen");
+    }
+
+    if(close){
+      close.setAttribute("aria-label", lang === "en" ? "Close navigation" : "Navigation schließen");
+    }
+  }
+
+  function setMobileNav(open){
+    const panel = document.getElementById("mobile-nav-panel");
+    const scrim = document.getElementById("mobile-nav-scrim");
+    const toggle = document.getElementById("mobile-menu-toggle");
+
+    if(!panel || !scrim || !toggle) return;
+
+    panel.classList.toggle("open", open);
+    scrim.classList.toggle("open", open);
+    document.body.classList.toggle("mobile-nav-open", open);
+    panel.setAttribute("aria-hidden", open ? "false" : "true");
+    toggle.setAttribute("aria-expanded", open ? "true" : "false");
+    scrim.hidden = !open;
+  }
+
+  function toggleMobileNav(){
+    const panel = document.getElementById("mobile-nav-panel");
+    if(panel){
+      setMobileNav(!panel.classList.contains("open"));
+    }
+  }
+
+  function initMobileNav(){
+    const toggle = document.getElementById("mobile-menu-toggle");
+    const close = document.getElementById("mobile-nav-close");
+    const scrim = document.getElementById("mobile-nav-scrim");
+
+    if(!toggle || !close || !scrim) return;
+
+    toggle.addEventListener("click", toggleMobileNav);
+
+    close.addEventListener("click", function(){
+      setMobileNav(false);
+    });
+
+    scrim.addEventListener("click", function(){
+      setMobileNav(false);
+    });
+
+    document.querySelectorAll(".mobile-nav-links a").forEach(function(link){
+      link.addEventListener("click", function(){
+        setMobileNav(false);
+      });
+    });
+
+    document.addEventListener("keydown", function(event){
+      if(event.key === "Escape"){
+        setMobileNav(false);
+      }
+    });
+
+    window.addEventListener("resize", function(){
+      if(!window.matchMedia("(max-width:920px)").matches){
+        setMobileNav(false);
+      }
+    });
+
+    syncMobileNavLabels();
+  }
+
+  setLanguage(getLanguagePreference());
+  initMobileNav();
+</script>
+
+</body>
+</html>

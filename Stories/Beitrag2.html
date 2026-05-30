@@ -1,0 +1,1157 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+  <!-- =========================================================
+       EINZELBEITRAG / IRKA-FIRKA STORIES
+       Datei: Stories/Beitrag2.html
+
+       Bilder für diesen Beitrag:
+       Stories/Stories_Images/
+
+       Sprachwechsel:
+       - Texte im Objekt "translations" unten bearbeiten.
+       - articleContent enthält den eigentlichen Beitragstext.
+       ========================================================= -->
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Was ein Hund besser macht | Irka‑Firka Stories</title>
+<meta name="description" content="Was ein Hund besser macht: Gedanken darüber, wie ein Hund Alltag, Stimmung und Blick auf die Welt verändern kann.">
+  <link rel="icon" type="image/png" href="../images/favicon.png">
+  <meta name="robots" content="noindex,nofollow,noarchive,nosnippet">
+  <meta name="googlebot" content="noindex,nofollow">
+
+<link rel="stylesheet" href="../assets/fonts/inter/inter.css">
+<link rel="stylesheet" href="../assets/css/site-shared.css">
+  
+<style>
+/* =========================================================
+   01. BASIS / VARIABLEN
+   ========================================================= */
+*{margin:0;padding:0;box-sizing:border-box}
+:root{--bg:#17110e;--text:#fff7ef;--muted:#c6b6a8;--accent:#e2c39a;--accent-dark:#b98d62}
+html{scroll-behavior:smooth}
+body{
+  font-family:'Inter',sans-serif;
+  background:linear-gradient(180deg,#3a2a20 0%,#302219 18%,#251a14 42%,#1a120f 72%,#0f0b09 100%);
+  color:var(--text);line-height:1.8;overflow-x:hidden;-webkit-font-smoothing:antialiased
+}
+@media(min-width:921px){body{background:linear-gradient(180deg,#463125 0%,#3a291f 16%,#2b1f18 38%,#1c1410 70%,#0f0b09 100%)}}
+img{max-width:100%;display:block}a{color:inherit;text-decoration:none}a:focus-visible,button:focus-visible,textarea:focus-visible,input:focus-visible{outline:2px solid var(--accent);outline-offset:4px}.container{width:min(1120px,92%);margin:auto}
+
+/* =========================================================
+   02. HEADER / NAVIGATION
+   ========================================================= */
+header{position:fixed;top:18px;left:0;width:100%;padding:0 18px;z-index:1000}
+.header-inner{
+  width:min(1160px,96%);margin:auto;display:flex;justify-content:space-between;align-items:center;gap:22px;
+  padding:7px 22px;border-radius:999px;background:linear-gradient(135deg,rgba(255,255,255,.07),rgba(255,255,255,.015));
+  backdrop-filter:blur(30px);-webkit-backdrop-filter:blur(30px);border:1px solid rgba(255,255,255,.055);
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.07),0 12px 30px rgba(0,0,0,.14)
+}
+.logo{display:flex;align-items:center;justify-content:flex-start;flex:1 1 auto;min-width:0;overflow:hidden}
+.logo img{width:631px;max-width:24vw;max-height:66px;height:auto;object-fit:contain;object-position:left center;transform:translateY(1px);filter:none}
+.nav{display:flex;gap:18px;align-items:center;margin-left:auto;flex-shrink:0}
+.nav a{font-size:.78rem;letter-spacing:.075em;color:var(--muted);transition:.3s ease;position:relative;white-space:nowrap}
+.nav a:hover,.nav a.active{color:var(--text)}
+.nav a::after{content:"";position:absolute;left:0;bottom:-6px;width:0;height:1px;background:var(--accent);transition:.3s ease}
+.nav a:hover::after,.nav a.active::after{width:100%}
+.lang{display:flex;gap:8px;flex-shrink:0}
+.lang button{border:none;background:rgba(255,255,255,.08);color:var(--text);padding:8px 12px;border-radius:999px;font-size:.74rem;letter-spacing:.08em;cursor:pointer;transition:.3s ease}
+.lang button.active,.lang button:hover{background:var(--accent);color:#17110e}
+
+/* =========================================================
+   03. ARTIKEL
+   ========================================================= */
+.glass{background:linear-gradient(145deg,rgba(255,255,255,.09),rgba(255,255,255,.03));border:1px solid rgba(255,255,255,.1);backdrop-filter:blur(24px);-webkit-backdrop-filter:blur(24px);box-shadow:inset 0 1px 0 rgba(255,255,255,.08),0 30px 80px rgba(0,0,0,.22)}
+.button,.secondary-button{display:inline-flex;align-items:center;justify-content:center;gap:12px;padding:17px 34px;border-radius:999px;font-weight:800;transition:.3s ease}
+.button{background:linear-gradient(180deg,var(--accent),var(--accent-dark));color:#17110e}
+.button:hover{transform:translateY(-5px) scale(1.03);box-shadow:0 18px 40px rgba(185,141,98,.35)}
+.secondary-button{padding:17px 28px;background:rgba(255,255,255,.055);border:1px solid rgba(255,255,255,.08);color:var(--muted)}
+.secondary-button:hover{color:var(--text);border-color:rgba(226,195,154,.32);transform:translateY(-4px)}
+.article-section{padding:160px 0 90px}
+.article-shell{max-width:920px;padding:52px;border-radius:44px;margin:auto;overflow:hidden;isolation:isolate;clip-path:inset(0 round 44px)}
+.article-headline-row{
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:24px;
+  margin-bottom:14px;
+}
+
+.article-kicker{
+  display:block;
+  font-size:.78rem;
+  letter-spacing:.18em;
+  text-transform:uppercase;
+  color:var(--accent);
+}
+
+.article-date{
+  display:block;
+  color:var(--muted);
+  font-size:.78rem;
+  letter-spacing:.12em;
+  text-transform:uppercase;
+  white-space:nowrap;
+}
+h1{font-size:clamp(2.45rem,6vw,4.65rem);line-height:.95;letter-spacing:0;color:var(--text);text-shadow:0 18px 32px rgba(0,0,0,.38);margin-bottom:30px}
+.article-intro{color:var(--muted);font-size:1.16rem;line-height:1.95;max-width:760px;margin-bottom:38px}
+.article-meta{display:flex;flex-wrap:wrap;gap:12px;margin-bottom:36px}
+.article-pill{display:inline-flex;align-items:center;justify-content:center;padding:9px 14px;border-radius:999px;background:rgba(226,195,154,.09);border:1px solid rgba(226,195,154,.16);color:var(--accent);font-size:.76rem;letter-spacing:.12em;text-transform:uppercase;font-weight:800}
+.article-image{margin:8px 0 42px;border-radius:32px;overflow:hidden;border:1px solid rgba(255,255,255,.08);box-shadow:0 24px 60px rgba(0,0,0,.28)}
+.article-image img{width:100%;height:auto;object-fit:cover;border-radius:28px 28px 0 0}
+.article-image{
+  background:rgba(23,17,14,0.34);
+}
+
+.article-image img{
+  border-radius:28px 28px 0 0;
+}
+
+.article-caption{
+  display:block;
+  padding:14px 18px 16px;
+  color:#ead4b8;
+  font-size:.9rem;
+  line-height:1.65;
+  font-style:italic;
+  text-align:center;
+  background:rgba(23,17,14,0.42);
+}
+
+.article-image.float-left,
+.article-image.float-right{
+  width:min(44%,380px);
+  margin-top:8px;
+  margin-bottom:28px;
+}
+
+.article-image.float-left{
+  float:left;
+  margin-right:28px;
+}
+
+.article-image.float-right{
+  float:right;
+  margin-left:28px;
+}
+
+.article-content h2{
+  clear:both;
+}
+
+.article-content::after{
+  content:"";
+  display:block;
+  clear:both;
+}
+.article-content{color:var(--muted);font-size:1.06rem;line-height:1.95}
+.article-content h2{color:var(--text);font-size:clamp(1.7rem,3vw,2.4rem);line-height:1.05;letter-spacing:0;margin:44px 0 18px}
+.article-content p{margin-bottom:24px}.article-content strong{color:var(--text)}code{color:#ead4b8}
+.article-note{margin:34px 0;padding:22px 24px;border-radius:24px;background:rgba(226,195,154,.075);border:1px solid rgba(226,195,154,.12);color:#ead4b8}
+.article-message{margin:38px 0 0;padding:28px 0 0;border-top:1px solid rgba(226,195,154,.1);display:flex;align-items:center;justify-content:space-between;gap:18px;flex-wrap:wrap;color:var(--muted);font-size:.98rem;line-height:1.7}.article-message p{margin:0}.article-message .secondary-button{width:auto;padding:12px 22px;font-size:.92rem}
+.article-nav{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;margin-top:28px;padding-top:28px;border-top:1px solid rgba(226,195,154,.14)}
+footer{padding:40px 0 60px;text-align:center;color:var(--muted);font-size:.9rem;display:flex;flex-direction:column;gap:10px;align-items:center}footer a:hover{color:var(--accent)}
+
+footer{
+  flex-direction:row;
+  flex-wrap:wrap;
+  justify-content:center;
+  gap:8px 12px;
+}
+
+footer div{
+  flex:0 0 100%;
+}
+
+.footer-separator{
+  color:rgba(226,195,154,0.72);
+}
+@media(max-width:920px){
+  .article-headline-row{
+    align-items:flex-start;
+    flex-direction:column;
+    gap:8px;
+  }
+
+  .article-image.float-left,
+  .article-image.float-right{
+    float:none;
+    width:100%;
+    margin:8px 0 34px;
+  }
+
+  .article-caption{
+    padding:14px 18px 18px;
+  }
+
+  .nav{display:none}.logo img{width:347px;max-width:38vw;max-height:49px}
+  .article-section{padding:138px 0 70px}.article-shell{padding:34px;border-radius:34px;clip-path:inset(0 round 34px)}
+  .article-nav{flex-direction:column}.article-nav a,.article-nav span{width:100%}
+}
+@media(max-width:620px){h1{font-size:clamp(2.2rem,12vw,3.35rem)}.button,.secondary-button{width:100%;text-align:center}}
+
+
+.mobile-menu-toggle{
+  display:none;
+  width:26px;
+  height:34px;
+  border:none;
+  border-radius:0;
+  background:transparent;
+  color:var(--accent);
+  cursor:pointer;
+  align-items:center;
+  justify-content:center;
+  flex-shrink:0;
+  padding:0;
+  font-size:1.35rem;
+  line-height:1;
+  font-weight:300;
+  letter-spacing:0;
+  transition:0.3s ease;
+}
+
+.mobile-menu-toggle:hover,
+.mobile-menu-toggle[aria-expanded="true"]{
+  color:var(--text);
+  transform:rotate(45deg);
+}
+
+.mobile-nav-scrim{
+  position:fixed;
+  inset:0;
+  z-index:1400;
+  background:rgba(10,7,6,0.34);
+  opacity:0;
+  pointer-events:none;
+  transition:0.28s ease;
+}
+
+.mobile-nav-panel{
+  position:fixed;
+  left:14px;
+  right:14px;
+  bottom:14px;
+  z-index:1500;
+  padding:18px;
+  border-radius:28px;
+  background:linear-gradient(145deg,rgba(47,34,26,0.82),rgba(18,13,10,0.78));
+  border:1px solid rgba(255,255,255,0.09);
+  box-shadow:0 24px 70px rgba(0,0,0,0.38),inset 0 1px 0 rgba(255,255,255,0.06);
+  backdrop-filter:blur(28px);
+  -webkit-backdrop-filter:blur(28px);
+  transform:translateY(calc(100% + 24px));
+  opacity:0;
+  pointer-events:none;
+  transition:0.34s cubic-bezier(.2,.8,.2,1);
+}
+
+.mobile-nav-panel.open{
+  transform:translateY(0);
+  opacity:1;
+  pointer-events:auto;
+}
+
+.mobile-nav-scrim.open{
+  opacity:1;
+  pointer-events:auto;
+}
+
+.mobile-nav-head{
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:16px;
+  padding:2px 2px 12px;
+  color:var(--accent);
+  font-size:0.72rem;
+  letter-spacing:0.18em;
+  text-transform:uppercase;
+}
+
+.mobile-nav-close{
+  width:36px;
+  height:36px;
+  border:none;
+  border-radius:999px;
+  background:rgba(255,255,255,0.06);
+  color:var(--muted);
+  font-size:1.2rem;
+  line-height:1;
+  cursor:pointer;
+}
+
+.mobile-nav-links{
+  display:grid;
+}
+
+.mobile-nav-links a{
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:18px;
+  min-height:54px;
+  padding:0 2px;
+  border-top:1px solid rgba(255,255,255,0.075);
+  color:var(--text);
+  font-size:1rem;
+  letter-spacing:0.02em;
+}
+
+.mobile-nav-links a::after{
+  content:"";
+  width:6px;
+  height:6px;
+  border-top:1px solid var(--accent);
+  border-right:1px solid var(--accent);
+  transform:rotate(45deg);
+  opacity:0.68;
+}
+
+body.mobile-nav-open{
+  overflow:hidden;
+}
+
+@media(max-width:920px){
+  .mobile-menu-toggle{
+    display:inline-flex;
+  }
+
+  .header-inner{
+    gap:14px;
+    padding:7px 18px;
+  }
+}
+
+@media(max-width:430px){
+  .header-inner{
+    gap:10px;
+    padding:7px 14px;
+  }
+
+  .logo img{
+    max-width:34vw;
+    max-height:44px;
+  }
+
+  .lang{
+    gap:5px;
+  }
+
+  .lang button{
+    padding:7px 10px;
+  }
+}
+
+@media(max-width:620px){.article-message{justify-content:center;text-align:center;gap:12px}.article-message p{flex:0 0 100%}.article-message .secondary-button{width:auto;min-width:126px;padding:10px 18px;font-size:.86rem}}
+</style>
+
+</head>
+
+<body id="top">
+<a class="skip-link" href="#main-content">Zum Inhalt springen</a>
+  <header>
+  <div class="header-inner">
+
+    <a class="logo" href="../index.html" aria-label="Zur Startseite">
+      <img src="../images/irka_firka_logo_gross.png?v=20260521-clean" alt="Irka‑Firka Logo" width="1160" height="366">
+    </a>
+
+    <nav class="nav" aria-label="Hauptnavigation">
+      <a href="../index.html#kontakt" id="nav-contact">Gefunden?</a>
+      <a href="../index.html#about" id="nav-about">Über Irka&#8209;Firka</a>
+      <a href="../regeln.html" id="nav-rules">Umgangstipps</a>
+      <a href="../index.html#faq" id="nav-faq">FAQ</a>
+      <a href="../stories.html" id="nav-stories" class="active" aria-current="page">Stories</a>
+      <a href="../index.html#instagram" id="nav-instagram">Instagram</a>
+    </nav>
+
+    <div class="lang">
+      <button class="active" onclick="setLanguage('de')" aria-label="Sprache Deutsch">DE</button>
+      <button onclick="setLanguage('en')" aria-label="Switch to English">EN</button>
+    </div>
+
+    <button class="mobile-menu-toggle" id="mobile-menu-toggle" type="button" aria-label="Navigation öffnen" aria-expanded="false" aria-controls="mobile-nav-panel">+</button>
+
+  </div>
+</header>
+
+<div class="mobile-nav-scrim" id="mobile-nav-scrim" hidden></div>
+
+<aside class="mobile-nav-panel" id="mobile-nav-panel" aria-hidden="true">
+  <div class="mobile-nav-head">
+    <span id="mobile-nav-title">Navigation</span>
+    <button class="mobile-nav-close" type="button" id="mobile-nav-close" aria-label="Navigation schließen">&times;</button>
+  </div>
+  <nav class="mobile-nav-links" aria-label="Mobile Navigation">
+    <a href="../index.html#kontakt" id="mobile-nav-contact">Gefunden?</a>
+    <a href="../index.html#about" id="mobile-nav-about">Über Irka&#8209;Firka</a>
+    <a href="../regeln.html" id="mobile-nav-rules">Umgangstipps</a>
+    <a href="../index.html#faq" id="mobile-nav-faq">FAQ</a>
+    <a href="../stories.html" id="mobile-nav-stories" aria-current="page">Stories</a>
+    <a href="../index.html#instagram" id="mobile-nav-instagram">Instagram</a>
+  </nav>
+</aside>
+
+
+  <main id="main-content">
+    <section class="article-section">
+      <div class="container">
+        <article class="article-shell glass">
+          <div class="article-headline-row">
+            <span class="article-kicker" id="article-kicker">ALLTAG</span>
+            <span class="article-date" id="article-date">20. Mai 2026</span>
+          </div>
+
+          <h1 id="article-title">Was ein Hund besser macht</h1>
+
+          <p class="article-intro" id="article-intro">
+            Warum ein Hund? Ein Plädoyer.
+          </p>
+
+          <!-- =================================================
+               OPTIONAL: BEITRAGSBILD
+               Bild aktivieren:
+               1. Kommentarzeichen um den Block entfernen.
+               2. Datei in Stories/Stories_Images/ ablegen.
+               3. Dateinamen im src-Attribut anpassen.
+               =================================================
+
+          <div class="article-image">
+            <img src="Stories_Images/Beitrag1.webp"
+                 alt="Warum ein Puli?"
+                 loading="lazy"
+                 decoding="async">
+          </div>
+
+          -->
+
+          <div class="article-content" id="article-content">
+
+          <p>
+            Als ich jung war, brachten mir meine Eltern bei, dass Hunde potenziell gefährlich, schmutzig und stinkend seien – also etwas, das man im Leben nicht unbedingt braucht. So wurde ich zunächst zum Katzenmenschen. Irgendwann entwickelte ich jedoch eine Katzenallergie und hatte fortan keine Haustiere mehr, obwohl ich Tiere schon immer sehr mochte.
+          </p>
+
+          <figure class="article-image float-right">
+            <img src="Stories_Images/yule_an_der_grenze.webp"
+                 alt="Yule am Hundestrand"
+                 loading="lazy"
+                 decoding="async">
+            <figcaption class="article-caption">
+              Yule an der Grenze
+            </figcaption>
+          </figure>
+
+          <p>
+            Viele Jahre später lernte ich eine Frau kennen, die ständig einen Hund im Schlepptau hatte. Da ich diese Frau ziemlich gut fand, musste ich mich fast zwangsläufig mit dem Mysterium Hund auseinandersetzen. Und so kam ich auf den Hund.
+          </p>
+
+          <p>
+            Ja, Hunde können gefährlich und schmutzig sein, und wohl niemand riecht gerne einen nassen Hund. Aber die Vorteile überwiegen deutlich. Ich sage immer: Ein Hund macht alles besser.
+          </p>
+
+          <p>
+            Ein einfacher Spaziergang wird mit ihm zu einem kleinen Abenteuer. Es gibt immer etwas zu entdecken, dem man als Mensch wahrscheinlich keinen einzigen Blick schenken würde. Selbst ein einzelner Grashalm kann so faszinierend sein, dass man minutenlang daran schnuppern muss. Eine schöne Wiese lädt zum wilden Hin- und Herrennen ein. Überhaupt wird alles aufgenommen, betrachtet und wertgeschätzt.
+          </p>
+
+          <p>
+            Als Mensch mit einer gewissen Sensibilität kommt man um das Gefühl der Mitfreude kaum herum. Wenn ich sehe, wie ausgelassen mein Hund mit einem anderen spielt, sehe ich nicht nur zu. Ich spiele im Herzen gewissermaßen mit. Die Buddhisten verwenden dafür den Begriff Mudita. In der modernen Wissenschaft würde man eher von emotionaler Ansteckung sprechen – also davon, dass wir die Gefühle eines anderen Lebewesens mitempfinden können.
+          </p>
+
+          <h2>Das Hier und Jetzt genießen</h2>
+
+          <p>
+            Ein Hund lebt im Hier und Jetzt. Gestern und Morgen sind weit entfernt. Dinge werden nicht endlos bewertet, sondern einfach so genommen, wie sie sind.
+          </p>
+
+          <p>
+            Menschen unterziehen sich Psychotherapien, meditieren, vertrauen sich einer Religion an oder lesen Bücher wie „Jetzt!“ von Eckhart Tolle, um diesen Zustand zu erreichen – und scheitern dennoch oft daran. Ein Hund hingegen macht es einfach. Ganz selbstverständlich. Und er steckt seinen Menschen damit an.
+          </p>
+
+          <p>
+            Alles ist gut: morgens aufstehen, den Tag begrüßen, eine erste Runde um die Häuser drehen, frühstücken. Alles wird genossen und nicht zu Tode gedacht. Ein Hund überlegt nicht, wie etwas noch besser sein könnte. Er tut es einfach – mit tiefer Freude.
+          </p>
+
+          <p>
+            Ich kann nur sagen: Besser kann man eigentlich nicht leben.
+          </p>
+
+          <h2>Liebe ohne Wenn und Aber</h2>
+
+          <p>
+            Die Iren sagen: „Ein Hund ist ein Herz auf vier Beinen.“ Das trifft es ziemlich genau.
+          </p>
+
+          <p>
+            Der eigene Mensch wird bedingungslos geliebt, und jede Geste wird freudig begrüßt. Wenn der Mensch sich einmal nicht besonders liebevoll verhält, wird auch das akzeptiert – und er wird trotzdem aus vollem Herzen geliebt. Als Mensch muss man schon sehr viel falsch machen, damit ein Hund seine Zuneigung verliert.
+          </p>
+
+          <p>
+            Stattdessen versteht ein Hund Liebe offenbar als das, was sie im besten Fall ist: die Möglichkeit, einem anderen Wesen Zuneigung zu schenken. Liebe ist für ihn kein Geschäft, bei dem man mit Argusaugen auf ein austariertes Geben und Nehmen achtet. Der Hund ist glücklich, weil er lieben darf.
+          </p>
+
+          <h2>Verantwortung als Freude</h2>
+
+          <figure class="article-image float-left">
+            <img src="Stories_Images/pami_suess_entspannt.webp?v=20260522-3"
+                 alt="Pami entspannt vor der Haustür"
+                 loading="lazy"
+                 decoding="async">
+            <figcaption class="article-caption">
+              Die süße und entspannte Pami
+            </figcaption>
+          </figure>
+
+          <p>
+            Ja, einen Hund zu haben bedeutet Verantwortung. Man muss ihm ein Zuhause, Futter, Wasser und einen gemütlichen Schlafplatz bieten. Man muss auf seine Gesundheit achten und dafür sorgen, dass es ihm gut geht.
+          </p>
+
+          <p>
+            Es bereitet mir regelrecht Schmerzen, wenn ich meinem Hund diese Grundbedürfnisse einmal nicht so erfüllen kann, wie ich es gerne möchte. Gleichzeitig ist es für mich keine lästige Pflicht, ihm all das zu geben. Es ist eine Freude.
+          </p>
+
+          <p>
+            Das hat viel mit Zuneigung zu tun – und vielleicht auch mit dem Spiegeln dieser selbstlosen Liebe, die ein Hund einem entgegenbringt. Ein Hund wirkt ohnehin wie ein unbestechlicher Spiegel des eigenen Innenlebens. Er merkt sofort, wenn wir gestresst, unruhig oder unsicher sind. Dadurch zwingt er uns fast dazu, selbst klarer, ruhiger und souveräner zu werden.
+          </p>
+
+          <p>
+            Dieses Pflichtbewusstsein macht einen als Menschen im besten Sinne erwachsener. Man lernt, für etwas einzustehen, das man in sein Leben gelassen hat. Und diese Haltung überträgt sich auch auf andere Lebensbereiche, die auf den ersten Blick gar nichts mit dem Hund zu tun haben.
+          </p>
+
+          <h2>Der Hund als Helfer für das eigene Ich</h2>
+
+          <p>
+            Wenn man mit einem Hund zusammenlebt, ist Erziehung natürlich ein wichtiges Thema. Ich selbst vertrete die vielleicht unpopuläre Meinung, dass ein Hund nur eine begrenzte Lebenszeit hat und deshalb möglichst viel Freiheit und Freude erleben sollte.
+          </p>
+
+          <p>
+            Trotzdem sind gewisse Regeln und Grenzen unvermeidbar, wenn das Zusammenleben gelingen soll. Grenzen schränken nicht nur ein. Sie geben auch Sicherheit.
+          </p>
+
+          <p>
+            Ich erinnere mich daran, dass meine Hündin Pami im Freilauf manchmal regelrecht nach der Leine verlangte. Dann musste sie sich weniger um alles Mögliche kümmern, weil ich ihr Führung und Schutz gab.
+          </p>
+
+          <p>
+            Es gibt viele verschiedene Erziehungsansätze. Allen gemeinsam ist jedoch, dass klare Kommunikation und Souveränität unverzichtbar sind. Man muss sich als Mensch immer wieder fragen: Strahle ich genug Sicherheit aus, damit mein Hund mir vertraut? Oder wirke ich unsicher, sodass er sich lieber auf sich selbst verlässt?
+          </p>
+
+          <p>
+            Diese Selbstsicherheit kann man kaum vortäuschen. Man kann sie aber einüben, indem man das eigene Handeln immer wieder reflektiert. Das hilft nicht nur im Umgang mit dem Hund, sondern auch im Umgang mit anderen Menschen.
+          </p>
+
+          <h2>Mitgefühl für andere</h2>
+
+          <p>
+            Ein Hund hat nur eine begrenzte Lebenszeit. Der Puli gilt zum Glück als recht gesunde und robuste Rasse, weshalb ein Alter von 15 Jahren keine Seltenheit ist. Mit seinem charakteristischen, zotteligen Schnürenfell ist er zudem ein echter Hingucker. Im Alltag bricht er sofort das Eis und bringt uns mit anderen Menschen ins Gespräch. Ein Hund öffnet gewissermaßen die Tür zur Welt.
+          </p>
+
+          <figure class="article-image float-right">
+            <img src="Stories_Images/junger_wilder_irka_garten.webp?v=20260522-3"
+                 alt="Irka‑Firka mit Frisbee im Garten"
+                 loading="lazy"
+                 decoding="async">
+            <figcaption class="article-caption">
+              Der junge wilde Irka im Garten
+            </figcaption>
+          </figure>
+
+          <p>
+            Doch auch wenn 15 Jahre viel klingen: Am Ende sind sie viel zu wenig.
+          </p>
+
+          <p>
+            Aus eigener Erfahrung kann ich sagen, dass es ungeheuer schmerzt, wenn so ein liebes Tier, das einem viele Jahre wie ein Schatten gefolgt ist, plötzlich geht.
+          </p>
+
+          <p>
+            Trauer ist furchtbar. Aber sie ist auch eine wichtige Erfahrung im Leben. Sie zwingt uns, uns mit Vergänglichkeit auseinanderzusetzen. Letztlich stellt sie die Frage, wie wir selbst unser Leben führen wollen – und lenkt den Blick auf das wirklich Wichtige.
+          </p>
+
+          <p>
+            Außerdem kann Trauer das Mitgefühl für andere öffnen. Nick Cave, ein Musiker, der zwei Söhne verloren hat, sagte einmal sinngemäß: Wenn wir Glück haben, hören wir irgendwann auf, nur auf unsere eigenen Wunden zu schauen, und richten den Blick auf die Wunden der Welt.
+          </p>
+
+          <p>
+            Ich stimme dem zu. Es ist eine schmerzhafte, aber auch gute Entwicklung. Eine, die den Menschen reifen lässt.
+          </p>
+
+          <p>
+            Ich sage immer: Es ist traurig, wenn ein Hund geht. Aber die Freude, die seine Anwesenheit gebracht hat, überwiegt bei Weitem.
+          </p>
+
+          <p>
+            Für mich ist ein Hund die perfekte Ergänzung zum eigenen Leben. Er lenkt den Blick immer wieder auf das Wesentliche. Er hilft dem Menschen, jedem Tag mit Freude zu begegnen. Und manchmal ist er ein wunderbares Pflaster für die geschundene Seele.
+          </p>
+
+          <p>
+            Ein Hund ist das Beste, was ein Mensch haben kann.
+          </p>
+          </div>
+
+          <div class="article-message">
+            <p id="article-message-text">Hast du Gedanken zu diesem Beitrag? Dann schreibe doch eine Nachricht.</p>
+            <a class="secondary-button" href="../nachricht.html?bezug=Was%20ein%20Hund%20besser%20macht" id="article-message-button">Nachricht</a>
+          </div>
+
+          <div class="article-nav">
+            <a class="secondary-button" href="Beitrag1.html" id="prev-link">Vorheriger Beitrag</a>
+            <a class="button" href="../stories.html" id="back-board">Zur Pinnwand</a>
+            <a class="secondary-button" href="Beitrag3.html" id="next-link">Nächster Beitrag</a>
+          </div>
+        </article>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+  <div>© 2026</div>
+  <a href="../impressum.html#impressum" id="footer-imprint">Impressum</a>
+  <span class="footer-separator" aria-hidden="true">·</span>
+  <a href="../impressum.html#datenschutz" id="footer-privacy">Datenschutz</a>
+</footer>
+
+  <script>
+    /* =========================================================
+       SPRACHWECHSEL FÜR EINZELBEITRAG
+       articleContent darf HTML enthalten.
+       ========================================================= */
+
+    const translations = {
+      de:{
+        pageTitle:"Was ein Hund besser macht | Irka‑Firka Stories",
+
+        navContact:"Gefunden?",
+        navAbout:"Über Irka‑Firka",
+        navRules:"Umgangstipps",
+        navFaq:"FAQ",
+        navStories:"Stories",
+        navInstagram:"Instagram",
+
+        kicker:"ALLTAG",
+        date:"20. Mai 2026",
+        title:"Was ein Hund besser macht",
+        intro:"Warum ein Hund? Ein Plädoyer.",
+        articleContent:`
+
+          <p>
+            Als ich jung war, brachten mir meine Eltern bei, dass Hunde potenziell gefährlich, schmutzig und stinkend seien – also etwas, das man im Leben nicht unbedingt braucht. So wurde ich zunächst zum Katzenmenschen. Irgendwann entwickelte ich jedoch eine Katzenallergie und hatte fortan keine Haustiere mehr, obwohl ich Tiere schon immer sehr mochte.
+          </p>
+
+          <figure class="article-image float-right">
+            <img src="Stories_Images/yule_an_der_grenze.webp"
+                 alt="Yule am Hundestrand"
+                 loading="lazy"
+                 decoding="async">
+            <figcaption class="article-caption">
+              Yule an der Grenze
+            </figcaption>
+          </figure>
+
+          <p>
+            Viele Jahre später lernte ich eine Frau kennen, die ständig einen Hund im Schlepptau hatte. Da ich diese Frau ziemlich gut fand, musste ich mich fast zwangsläufig mit dem Mysterium Hund auseinandersetzen. Und so kam ich auf den Hund.
+          </p>
+
+          <p>
+            Ja, Hunde können gefährlich und schmutzig sein, und wohl niemand riecht gerne einen nassen Hund. Aber die Vorteile überwiegen deutlich. Ich sage immer: Ein Hund macht alles besser.
+          </p>
+
+          <p>
+            Ein einfacher Spaziergang wird mit ihm zu einem kleinen Abenteuer. Es gibt immer etwas zu entdecken, dem man als Mensch wahrscheinlich keinen einzigen Blick schenken würde. Selbst ein einzelner Grashalm kann so faszinierend sein, dass man minutenlang daran schnuppern muss. Eine schöne Wiese lädt zum wilden Hin- und Herrennen ein. Überhaupt wird alles aufgenommen, betrachtet und wertgeschätzt.
+          </p>
+
+          <p>
+            Als Mensch mit einer gewissen Sensibilität kommt man um das Gefühl der Mitfreude kaum herum. Wenn ich sehe, wie ausgelassen mein Hund mit einem anderen spielt, sehe ich nicht nur zu. Ich spiele im Herzen gewissermaßen mit. Die Buddhisten verwenden dafür den Begriff Mudita. In der modernen Wissenschaft würde man eher von emotionaler Ansteckung sprechen – also davon, dass wir die Gefühle eines anderen Lebewesens mitempfinden können.
+          </p>
+
+          <h2>Das Hier und Jetzt genießen</h2>
+
+          <p>
+            Ein Hund lebt im Hier und Jetzt. Gestern und Morgen sind weit entfernt. Dinge werden nicht endlos bewertet, sondern einfach so genommen, wie sie sind.
+          </p>
+
+          <p>
+            Menschen unterziehen sich Psychotherapien, meditieren, vertrauen sich einer Religion an oder lesen Bücher wie „Jetzt!“ von Eckhart Tolle, um diesen Zustand zu erreichen – und scheitern dennoch oft daran. Ein Hund hingegen macht es einfach. Ganz selbstverständlich. Und er steckt seinen Menschen damit an.
+          </p>
+
+          <p>
+            Alles ist gut: morgens aufstehen, den Tag begrüßen, eine erste Runde um die Häuser drehen, frühstücken. Alles wird genossen und nicht zu Tode gedacht. Ein Hund überlegt nicht, wie etwas noch besser sein könnte. Er tut es einfach – mit tiefer Freude.
+          </p>
+
+          <p>
+            Ich kann nur sagen: Besser kann man eigentlich nicht leben.
+          </p>
+
+          <h2>Liebe ohne Wenn und Aber</h2>
+
+          <p>
+            Die Iren sagen: „Ein Hund ist ein Herz auf vier Beinen.“ Das trifft es ziemlich genau.
+          </p>
+
+          <p>
+            Der eigene Mensch wird bedingungslos geliebt, und jede Geste wird freudig begrüßt. Wenn der Mensch sich einmal nicht besonders liebevoll verhält, wird auch das akzeptiert – und er wird trotzdem aus vollem Herzen geliebt. Als Mensch muss man schon sehr viel falsch machen, damit ein Hund seine Zuneigung verliert.
+          </p>
+
+          <p>
+            Stattdessen versteht ein Hund Liebe offenbar als das, was sie im besten Fall ist: die Möglichkeit, einem anderen Wesen Zuneigung zu schenken. Liebe ist für ihn kein Geschäft, bei dem man mit Argusaugen auf ein austariertes Geben und Nehmen achtet. Der Hund ist glücklich, weil er lieben darf.
+          </p>
+
+          <h2>Verantwortung als Freude</h2>
+
+          <figure class="article-image float-left">
+            <img src="Stories_Images/pami_suess_entspannt.webp?v=20260522-3"
+                 alt="Pami entspannt vor der Haustür"
+                 loading="lazy"
+                 decoding="async">
+            <figcaption class="article-caption">
+              Die süße und entspannte Pami
+            </figcaption>
+          </figure>
+
+          <p>
+            Ja, einen Hund zu haben bedeutet Verantwortung. Man muss ihm ein Zuhause, Futter, Wasser und einen gemütlichen Schlafplatz bieten. Man muss auf seine Gesundheit achten und dafür sorgen, dass es ihm gut geht.
+          </p>
+
+          <p>
+            Es bereitet mir regelrecht Schmerzen, wenn ich meinem Hund diese Grundbedürfnisse einmal nicht so erfüllen kann, wie ich es gerne möchte. Gleichzeitig ist es für mich keine lästige Pflicht, ihm all das zu geben. Es ist eine Freude.
+          </p>
+
+          <p>
+            Das hat viel mit Zuneigung zu tun – und vielleicht auch mit dem Spiegeln dieser selbstlosen Liebe, die ein Hund einem entgegenbringt. Ein Hund wirkt ohnehin wie ein unbestechlicher Spiegel des eigenen Innenlebens. Er merkt sofort, wenn wir gestresst, unruhig oder unsicher sind. Dadurch zwingt er uns fast dazu, selbst klarer, ruhiger und souveräner zu werden.
+          </p>
+
+          <p>
+            Dieses Pflichtbewusstsein macht einen als Menschen im besten Sinne erwachsener. Man lernt, für etwas einzustehen, das man in sein Leben gelassen hat. Und diese Haltung überträgt sich auch auf andere Lebensbereiche, die auf den ersten Blick gar nichts mit dem Hund zu tun haben.
+          </p>
+
+          <h2>Der Hund als Helfer für das eigene Ich</h2>
+
+          <p>
+            Wenn man mit einem Hund zusammenlebt, ist Erziehung natürlich ein wichtiges Thema. Ich selbst vertrete die vielleicht unpopuläre Meinung, dass ein Hund nur eine begrenzte Lebenszeit hat und deshalb möglichst viel Freiheit und Freude erleben sollte.
+          </p>
+
+          <p>
+            Trotzdem sind gewisse Regeln und Grenzen unvermeidbar, wenn das Zusammenleben gelingen soll. Grenzen schränken nicht nur ein. Sie geben auch Sicherheit.
+          </p>
+
+          <p>
+            Ich erinnere mich daran, dass meine Hündin Pami im Freilauf manchmal regelrecht nach der Leine verlangte. Dann musste sie sich weniger um alles Mögliche kümmern, weil ich ihr Führung und Schutz gab.
+          </p>
+
+          <p>
+            Es gibt viele verschiedene Erziehungsansätze. Allen gemeinsam ist jedoch, dass klare Kommunikation und Souveränität unverzichtbar sind. Man muss sich als Mensch immer wieder fragen: Strahle ich genug Sicherheit aus, damit mein Hund mir vertraut? Oder wirke ich unsicher, sodass er sich lieber auf sich selbst verlässt?
+          </p>
+
+          <p>
+            Diese Selbstsicherheit kann man kaum vortäuschen. Man kann sie aber einüben, indem man das eigene Handeln immer wieder reflektiert. Das hilft nicht nur im Umgang mit dem Hund, sondern auch im Umgang mit anderen Menschen.
+          </p>
+
+          <h2>Mitgefühl für andere</h2>
+
+          <p>
+            Ein Hund hat nur eine begrenzte Lebenszeit. Der Puli gilt zum Glück als recht gesunde und robuste Rasse, weshalb ein Alter von 15 Jahren keine Seltenheit ist. Mit seinem charakteristischen, zotteligen Schnürenfell ist er zudem ein echter Hingucker. Im Alltag bricht er sofort das Eis und bringt uns mit anderen Menschen ins Gespräch. Ein Hund öffnet gewissermaßen die Tür zur Welt.
+          </p>
+
+          <figure class="article-image float-right">
+            <img src="Stories_Images/junger_wilder_irka_garten.webp?v=20260522-3"
+                 alt="Irka‑Firka mit Frisbee im Garten"
+                 loading="lazy"
+                 decoding="async">
+            <figcaption class="article-caption">
+              Der junge wilde Irka im Garten
+            </figcaption>
+          </figure>
+
+          <p>
+            Doch auch wenn 15 Jahre viel klingen: Am Ende sind sie viel zu wenig.
+          </p>
+
+          <p>
+            Aus eigener Erfahrung kann ich sagen, dass es ungeheuer schmerzt, wenn so ein liebes Tier, das einem viele Jahre wie ein Schatten gefolgt ist, plötzlich geht.
+          </p>
+
+          <p>
+            Trauer ist furchtbar. Aber sie ist auch eine wichtige Erfahrung im Leben. Sie zwingt uns, uns mit Vergänglichkeit auseinanderzusetzen. Letztlich stellt sie die Frage, wie wir selbst unser Leben führen wollen – und lenkt den Blick auf das wirklich Wichtige.
+          </p>
+
+          <p>
+            Außerdem kann Trauer das Mitgefühl für andere öffnen. Nick Cave, ein Musiker, der zwei Söhne verloren hat, sagte einmal sinngemäß: Wenn wir Glück haben, hören wir irgendwann auf, nur auf unsere eigenen Wunden zu schauen, und richten den Blick auf die Wunden der Welt.
+          </p>
+
+          <p>
+            Ich stimme dem zu. Es ist eine schmerzhafte, aber auch gute Entwicklung. Eine, die den Menschen reifen lässt.
+          </p>
+
+          <p>
+            Ich sage immer: Es ist traurig, wenn ein Hund geht. Aber die Freude, die seine Anwesenheit gebracht hat, überwiegt bei Weitem.
+          </p>
+
+          <p>
+            Für mich ist ein Hund die perfekte Ergänzung zum eigenen Leben. Er lenkt den Blick immer wieder auf das Wesentliche. Er hilft dem Menschen, jedem Tag mit Freude zu begegnen. Und manchmal ist er ein wunderbares Pflaster für die geschundene Seele.
+          </p>
+
+          <p>
+            Ein Hund ist das Beste, was ein Mensch haben kann.
+          </p>
+        `,
+
+        previous:"Vorheriger Beitrag",
+        next:"Nächster Beitrag",
+        backBoard:"Zur Pinnwand",
+        articleMessageText:"Hast du Gedanken zu diesem Beitrag? Dann schreibe doch eine Nachricht.",
+        articleMessageButton:"Nachricht",
+        footerImprint:"Impressum",
+    footerPrivacy:"Datenschutz"
+      },
+
+      en:{
+        pageTitle:"What a dog makes better | Irka‑Firka Stories",
+
+        navContact:"Found him?",
+        navAbout:"About Irka‑Firka",
+        navRules:"Interaction tips",
+        navFaq:"FAQ",
+        navStories:"Stories",
+        navInstagram:"Instagram",
+
+        kicker:"EVERYDAY LIFE",
+        date:"May 20, 2026",
+        title:"What a dog makes better",
+        intro:"Why a dog? A plea.",
+        articleContent:`
+
+          <p>
+            When I was young, my parents taught me that dogs were potentially dangerous, dirty and smelly – in other words, something you did not necessarily need in life. So at first I became a cat person. At some point, however, I developed a cat allergy and from then on had no pets, even though I had always liked animals very much.
+          </p>
+
+          <figure class="article-image float-right">
+            <img src="Stories_Images/yule_an_der_grenze.webp"
+                 alt="Yule at the dog beach"
+                 loading="lazy"
+                 decoding="async">
+            <figcaption class="article-caption">
+              Yule at the border
+            </figcaption>
+          </figure>
+
+          <p>
+            Many years later, I met a woman who always had a dog in tow. Since I liked this woman quite a lot, I almost inevitably had to deal with the mystery of dogs. And that is how I came to dogs.
+          </p>
+
+          <p>
+            Yes, dogs can be dangerous and dirty, and probably nobody enjoys the smell of a wet dog. But the advantages clearly outweigh that. I always say: a dog makes everything better.
+          </p>
+
+          <p>
+            A simple walk becomes a small adventure with a dog. There is always something to discover that, as a human being, you would probably not give a single glance. Even one blade of grass can be so fascinating that it has to be sniffed for minutes. A beautiful meadow invites wild running back and forth. In general, everything is absorbed, observed and appreciated.
+          </p>
+
+          <p>
+            As a person with a certain sensitivity, it is hard to avoid the feeling of shared joy. When I see my dog playing exuberantly with another dog, I am not merely watching. In my heart, I am somehow playing along. Buddhists use the term Mudita for this. In modern science, one would more likely speak of emotional contagion – the ability to feel the emotions of another living being along with them.
+          </p>
+
+          <h2>Enjoying the here and now</h2>
+
+          <p>
+            A dog lives in the here and now. Yesterday and tomorrow are far away. Things are not evaluated endlessly, but simply taken as they are.
+          </p>
+
+          <p>
+            People undergo psychotherapy, meditate, entrust themselves to a religion or read books like Eckhart Tolle’s “The Power of Now” in order to reach this state – and often still fail. A dog, by contrast, simply does it. Quite naturally. And he infects his human with it.
+          </p>
+
+          <p>
+            Everything is good: getting up in the morning, greeting the day, taking the first walk around the block, having breakfast. Everything is enjoyed and not overthought to death. A dog does not wonder how something could be even better. He simply does it – with deep joy.
+          </p>
+
+          <p>
+            All I can say is this: it is hard to imagine a better way to live.
+          </p>
+
+          <h2>Love without ifs and buts</h2>
+
+          <p>
+            The Irish say: “A dog is a heart on four legs.” That is quite accurate.
+          </p>
+
+          <p>
+            The dog’s own human is loved unconditionally, and every gesture is greeted with joy. If the human is not particularly loving at times, even that is accepted – and the dog still loves wholeheartedly. As a human being, you have to do quite a lot wrong before a dog loses his affection.
+          </p>
+
+          <p>
+            Instead, a dog apparently understands love as what it is at its best: the possibility of giving affection to another being. For him, love is not a transaction in which one keeps a sharp eye on a carefully balanced give and take. The dog is happy because he is allowed to love.
+          </p>
+
+          <h2>Responsibility as joy</h2>
+
+          <figure class="article-image float-left">
+            <img src="Stories_Images/pami_suess_entspannt.webp?v=20260522-3"
+                 alt="Pami relaxed in front of the house"
+                 loading="lazy"
+                 decoding="async">
+            <figcaption class="article-caption">
+              Sweet and relaxed Pami
+            </figcaption>
+          </figure>
+
+          <p>
+            Yes, having a dog means responsibility. You have to provide him with a home, food, water and a comfortable place to sleep. You have to look after his health and make sure he is doing well.
+          </p>
+
+          <p>
+            It truly hurts me when I cannot meet these basic needs for my dog in the way I would like to. At the same time, giving him all of this is not a burdensome duty for me. It is a joy.
+          </p>
+
+          <p>
+            That has a lot to do with affection – and perhaps also with mirroring the selfless love that a dog gives you. A dog is, in any case, like an incorruptible mirror of one’s inner life. He immediately notices when we are stressed, restless or insecure. In this way, he almost forces us to become clearer, calmer and more confident ourselves.
+          </p>
+
+          <p>
+            This sense of duty makes a person more mature in the best sense. You learn to stand up for something you have let into your life. And this attitude carries over into other areas of life that, at first glance, have nothing to do with the dog.
+          </p>
+
+          <h2>The dog as a helper for the self</h2>
+
+          <p>
+            When you live with a dog, training is of course an important topic. I myself hold the perhaps unpopular view that a dog has only a limited lifespan and should therefore experience as much freedom and joy as possible.
+          </p>
+
+          <p>
+            Nevertheless, certain rules and boundaries are unavoidable if living together is to work. Boundaries do not only restrict. They also provide security.
+          </p>
+
+          <p>
+            I remember that my dog Pami sometimes almost asked for the leash when she was running free. Then she had to worry less about everything around her, because I gave her guidance and protection.
+          </p>
+
+          <p>
+            There are many different approaches to training. What they all have in common, however, is that clear communication and confidence are indispensable. As a human, you have to ask yourself again and again: Do I radiate enough security for my dog to trust me? Or do I seem unsure, so that he would rather rely on himself?
+          </p>
+
+          <p>
+            This kind of self-assurance can hardly be faked. But it can be practiced by reflecting on one’s own actions again and again. This helps not only when dealing with a dog, but also when dealing with other people.
+          </p>
+
+          <h2>Compassion for others</h2>
+
+          <p>
+            A dog has only a limited lifespan. Fortunately, the Puli is considered a fairly healthy and robust breed, which is why reaching an age of 15 is not uncommon. With his characteristic shaggy corded coat, he is also a real eye-catcher. In everyday life, he immediately breaks the ice and gets us talking to other people. In a way, a dog opens the door to the world.
+          </p>
+
+          <figure class="article-image float-right">
+            <img src="Stories_Images/junger_wilder_irka_garten.webp?v=20260522-3"
+                 alt="Irka‑Firka with a frisbee in the garden"
+                 loading="lazy"
+                 decoding="async">
+            <figcaption class="article-caption">
+              Young wild Irka in the garden
+            </figcaption>
+          </figure>
+
+          <p>
+            But even if 15 years sounds like a lot: in the end, it is far too little.
+          </p>
+
+          <p>
+            From my own experience, I can say that it hurts tremendously when such a dear animal, one that has followed you like a shadow for many years, suddenly goes.
+          </p>
+
+          <p>
+            Grief is terrible. But it is also an important experience in life. It forces us to confront impermanence. Ultimately, it raises the question of how we ourselves want to live our lives – and draws our attention to what truly matters.
+          </p>
+
+          <p>
+            Grief can also open compassion for others. Nick Cave, a musician who lost two sons, once said in essence: if we are lucky, at some point we stop looking only at our own wounds and turn our gaze toward the wounds of the world.
+          </p>
+
+          <p>
+            I agree with that. It is a painful development, but also a good one. One that helps a person mature.
+          </p>
+
+          <p>
+            I always say: it is sad when a dog leaves. But the joy his presence brought outweighs that sadness by far.
+          </p>
+
+          <p>
+            For me, a dog is the perfect addition to one’s life. He repeatedly directs our gaze back to what is essential. He helps humans meet each day with joy. And sometimes he is a wonderful bandage for a battered soul.
+          </p>
+
+          <p>
+            A dog is the best thing a person can have.
+          </p>
+        `,
+
+        previous:"Previous post",
+        next:"Next post",
+        backBoard:"Back to pinboard",
+        articleMessageText:"Do you have thoughts about this post? Feel free to send a message.",
+        articleMessageButton:"Message",
+        footerImprint:"Imprint",
+    footerPrivacy:"Privacy"
+      }
+    };
+
+    function setText(id, value){
+      const element = document.getElementById(id);
+      if(element) element.innerText = value;
+    }
+
+    function setHTML(id, value){
+      const element = document.getElementById(id);
+      if(element) element.innerHTML = value;
+    }
+
+    const LANGUAGE_STORAGE_KEY = "irkaLanguage";
+
+function getLanguagePreference(){
+  try {
+    const lang = localStorage.getItem(LANGUAGE_STORAGE_KEY);
+    return translations[lang] ? lang : "de";
+  } catch(error){
+    return "de";
+  }
+}
+
+function saveLanguagePreference(lang){
+  try {
+    localStorage.setItem(LANGUAGE_STORAGE_KEY, lang);
+  } catch(error){}
+}
+
+function setLanguage(lang){
+  if(!translations[lang]){
+    lang = "de";
+  }
+
+  const t = translations[lang];
+  saveLanguagePreference(lang);
+
+      document.documentElement.lang = lang;
+      document.title = t.pageTitle;
+
+      setText("nav-contact", t.navContact);
+      setText("nav-about", t.navAbout);
+      setText("nav-rules", t.navRules);
+      setText("nav-faq", t.navFaq);
+      setText("nav-stories", t.navStories);
+      setText("nav-instagram", t.navInstagram);
+
+      setText("article-kicker", t.kicker);
+      setText("article-date", t.date);
+      setText("article-title", t.title);
+      setText("article-intro", t.intro);
+      setHTML("article-content", t.articleContent);
+
+      setText("prev-link", t.previous);
+      setText("next-link", t.next);
+      setText("back-board", t.backBoard);
+      setText("article-message-text", t.articleMessageText);
+      setText("article-message-button", t.articleMessageButton);
+      setText("footer-imprint", t.footerImprint);
+  setText("footer-privacy", t.footerPrivacy);
+
+      document.querySelectorAll(".lang button")
+        .forEach(btn => btn.classList.remove("active"));
+
+      document.querySelector(`.lang button[onclick="setLanguage('${lang}')"]`)
+        .classList.add("active");
+    }
+    setLanguage(getLanguagePreference());
+  
+
+function syncMobileNavLabels(){
+  const pairs = [
+    ["nav-contact", "mobile-nav-contact"],
+    ["nav-about", "mobile-nav-about"],
+    ["nav-rules", "mobile-nav-rules"],
+    ["nav-faq", "mobile-nav-faq"],
+    ["nav-stories", "mobile-nav-stories"],
+    ["nav-instagram", "mobile-nav-instagram"]
+  ];
+
+  pairs.forEach(function(pair){
+    const source = document.getElementById(pair[0]);
+    const target = document.getElementById(pair[1]);
+    if(source && target){
+      target.innerText = source.innerText;
+    }
+  });
+
+  const lang = document.documentElement.lang === "en" ? "en" : "de";
+  const title = document.getElementById("mobile-nav-title");
+  const toggle = document.getElementById("mobile-menu-toggle");
+  const close = document.getElementById("mobile-nav-close");
+
+  if(title){
+    title.innerText = "Navigation";
+  }
+
+  if(toggle){
+    toggle.setAttribute("aria-label", lang === "en" ? "Open navigation" : "Navigation öffnen");
+  }
+
+  if(close){
+    close.setAttribute("aria-label", lang === "en" ? "Close navigation" : "Navigation schließen");
+  }
+}
+
+function setMobileNav(open){
+  const panel = document.getElementById("mobile-nav-panel");
+  const scrim = document.getElementById("mobile-nav-scrim");
+  const toggle = document.getElementById("mobile-menu-toggle");
+
+  if(!panel || !scrim || !toggle) return;
+
+  panel.classList.toggle("open", open);
+  scrim.classList.toggle("open", open);
+  document.body.classList.toggle("mobile-nav-open", open);
+  panel.setAttribute("aria-hidden", open ? "false" : "true");
+  toggle.setAttribute("aria-expanded", open ? "true" : "false");
+  scrim.hidden = !open;
+}
+
+function toggleMobileNav(){
+  const panel = document.getElementById("mobile-nav-panel");
+  if(panel){
+    setMobileNav(!panel.classList.contains("open"));
+  }
+}
+
+function initMobileNav(){
+  const toggle = document.getElementById("mobile-menu-toggle");
+  const close = document.getElementById("mobile-nav-close");
+  const scrim = document.getElementById("mobile-nav-scrim");
+
+  if(!toggle || !close || !scrim) return;
+
+  toggle.addEventListener("click", toggleMobileNav);
+  close.addEventListener("click", function(){
+    setMobileNav(false);
+  });
+  scrim.addEventListener("click", function(){
+    setMobileNav(false);
+  });
+  document.querySelectorAll(".mobile-nav-links a").forEach(function(link){
+    link.addEventListener("click", function(){
+      setMobileNav(false);
+    });
+  });
+  document.addEventListener("keydown", function(event){
+    if(event.key === "Escape"){
+      setMobileNav(false);
+    }
+  });
+  window.addEventListener("resize", function(){
+    if(!window.matchMedia("(max-width:920px)").matches){
+      setMobileNav(false);
+    }
+  });
+
+  syncMobileNavLabels();
+}
+
+initMobileNav();
+</script>
+</body>
+</html>

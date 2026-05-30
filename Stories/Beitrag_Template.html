@@ -1,0 +1,614 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+  <!-- =========================================================
+       TEMPLATE FÜR IRKA-FIRKA STORIES / EINZELBEITRÄGE
+
+       So benutzt du diese Vorlage:
+       1. Datei kopieren und sinnvoll umbenennen, z. B. Beitrag6.html.
+       2. Die neue Datei im Ordner Stories/ liegen lassen.
+       3. Titel, Datum, Einleitung und Beitragstext unten bearbeiten.
+       4. Bilder in Stories/Stories_Images/ hochladen und im Text verlinken.
+       5. Links am Ende des Beitrags anpassen: vorheriger / nächster Beitrag.
+
+       Wichtig:
+       - "Irka‑Firka" enthält hier einen geschützten Bindestrich.
+         Dadurch wird der Name nicht mitten im Wort umbrochen.
+       - Die sichtbaren Texte werden beim Laden aus dem Objekt
+         "translations" am Ende dieser Datei gesetzt.
+       - Wenn es noch keine englische Version gibt, kann der deutsche
+         Text im englischen Bereich zunächst kopiert werden.
+       ========================================================= -->
+
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+  <!-- Seitentitel: Wird durch translations.de.pageTitle / translations.en.pageTitle überschrieben. -->
+  <title>Titel des Beitrags | Irka‑Firka Stories</title>
+<meta name="description" content="Vorlage für neue Irka-Firka Stories mit aktuellem Header, Sprachwechsel und kommentierten Bearbeitungshinweisen.">
+
+  <link rel="icon" type="image/png" href="../images/favicon.png">
+
+  <!-- Die bestehende Website ist nicht für Suchmaschinen-Indexierung freigegeben. -->
+  <meta name="robots" content="noindex,nofollow,noarchive,nosnippet">
+  <meta name="googlebot" content="noindex,nofollow">
+
+<link rel="stylesheet" href="../assets/fonts/inter/inter.css">
+<link rel="stylesheet" href="../assets/css/site-shared.css">
+
+<style>
+/* =========================================================
+   01. BASIS / VARIABLEN
+   Diese Farben und Grundstile entsprechen den aktuellen
+   Beitragsseiten. Normalerweise hier nichts ändern.
+   ========================================================= */
+*{margin:0;padding:0;box-sizing:border-box}
+:root{--bg:#17110e;--text:#fff7ef;--muted:#c6b6a8;--accent:#e2c39a;--accent-dark:#b98d62}
+html{scroll-behavior:smooth}
+body{
+  font-family:'Inter',sans-serif;
+  background:linear-gradient(180deg,#3a2a20 0%,#302219 18%,#251a14 42%,#1a120f 72%,#0f0b09 100%);
+  color:var(--text);line-height:1.8;overflow-x:hidden;-webkit-font-smoothing:antialiased
+}
+@media(min-width:921px){body{background:linear-gradient(180deg,#463125 0%,#3a291f 16%,#2b1f18 38%,#1c1410 70%,#0f0b09 100%)}}
+img{max-width:100%;display:block}
+a{color:inherit;text-decoration:none}
+a:focus-visible,
+button:focus-visible,
+textarea:focus-visible,
+input:focus-visible{
+  outline:2px solid var(--accent);
+  outline-offset:4px;
+}
+.container{width:min(1120px,92%);margin:auto}
+
+/* =========================================================
+   02. HEADER / NAVIGATION
+   Der Header ist auf allen aktuellen Seiten gleich aufgebaut:
+   Logo, Desktop-Navigation, Sprachumschalter und mobiles Plus-Menü.
+   ========================================================= */
+header{position:fixed;top:18px;left:0;width:100%;padding:0 18px;z-index:1000}
+.header-inner{
+  width:min(1160px,96%);margin:auto;display:flex;justify-content:space-between;align-items:center;gap:22px;
+  padding:7px 22px;border-radius:999px;background:linear-gradient(135deg,rgba(255,255,255,.07),rgba(255,255,255,.015));
+  backdrop-filter:blur(30px);-webkit-backdrop-filter:blur(30px);border:1px solid rgba(255,255,255,.055);
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.07),0 12px 30px rgba(0,0,0,.14)
+}
+.logo{display:flex;align-items:center;justify-content:flex-start;flex:1 1 auto;min-width:0;overflow:hidden}
+.logo img{width:631px;max-width:24vw;max-height:66px;height:auto;object-fit:contain;object-position:left center;transform:translateY(1px);filter:none}
+.nav{display:flex;gap:18px;align-items:center;margin-left:auto;flex-shrink:0}
+.nav a{font-size:.78rem;letter-spacing:.075em;color:var(--muted);transition:.3s ease;position:relative;white-space:nowrap}
+.nav a:hover,.nav a.active{color:var(--text)}
+.nav a::after{content:"";position:absolute;left:0;bottom:-6px;width:0;height:1px;background:var(--accent);transition:.3s ease}
+.nav a:hover::after,.nav a.active::after{width:100%}
+.lang{display:flex;gap:8px;flex-shrink:0}
+.lang button{border:none;background:rgba(255,255,255,.08);color:var(--text);padding:8px 12px;border-radius:999px;font-size:.74rem;letter-spacing:.08em;cursor:pointer;transition:.3s ease}
+.lang button.active,.lang button:hover{background:var(--accent);color:#17110e}
+
+/* =========================================================
+   03. ARTIKEL-LAYOUT
+   Hier sind die Stile für Beitragstitel, Bilder, Bildunterschriften
+   und die Navigationsbuttons am Ende.
+   ========================================================= */
+.glass{background:linear-gradient(145deg,rgba(255,255,255,.09),rgba(255,255,255,.03));border:1px solid rgba(255,255,255,.1);backdrop-filter:blur(24px);-webkit-backdrop-filter:blur(24px);box-shadow:inset 0 1px 0 rgba(255,255,255,.08),0 30px 80px rgba(0,0,0,.22)}
+.button,.secondary-button{display:inline-flex;align-items:center;justify-content:center;gap:12px;padding:17px 34px;border-radius:999px;font-weight:800;transition:.3s ease}
+.button{background:linear-gradient(180deg,var(--accent),var(--accent-dark));color:#17110e}
+.button:hover{transform:translateY(-5px) scale(1.03);box-shadow:0 18px 40px rgba(185,141,98,.35)}
+.secondary-button{padding:17px 28px;background:rgba(255,255,255,.055);border:1px solid rgba(255,255,255,.08);color:var(--muted)}
+.secondary-button:hover{color:var(--text);border-color:rgba(226,195,154,.32);transform:translateY(-4px)}
+.article-section{padding:160px 0 90px}
+.article-shell{max-width:920px;padding:52px;border-radius:44px;margin:auto;overflow:hidden;isolation:isolate;clip-path:inset(0 round 44px)}
+.article-headline-row{display:flex;align-items:center;justify-content:space-between;gap:24px;margin-bottom:14px}
+.article-date{display:block;color:var(--muted);font-size:.78rem;letter-spacing:.12em;text-transform:uppercase;white-space:nowrap}
+h1{font-size:clamp(2.45rem,6vw,4.65rem);line-height:.95;letter-spacing:0;color:var(--text);text-shadow:0 18px 32px rgba(0,0,0,.38);margin-bottom:30px}
+.article-intro{color:var(--muted);font-size:1.16rem;line-height:1.95;max-width:760px;margin-bottom:38px}
+.article-image{margin:8px 0 42px;border-radius:32px;overflow:hidden;border:1px solid rgba(255,255,255,.08);box-shadow:0 24px 60px rgba(0,0,0,.28);background:rgba(23,17,14,0.34)}
+.article-image img{width:100%;height:auto;object-fit:cover;border-radius:28px 28px 0 0}
+.article-caption{display:block;padding:14px 18px 16px;color:#ead4b8;font-size:.9rem;line-height:1.65;font-style:italic;text-align:center;background:rgba(23,17,14,0.42)}
+
+/* Kleine Bilder können links oder rechts im Text stehen.
+   Für volle Breite einfach class="article-image" verwenden. */
+.article-image.float-left,.article-image.float-right{width:min(44%,380px);margin-top:8px;margin-bottom:28px}
+.article-image.float-left{float:left;margin-right:28px}
+.article-image.float-right{float:right;margin-left:28px}
+.article-content h2{clear:both}
+.article-content::after{content:"";display:block;clear:both}
+.article-content{color:var(--muted);font-size:1.06rem;line-height:1.95}
+.article-content h2{color:var(--text);font-size:clamp(1.7rem,3vw,2.4rem);line-height:1.05;letter-spacing:0;margin:44px 0 18px}
+.article-content p{margin-bottom:24px}
+.article-content strong{color:var(--text)}
+.article-note{margin:34px 0;padding:22px 24px;border-radius:24px;background:rgba(226,195,154,.075);border:1px solid rgba(226,195,154,.12);color:#ead4b8}
+.article-message{margin:38px 0 0;padding:28px 0 0;border-top:1px solid rgba(226,195,154,.1);display:flex;align-items:center;justify-content:space-between;gap:18px;flex-wrap:wrap;color:var(--muted);font-size:.98rem;line-height:1.7}.article-message p{margin:0}.article-message .secondary-button{width:auto;padding:12px 22px;font-size:.92rem}
+.article-nav{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;margin-top:28px;padding-top:28px;border-top:1px solid rgba(226,195,154,.14)}
+footer{padding:40px 0 60px;text-align:center;color:var(--muted);font-size:.9rem;display:flex;flex-direction:column;gap:10px;align-items:center}
+footer a:hover{color:var(--accent)}
+
+footer{
+  flex-direction:row;
+  flex-wrap:wrap;
+  justify-content:center;
+  gap:8px 12px;
+}
+
+footer div{
+  flex:0 0 100%;
+}
+
+.footer-separator{
+  color:rgba(226,195,154,0.72);
+}
+
+@media(max-width:920px){
+  .article-headline-row{align-items:flex-start;flex-direction:column;gap:8px}
+  .article-image.float-left,.article-image.float-right{float:none;width:100%;margin:8px 0 34px}
+  .article-caption{padding:14px 18px 18px}
+  .nav{display:none}
+  .logo img{width:347px;max-width:38vw;max-height:49px}
+  .article-section{padding:138px 0 70px}
+  .article-shell{padding:34px;border-radius:34px;clip-path:inset(0 round 34px)}
+  .article-nav{flex-direction:column}
+  .article-nav a,.article-nav span{width:100%}
+}
+@media(max-width:620px){
+  h1{font-size:clamp(2.2rem,12vw,3.35rem)}
+  .button,.secondary-button{width:100%;text-align:center}
+}
+
+/* =========================================================
+   04. MOBILE NAVIGATION
+   Das Plus im Header öffnet auf kleinen Bildschirmen die Navigation.
+   ========================================================= */
+.mobile-menu-toggle{
+  display:none;width:26px;height:34px;border:none;border-radius:0;background:transparent;color:var(--accent);
+  cursor:pointer;align-items:center;justify-content:center;flex-shrink:0;padding:0;font-size:1.35rem;
+  line-height:1;font-weight:300;letter-spacing:0;transition:0.3s ease
+}
+.mobile-menu-toggle:hover,.mobile-menu-toggle[aria-expanded="true"]{color:var(--text);transform:rotate(45deg)}
+.mobile-nav-scrim{position:fixed;inset:0;z-index:1400;background:rgba(10,7,6,0.34);opacity:0;pointer-events:none;transition:0.28s ease}
+.mobile-nav-panel{
+  position:fixed;left:14px;right:14px;bottom:14px;z-index:1500;padding:18px;border-radius:28px;
+  background:linear-gradient(145deg,rgba(47,34,26,0.82),rgba(18,13,10,0.78));
+  border:1px solid rgba(255,255,255,0.09);box-shadow:0 24px 70px rgba(0,0,0,0.38),inset 0 1px 0 rgba(255,255,255,0.06);
+  backdrop-filter:blur(28px);-webkit-backdrop-filter:blur(28px);transform:translateY(calc(100% + 24px));
+  opacity:0;pointer-events:none;transition:0.34s cubic-bezier(.2,.8,.2,1)
+}
+.mobile-nav-panel.open{transform:translateY(0);opacity:1;pointer-events:auto}
+.mobile-nav-scrim.open{opacity:1;pointer-events:auto}
+.mobile-nav-head{display:flex;align-items:center;justify-content:space-between;gap:16px;padding:2px 2px 12px;color:var(--accent);font-size:0.72rem;letter-spacing:0.18em;text-transform:uppercase}
+.mobile-nav-close{width:36px;height:36px;border:none;border-radius:999px;background:rgba(255,255,255,0.06);color:var(--muted);font-size:1.2rem;line-height:1;cursor:pointer}
+.mobile-nav-links{display:grid}
+.mobile-nav-links a{display:flex;align-items:center;justify-content:space-between;gap:18px;min-height:54px;padding:0 2px;border-top:1px solid rgba(255,255,255,0.075);color:var(--text);font-size:1rem;letter-spacing:0.02em}
+.mobile-nav-links a::after{content:"";width:6px;height:6px;border-top:1px solid var(--accent);border-right:1px solid var(--accent);transform:rotate(45deg);opacity:0.68}
+body.mobile-nav-open{overflow:hidden}
+@media(max-width:920px){
+  .mobile-menu-toggle{display:inline-flex}
+  .header-inner{gap:14px;padding:7px 18px}
+}
+@media(max-width:430px){
+  .header-inner{gap:10px;padding:7px 14px}
+  .logo img{max-width:34vw;max-height:44px}
+  .lang{gap:5px}
+  .lang button{padding:7px 10px}
+}
+@media(max-width:620px){.article-message{justify-content:center;text-align:center;gap:12px}.article-message p{flex:0 0 100%}.article-message .secondary-button{width:auto;min-width:126px;padding:10px 18px;font-size:.86rem}}
+</style>
+</head>
+
+<body id="top">
+<a class="skip-link" href="#main-content">Zum Inhalt springen</a>
+  <!-- =========================================================
+       HEADER
+       Normalerweise muss hier nichts geändert werden.
+       Die Texte werden im Script unten übersetzt.
+       ========================================================= -->
+  <header>
+    <div class="header-inner">
+      <a class="logo" href="../index.html" aria-label="Zur Startseite">
+        <img src="../images/irka_firka_logo_gross.png?v=20260521-clean" alt="Irka‑Firka Logo" width="1160" height="366">
+      </a>
+
+      <nav class="nav" aria-label="Hauptnavigation">
+        <a href="../index.html#kontakt" id="nav-contact">Gefunden?</a>
+        <a href="../index.html#about" id="nav-about">Über Irka&#8209;Firka</a>
+        <a href="../regeln.html" id="nav-rules">Umgangstipps</a>
+        <a href="../index.html#faq" id="nav-faq">FAQ</a>
+        <a href="../stories.html" id="nav-stories" class="active" aria-current="page">Stories</a>
+        <a href="../index.html#instagram" id="nav-instagram">Instagram</a>
+      </nav>
+
+      <div class="lang">
+        <button class="active" onclick="setLanguage('de')" aria-label="Sprache Deutsch">DE</button>
+        <button onclick="setLanguage('en')" aria-label="Switch to English">EN</button>
+      </div>
+
+      <button class="mobile-menu-toggle" id="mobile-menu-toggle" type="button" aria-label="Navigation öffnen" aria-expanded="false" aria-controls="mobile-nav-panel">+</button>
+    </div>
+  </header>
+
+  <div class="mobile-nav-scrim" id="mobile-nav-scrim" hidden></div>
+
+  <aside class="mobile-nav-panel" id="mobile-nav-panel" aria-hidden="true">
+    <div class="mobile-nav-head">
+      <span id="mobile-nav-title">Navigation</span>
+      <button class="mobile-nav-close" type="button" id="mobile-nav-close" aria-label="Navigation schließen">&times;</button>
+    </div>
+    <nav class="mobile-nav-links" aria-label="Mobile Navigation">
+      <a href="../index.html#kontakt" id="mobile-nav-contact">Gefunden?</a>
+      <a href="../index.html#about" id="mobile-nav-about">Über Irka&#8209;Firka</a>
+      <a href="../regeln.html" id="mobile-nav-rules">Umgangstipps</a>
+      <a href="../index.html#faq" id="mobile-nav-faq">FAQ</a>
+      <a href="../stories.html" id="mobile-nav-stories" aria-current="page">Stories</a>
+      <a href="../index.html#instagram" id="mobile-nav-instagram">Instagram</a>
+    </nav>
+  </aside>
+
+  <main id="main-content">
+    <section class="article-section">
+      <div class="container">
+        <article class="article-shell glass">
+
+          <!-- Optionales Datum.
+               Wenn kein Datum angezeigt werden soll, diesen ganzen Block entfernen. -->
+          <div class="article-headline-row">
+            <span class="article-date" id="article-date">TT. Monat JJJJ</span>
+          </div>
+
+          <!-- Titel und Einleitung werden ebenfalls durch translations gesetzt. -->
+          <h1 id="article-title">Titel des Beitrags</h1>
+
+          <p class="article-intro" id="article-intro">
+            Kurzer Einführungstext für den Beitrag.
+          </p>
+
+          <!-- =================================================
+               OPTIONAL: GROSSES BEITRAGSBILD OBEN
+
+               So aktivierst du ein Bild:
+               1. Kommentarzeichen um den folgenden Block entfernen.
+               2. Bilddatei in Stories/Stories_Images/ hochladen.
+               3. Dateinamen im src-Attribut anpassen.
+               4. alt-Text beschreiben, was auf dem Bild zu sehen ist.
+
+               loading="lazy" lädt das Bild erst bei Bedarf.
+               decoding="async" hilft dem Browser beim flüssigen Anzeigen.
+               =================================================
+
+          <figure class="article-image">
+            <img src="Stories_Images/dein-bild.webp"
+                 alt="Kurze Beschreibung des Bildes"
+                 loading="lazy"
+                 decoding="async">
+            <figcaption class="article-caption">
+              Optionaler kurzer Bildtext.
+            </figcaption>
+          </figure>
+
+          -->
+
+          <!-- Der eigentliche Beitragstext.
+               Wichtig: Beim Laden der Seite wird dieser Inhalt durch
+               translations.de.articleContent oder translations.en.articleContent
+               ersetzt. Deshalb Änderungen am Text bitte unten im Script im
+               translations-Objekt vornehmen. -->
+          <div class="article-content" id="article-content">
+            <h2>Zwischenüberschrift</h2>
+            <p>
+              Hier steht der erste Absatz des Beitrags.
+            </p>
+          </div>
+
+          <!-- Dezenter Hinweis unter dem Beitragstext.
+               Der Button fuehrt zum allgemeinen Nachrichtenformular. -->
+          <div class="article-message">
+            <p id="article-message-text">Hast du Gedanken zu diesem Beitrag? Dann schreibe doch eine Nachricht.</p>
+            <a class="secondary-button" href="../nachricht.html?bezug=Beitragstitel" id="article-message-button">Nachricht</a>
+          </div>
+
+          <!-- Navigation am Ende des Beitrags.
+               href-Werte anpassen, sobald der vorherige oder nächste Beitrag feststeht.
+               Wenn es keinen vorherigen Beitrag gibt, kann der linke Button entfernt
+               oder durch <span></span> ersetzt werden. -->
+          <div class="article-nav">
+            <a class="secondary-button" href="Beitrag3.html" id="prev-link">Vorheriger Beitrag</a>
+            <a class="button" href="../stories.html" id="back-board">Zur Pinnwand</a>
+            <a class="secondary-button" href="Beitrag5.html" id="next-link">Nächster Beitrag</a>
+          </div>
+        </article>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+  <div>© 2026</div>
+  <a href="../impressum.html#impressum" id="footer-imprint">Impressum</a>
+  <span class="footer-separator" aria-hidden="true">·</span>
+  <a href="../impressum.html#datenschutz" id="footer-privacy">Datenschutz</a>
+</footer>
+
+  <script>
+    /* =========================================================
+       SPRACHE UND INHALT
+
+       Hier wird der Beitrag wirklich gepflegt.
+
+       - de = deutsche Version
+       - en = englische Version
+       - articleContent darf HTML enthalten.
+       - Bilder im Text funktionieren genauso wie im Beispiel unten.
+       - Für "Irka‑Firka" bitte den geschützten Bindestrich beibehalten.
+
+       Beispiel für ein Bild im Text:
+
+       <figure class="article-image float-left">
+         <img src="Stories_Images/dein-bild.webp"
+              alt="Kurze Beschreibung des Bildes"
+              loading="lazy"
+              decoding="async">
+         <figcaption class="article-caption">
+           Optionaler Bildtext.
+         </figcaption>
+       </figure>
+
+       float-left  = Bild links im Text
+       float-right = Bild rechts im Text
+       ohne float  = Bild über die volle Breite
+       ========================================================= */
+
+    const translations = {
+      de:{
+        pageTitle:"Titel des Beitrags | Irka‑Firka Stories",
+
+        navContact:"Gefunden?",
+        navAbout:"Über Irka‑Firka",
+        navRules:"Umgangstipps",
+        navFaq:"FAQ",
+        navStories:"Stories",
+        navInstagram:"Instagram",
+
+        date:"TT. Monat JJJJ",
+        title:"Titel des Beitrags",
+        intro:"Kurzer Einführungstext für den Beitrag.",
+        articleContent:`
+          <h2>Zwischenüberschrift</h2>
+
+          <p>
+            Hier steht der erste Absatz des Beitrags.
+          </p>
+
+          <p>
+            Weitere Absätze können einfach als neue p-Blöcke ergänzt werden.
+            Wenn der Name Irka‑Firka vorkommt, bitte den geschützten Bindestrich
+            aus dieser Vorlage kopieren.
+          </p>
+
+          <div class="article-note">
+            Optionaler Hinweis oder kurzer Einschub. Diesen Block entfernen,
+            wenn er nicht gebraucht wird.
+          </div>
+        `,
+
+        previous:"Vorheriger Beitrag",
+        next:"Nächster Beitrag",
+        backBoard:"Zur Pinnwand",
+        articleMessageText:"Hast du Gedanken zu diesem Beitrag? Dann schreibe doch eine Nachricht.",
+        articleMessageButton:"Nachricht",
+        footerImprint:"Impressum",
+    footerPrivacy:"Datenschutz",
+        mobileNavTitle:"Navigation",
+        mobileNavOpen:"Navigation öffnen",
+        mobileNavClose:"Navigation schließen"
+      },
+
+      en:{
+        pageTitle:"Post title | Irka‑Firka Stories",
+
+        navContact:"Found him?",
+        navAbout:"About Irka‑Firka",
+        navRules:"Interaction tips",
+        navFaq:"FAQ",
+        navStories:"Stories",
+        navInstagram:"Instagram",
+
+        date:"Month DD, YYYY",
+        title:"Post title",
+        intro:"Short introductory text for the post.",
+        articleContent:`
+          <h2>Subheading</h2>
+
+          <p>
+            This is the first paragraph of the English version.
+          </p>
+
+          <p>
+            If there is no English version yet, the German text can be copied here
+            temporarily and translated later.
+          </p>
+
+          <div class="article-note">
+            Optional note or short aside. Remove this block if it is not needed.
+          </div>
+        `,
+
+        previous:"Previous post",
+        next:"Next post",
+        backBoard:"Back to pinboard",
+        articleMessageText:"Do you have thoughts about this post? Feel free to send a message.",
+        articleMessageButton:"Message",
+        footerImprint:"Imprint",
+    footerPrivacy:"Privacy",
+        mobileNavTitle:"Navigation",
+        mobileNavOpen:"Open navigation",
+        mobileNavClose:"Close navigation"
+      }
+    };
+
+    /* Kleine Hilfsfunktionen: Sie setzen Text oder HTML nur dann,
+       wenn das jeweilige Element auf der Seite existiert. */
+    function setText(id, value){
+      const element = document.getElementById(id);
+      if(element) element.innerText = value;
+    }
+
+    function setHTML(id, value){
+      const element = document.getElementById(id);
+      if(element) element.innerHTML = value;
+    }
+
+    /* Die Sprachwahl wird im Browser gespeichert.
+       Dadurch bleibt DE/EN auch beim Wechsel auf andere Seiten erhalten. */
+    const LANGUAGE_STORAGE_KEY = "irkaLanguage";
+
+    function getLanguagePreference(){
+      try {
+        const lang = localStorage.getItem(LANGUAGE_STORAGE_KEY);
+        return translations[lang] ? lang : "de";
+      } catch(error){
+        return "de";
+      }
+    }
+
+    function saveLanguagePreference(lang){
+      try {
+        localStorage.setItem(LANGUAGE_STORAGE_KEY, lang);
+      } catch(error){}
+    }
+
+    function setLanguage(lang){
+      if(!translations[lang]){
+        lang = "de";
+      }
+
+      const t = translations[lang];
+      saveLanguagePreference(lang);
+
+      document.documentElement.lang = lang;
+      document.title = t.pageTitle;
+
+      setText("nav-contact", t.navContact);
+      setText("nav-about", t.navAbout);
+      setText("nav-rules", t.navRules);
+      setText("nav-faq", t.navFaq);
+      setText("nav-stories", t.navStories);
+      setText("nav-instagram", t.navInstagram);
+
+      setText("article-date", t.date);
+      setText("article-title", t.title);
+      setText("article-intro", t.intro);
+      setHTML("article-content", t.articleContent);
+
+      setText("prev-link", t.previous);
+      setText("next-link", t.next);
+      setText("back-board", t.backBoard);
+      setText("article-message-text", t.articleMessageText);
+      setText("article-message-button", t.articleMessageButton);
+      setText("footer-imprint", t.footerImprint);
+  setText("footer-privacy", t.footerPrivacy);
+
+      document.querySelectorAll(".lang button")
+        .forEach(btn => btn.classList.remove("active"));
+
+      const activeButton = document.querySelector(`.lang button[onclick="setLanguage('${lang}')"]`);
+      if(activeButton){
+        activeButton.classList.add("active");
+      }
+
+      syncMobileNavLabels();
+    }
+
+    function syncMobileNavLabels(){
+      const pairs = [
+        ["nav-contact", "mobile-nav-contact"],
+        ["nav-about", "mobile-nav-about"],
+        ["nav-rules", "mobile-nav-rules"],
+        ["nav-faq", "mobile-nav-faq"],
+        ["nav-stories", "mobile-nav-stories"],
+        ["nav-instagram", "mobile-nav-instagram"]
+      ];
+
+      pairs.forEach(function(pair){
+        const source = document.getElementById(pair[0]);
+        const target = document.getElementById(pair[1]);
+        if(source && target){
+          target.innerText = source.innerText;
+        }
+      });
+
+      const lang = document.documentElement.lang === "en" ? "en" : "de";
+      const t = translations[lang];
+      const title = document.getElementById("mobile-nav-title");
+      const toggle = document.getElementById("mobile-menu-toggle");
+      const close = document.getElementById("mobile-nav-close");
+
+      if(title){
+        title.innerText = t.mobileNavTitle;
+      }
+
+      if(toggle){
+        toggle.setAttribute("aria-label", t.mobileNavOpen);
+      }
+
+      if(close){
+        close.setAttribute("aria-label", t.mobileNavClose);
+      }
+    }
+
+    function setMobileNav(open){
+      const panel = document.getElementById("mobile-nav-panel");
+      const scrim = document.getElementById("mobile-nav-scrim");
+      const toggle = document.getElementById("mobile-menu-toggle");
+
+      if(!panel || !scrim || !toggle) return;
+
+      panel.classList.toggle("open", open);
+      scrim.classList.toggle("open", open);
+      document.body.classList.toggle("mobile-nav-open", open);
+      panel.setAttribute("aria-hidden", open ? "false" : "true");
+      toggle.setAttribute("aria-expanded", open ? "true" : "false");
+      scrim.hidden = !open;
+    }
+
+    function toggleMobileNav(){
+      const panel = document.getElementById("mobile-nav-panel");
+      if(panel){
+        setMobileNav(!panel.classList.contains("open"));
+      }
+    }
+
+    function initMobileNav(){
+      const toggle = document.getElementById("mobile-menu-toggle");
+      const close = document.getElementById("mobile-nav-close");
+      const scrim = document.getElementById("mobile-nav-scrim");
+
+      if(!toggle || !close || !scrim) return;
+
+      toggle.addEventListener("click", toggleMobileNav);
+      close.addEventListener("click", function(){
+        setMobileNav(false);
+      });
+      scrim.addEventListener("click", function(){
+        setMobileNav(false);
+      });
+      document.querySelectorAll(".mobile-nav-links a").forEach(function(link){
+        link.addEventListener("click", function(){
+          setMobileNav(false);
+        });
+      });
+      document.addEventListener("keydown", function(event){
+        if(event.key === "Escape"){
+          setMobileNav(false);
+        }
+      });
+      window.addEventListener("resize", function(){
+        if(!window.matchMedia("(max-width:920px)").matches){
+          setMobileNav(false);
+        }
+      });
+
+      syncMobileNavLabels();
+    }
+
+    setLanguage(getLanguagePreference());
+    initMobileNav();
+  </script>
+</body>
+</html>

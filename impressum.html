@@ -1,0 +1,1182 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Impressum & Datenschutz | Irka‑Firka</title>
+<meta name="description" content="Impressum und Datenschutzerklärung für irkafirka.de.">
+
+<link rel="icon" type="image/png" href="images/favicon.png">
+
+<meta name="robots" content="noindex,nofollow,noarchive,nosnippet">
+<meta name="googlebot" content="noindex,nofollow">
+<meta name="format-detection" content="telephone=no">
+
+<link rel="stylesheet" href="assets/fonts/inter/inter.css">
+<link rel="stylesheet" href="assets/css/site-shared.css">
+
+<style>
+*{
+  margin:0;
+  padding:0;
+  box-sizing:border-box;
+}
+
+:root{
+  --bg:#17110e;
+  --text:#fff7ef;
+  --muted:#c6b6a8;
+  --accent:#e2c39a;
+  --accent-dark:#b98d62;
+}
+
+html{
+  scroll-behavior:smooth;
+}
+
+body{
+  font-family:'Inter',sans-serif;
+  background:
+    linear-gradient(
+      180deg,
+      #3a2a20 0%,
+      #302219 18%,
+      #251a14 42%,
+      #1a120f 72%,
+      #0f0b09 100%
+    );
+  color:var(--text);
+  line-height:1.8;
+  overflow-x:hidden;
+  -webkit-font-smoothing:antialiased;
+  min-height:100vh;
+  padding:150px 0 80px;
+}
+
+@media(min-width:921px){
+  body{
+    background:
+      linear-gradient(
+        180deg,
+        #463125 0%,
+        #3a291f 16%,
+        #2b1f18 38%,
+        #1c1410 70%,
+        #0f0b09 100%
+      );
+  }
+}
+
+img{
+  max-width:100%;
+  display:block;
+}
+a:focus-visible,
+button:focus-visible,
+textarea:focus-visible,
+input:focus-visible{
+  outline:2px solid var(--accent);
+  outline-offset:4px;
+}
+
+
+a{
+  color:inherit;
+  text-decoration:none;
+}
+
+.container{
+  width:min(1120px,92%);
+  margin:auto;
+}
+
+/* HEADER */
+
+header{
+  position:fixed;
+  top:18px;
+  left:0;
+  width:100%;
+  padding:0 18px;
+  z-index:1000;
+}
+
+.header-inner{
+  width:min(1160px,96%);
+  margin:auto;
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  gap:22px;
+  padding:7px 22px;
+  border-radius:999px;
+  background:
+    linear-gradient(
+      135deg,
+      rgba(255,255,255,0.07),
+      rgba(255,255,255,0.015)
+    );
+  backdrop-filter:blur(30px);
+  -webkit-backdrop-filter:blur(30px);
+  border:1px solid rgba(255,255,255,0.055);
+  box-shadow:
+    inset 0 1px 0 rgba(255,255,255,0.07),
+    0 12px 30px rgba(0,0,0,0.14);
+}
+
+.logo{
+  display:flex;
+  align-items:center;
+  justify-content:flex-start;
+  flex:1 1 auto;
+  min-width:0;
+  overflow:hidden;
+}
+
+.logo img{
+  width:631px;
+  max-width:24vw;
+  max-height:66px;
+  height:auto;
+  object-fit:contain;
+  object-position:left center;
+  display:block;
+  transform:translateY(1px);
+  filter:none;
+}
+
+.nav{
+  display:flex;
+  gap:18px;
+  align-items:center;
+  margin-left:auto;
+  flex-shrink:0;
+}
+
+.nav a{
+  font-size:0.78rem;
+  letter-spacing:0.075em;
+  color:var(--muted);
+  transition:0.3s ease;
+  position:relative;
+  white-space:nowrap;
+}
+
+.nav a:hover{
+  color:var(--text);
+}
+
+.nav a::after{
+  content:"";
+  position:absolute;
+  left:0;
+  bottom:-6px;
+  width:0;
+  height:1px;
+  background:var(--accent);
+  transition:0.3s ease;
+}
+
+.nav a:hover::after{
+  width:100%;
+}
+
+.lang{
+  display:flex;
+  gap:8px;
+  flex-shrink:0;
+}
+
+.lang button{
+  border:none;
+  background:rgba(255,255,255,0.08);
+  color:var(--text);
+  padding:8px 12px;
+  border-radius:999px;
+  font-size:0.74rem;
+  letter-spacing:0.08em;
+  cursor:pointer;
+  transition:0.3s ease;
+}
+
+.lang button.active,
+.lang button:hover{
+  background:var(--accent);
+  color:#17110e;
+}
+
+/* IMPRESSUM */
+
+.impressum{
+  max-width:820px;
+  padding:48px;
+  border-radius:42px;
+  background:
+    linear-gradient(
+      145deg,
+      rgba(255,255,255,0.09),
+      rgba(255,255,255,0.03)
+    );
+  border:1px solid rgba(255,255,255,0.1);
+  backdrop-filter:blur(24px);
+  -webkit-backdrop-filter:blur(24px);
+  box-shadow:
+    inset 0 1px 0 rgba(255,255,255,0.08),
+    0 30px 80px rgba(0,0,0,0.22);
+}
+
+h1{
+  font-size:clamp(2.8rem,8vw,5.2rem);
+  line-height:0.9;
+  letter-spacing:0;
+  margin:0 0 42px;
+  font-weight:750;
+}
+
+.impressum-image{
+  position:relative;
+  margin:-8px 0 42px;
+  border-radius:30px;
+  overflow:hidden;
+  border:1px solid rgba(255,255,255,0.08);
+  box-shadow:
+    0 20px 50px rgba(0,0,0,0.28),
+    inset 0 1px 0 rgba(255,255,255,0.08);
+}
+
+.impressum-image img{
+  width:100%;
+  height:auto;
+  object-fit:cover;
+  transform:scale(1.02);
+}
+
+.impressum-image::after{
+  content:"";
+  position:absolute;
+  inset:0;
+  background:
+    linear-gradient(
+      to top,
+      rgba(23,17,14,0.12),
+      rgba(23,17,14,0)
+    );
+  pointer-events:none;
+}
+
+p{
+  color:var(--muted);
+  margin:0 0 28px;
+  font-size:1.05rem;
+}
+
+strong{
+  color:var(--text);
+  font-weight:800;
+}
+
+.back{
+  display:inline-flex;
+  align-items:center;
+  justify-content:center;
+  gap:12px;
+  margin-top:28px;
+  padding:17px 34px;
+  border-radius:999px;
+  background:
+    linear-gradient(
+      180deg,
+      var(--accent),
+      var(--accent-dark)
+    );
+  color:#17110e;
+  font-weight:800;
+  font-size:1rem;
+  letter-spacing:0;
+  border:none;
+  transition:0.3s ease;
+  will-change:transform;
+}
+
+.back:hover{
+  color:#17110e;
+  transform:translateY(-5px) scale(1.03);
+  box-shadow:0 18px 40px rgba(185,141,98,0.35);
+}
+
+/* DATENSCHUTZ */
+
+.datenschutz{
+  margin-top:54px;
+  padding-top:46px;
+  border-top:1px solid rgba(255,255,255,0.12);
+}
+
+.datenschutz h2{
+  font-size:clamp(2.2rem,6vw,4rem);
+  line-height:1;
+  margin:0 0 36px;
+  color:var(--text);
+  font-weight:750;
+}
+
+.datenschutz h3{
+  font-size:1.35rem;
+  line-height:1.3;
+  margin:42px 0 18px;
+  color:var(--accent);
+  font-weight:800;
+}
+
+.datenschutz ul{
+  margin:0 0 28px 1.2em;
+  color:var(--muted);
+}
+
+.datenschutz li{
+  margin:0 0 8px;
+  font-size:1.05rem;
+}
+
+.datenschutz a{
+  color:var(--accent);
+  text-decoration:underline;
+  text-underline-offset:4px;
+  overflow-wrap:anywhere;
+  word-break:break-word;
+}
+
+#impressum,
+#datenschutz{
+  scroll-margin-top:132px;
+}
+
+footer{
+  padding:40px 0 0;
+  text-align:center;
+  color:var(--muted);
+  font-size:0.9rem;
+  display:flex;
+  flex-direction:row;
+  flex-wrap:wrap;
+  justify-content:center;
+  gap:8px 12px;
+  align-items:center;
+}
+
+footer div{
+  flex:0 0 100%;
+}
+
+footer a:hover{
+  color:var(--accent);
+}
+
+.footer-separator{
+  color:rgba(226,195,154,0.72);
+}
+
+/* MOBILE */
+
+@media(max-width:920px){
+  .nav{
+    display:none;
+  }
+
+  .logo img{
+    width:347px;
+    max-width:38vw;
+    max-height:49px;
+  }
+}
+
+@media(max-width:700px){
+  body{
+    padding:125px 0 44px;
+  }
+
+  #impressum,
+  #datenschutz{
+    scroll-margin-top:112px;
+  }
+
+  .impressum{
+    padding:34px;
+    border-radius:34px;
+  }
+
+  h1{
+    margin-bottom:34px;
+    font-size:clamp(2.05rem,11vw,3.6rem);
+  }
+
+  .impressum-image{
+    margin:0 0 34px;
+    border-radius:24px;
+  }
+
+  p{
+    font-size:1rem;
+  }
+
+  .back{
+    width:100%;
+    text-align:center;
+  }
+
+  .datenschutz{
+    margin-top:42px;
+    padding-top:38px;
+  }
+
+  .datenschutz h2{
+    margin-bottom:30px;
+  }
+
+  .datenschutz h3{
+    font-size:1.18rem;
+  }
+
+  .datenschutz li{
+    font-size:1rem;
+  }
+}
+
+.mobile-menu-toggle{
+  display:none;
+  width:26px;
+  height:34px;
+  border:none;
+  border-radius:0;
+  background:transparent;
+  color:var(--accent);
+  cursor:pointer;
+  align-items:center;
+  justify-content:center;
+  flex-shrink:0;
+  padding:0;
+  font-size:1.35rem;
+  line-height:1;
+  font-weight:300;
+  letter-spacing:0;
+  transition:0.3s ease;
+}
+
+.mobile-menu-toggle:hover,
+.mobile-menu-toggle[aria-expanded="true"]{
+  color:var(--text);
+  transform:rotate(45deg);
+}
+
+.mobile-nav-scrim{
+  position:fixed;
+  inset:0;
+  z-index:1400;
+  background:rgba(10,7,6,0.34);
+  opacity:0;
+  pointer-events:none;
+  transition:0.28s ease;
+}
+
+.mobile-nav-panel{
+  position:fixed;
+  left:14px;
+  right:14px;
+  bottom:14px;
+  z-index:1500;
+  padding:18px;
+  border-radius:28px;
+  background:linear-gradient(145deg,rgba(47,34,26,0.82),rgba(18,13,10,0.78));
+  border:1px solid rgba(255,255,255,0.09);
+  box-shadow:0 24px 70px rgba(0,0,0,0.38),inset 0 1px 0 rgba(255,255,255,0.06);
+  backdrop-filter:blur(28px);
+  -webkit-backdrop-filter:blur(28px);
+  transform:translateY(calc(100% + 24px));
+  opacity:0;
+  pointer-events:none;
+  transition:0.34s cubic-bezier(.2,.8,.2,1);
+}
+
+.mobile-nav-panel.open{
+  transform:translateY(0);
+  opacity:1;
+  pointer-events:auto;
+}
+
+.mobile-nav-scrim.open{
+  opacity:1;
+  pointer-events:auto;
+}
+
+.mobile-nav-head{
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:16px;
+  padding:2px 2px 12px;
+  color:var(--accent);
+  font-size:0.72rem;
+  letter-spacing:0.18em;
+  text-transform:uppercase;
+}
+
+.mobile-nav-close{
+  width:36px;
+  height:36px;
+  border:none;
+  border-radius:999px;
+  background:rgba(255,255,255,0.06);
+  color:var(--muted);
+  font-size:1.2rem;
+  line-height:1;
+  cursor:pointer;
+}
+
+.mobile-nav-links{
+  display:grid;
+}
+
+.mobile-nav-links a{
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:18px;
+  min-height:54px;
+  padding:0 2px;
+  border-top:1px solid rgba(255,255,255,0.075);
+  color:var(--text);
+  font-size:1rem;
+  letter-spacing:0.02em;
+}
+
+.mobile-nav-links a::after{
+  content:"";
+  width:6px;
+  height:6px;
+  border-top:1px solid var(--accent);
+  border-right:1px solid var(--accent);
+  transform:rotate(45deg);
+  opacity:0.68;
+}
+
+body.mobile-nav-open{
+  overflow:hidden;
+}
+
+@media(max-width:920px){
+  .mobile-menu-toggle{
+    display:inline-flex;
+  }
+
+  .header-inner{
+    gap:14px;
+    padding:7px 18px;
+  }
+}
+
+@media(max-width:430px){
+  .header-inner{
+    gap:10px;
+    padding:7px 14px;
+  }
+
+  .logo img{
+    max-width:34vw;
+    max-height:44px;
+  }
+
+  .lang{
+    gap:5px;
+  }
+
+  .lang button{
+    padding:7px 10px;
+  }
+}
+</style>
+</head>
+
+<body id="top">
+<a class="skip-link" href="#main-content">Zum Inhalt springen</a>
+
+<header>
+  <div class="header-inner">
+
+    <a class="logo" href="index.html" aria-label="Zur Startseite">
+      <img src="images/irka_firka_logo_gross.png?v=20260521-clean" alt="Irka‑Firka Logo" width="1160" height="366">
+    </a>
+
+    <nav class="nav" aria-label="Hauptnavigation">
+      <a href="index.html#kontakt" id="nav-contact">Gefunden?</a>
+      <a href="index.html#about" id="nav-about">Über Irka&#8209;Firka</a>
+      <a href="regeln.html" id="nav-rules">Umgangstipps</a>
+      <a href="index.html#faq" id="nav-faq">FAQ</a>
+      <a href="stories.html" id="nav-stories">Stories</a>
+      <a href="index.html#instagram" id="nav-instagram">Instagram</a>
+    </nav>
+
+    <div class="lang">
+      <button class="active" onclick="setLanguage('de')" aria-label="Sprache Deutsch">DE</button>
+      <button onclick="setLanguage('en')" aria-label="Switch to English">EN</button>
+    </div>
+
+    <button class="mobile-menu-toggle" id="mobile-menu-toggle" type="button" aria-label="Navigation öffnen" aria-expanded="false" aria-controls="mobile-nav-panel">+</button>
+
+  </div>
+</header>
+
+<div class="mobile-nav-scrim" id="mobile-nav-scrim" hidden></div>
+
+<aside class="mobile-nav-panel" id="mobile-nav-panel" aria-hidden="true">
+  <div class="mobile-nav-head">
+    <span id="mobile-nav-title">Navigation</span>
+    <button class="mobile-nav-close" type="button" id="mobile-nav-close" aria-label="Navigation schließen">&times;</button>
+  </div>
+  <nav class="mobile-nav-links" aria-label="Mobile Navigation">
+    <a href="index.html#kontakt" id="mobile-nav-contact">Gefunden?</a>
+    <a href="index.html#about" id="mobile-nav-about">Über Irka&#8209;Firka</a>
+    <a href="regeln.html" id="mobile-nav-rules">Umgangstipps</a>
+    <a href="index.html#faq" id="mobile-nav-faq">FAQ</a>
+    <a href="stories.html" id="mobile-nav-stories">Stories</a>
+    <a href="index.html#instagram" id="mobile-nav-instagram">Instagram</a>
+  </nav>
+</aside>
+
+<main id="main-content">
+  <div class="container impressum" id="impressum">
+
+    <h1 id="page-title">Impressum & Daten&shy;schutz</h1>
+
+    <div class="impressum-image">
+      <img src="images/irka_wiese.jpg" alt="Irka‑Firka auf einer Wiese" width="1254" height="1254">
+    </div>
+
+    <p>
+      <strong>Angaben gemäß § 5 DDG</strong><br><br>
+      Carsten Wrage<br>
+      Dorfstr. 1<br>
+      25499 Tangstedt
+    </p>
+
+    <p>
+      <strong>Vertreten durch:</strong><br>
+      Carsten Wrage
+    </p>
+
+    <p>
+      <strong>Kontakt:</strong><br>
+      Telefon: <span aria-label="+49 152 51970150">+49 152&nbsp;5197&#8203;0150</span><br>
+      E-Mail: hallo@irkafirka.de
+    </p>
+
+    <p>
+      <strong>Verantwortlich für den Inhalt nach § 18 Abs. 2 MStV:</strong><br>
+      Carsten Wrage<br>
+      Dorfstr. 1<br>
+      25499 Tangstedt
+    </p>
+
+    <p>
+      <strong>Verbraucherstreitbeilegung / Universalschlichtungsstelle</strong><br>
+      Ich nehme nicht an Streitbeilegungsverfahren vor einer Verbraucherschlichtungsstelle teil und bin dazu auch nicht verpflichtet.
+    </p>
+
+    <p>
+      <strong>Haftungsausschluss</strong>
+    </p>
+
+    <p>
+      <strong>Haftung für Inhalte</strong><br>
+      Die Inhalte meiner Seiten wurden mit größter Sorgfalt erstellt.
+      Für die Richtigkeit, Vollständigkeit und Aktualität der Inhalte kann ich jedoch keine Gewähr übernehmen.
+      Als Diensteanbieter bin ich gemäß § 7 Abs. 1 DDG für eigene Inhalte auf diesen Seiten nach den allgemeinen Gesetzen verantwortlich.
+      Nach §§ 8 bis 10 DDG bin ich als Diensteanbieter jedoch nicht verpflichtet, übermittelte oder gespeicherte fremde Informationen zu überwachen oder nach Umständen zu forschen, die auf eine rechtswidrige Tätigkeit hinweisen.
+      Verpflichtungen zur Entfernung oder Sperrung der Nutzung von Informationen nach den allgemeinen Gesetzen bleiben hiervon unberührt.
+      Eine diesbezügliche Haftung ist jedoch erst ab dem Zeitpunkt der Kenntnis einer konkreten Rechtsverletzung möglich.
+      Bei Bekanntwerden von entsprechenden Rechtsverletzungen werde ich diese Inhalte umgehend entfernen.
+    </p>
+
+    <p>
+      <strong>Haftung für Links</strong><br>
+      Mein Angebot enthält Links zu externen Webseiten Dritter, auf deren Inhalte ich keinen Einfluss habe.
+      Deshalb kann ich für diese fremden Inhalte auch keine Gewähr übernehmen.
+      Für die Inhalte der verlinkten Seiten ist stets der jeweilige Anbieter oder Betreiber der Seiten verantwortlich.
+      Die verlinkten Seiten wurden zum Zeitpunkt der Verlinkung auf mögliche Rechtsverstöße überprüft.
+      Rechtswidrige Inhalte waren zum Zeitpunkt der Verlinkung nicht erkennbar.
+      Eine permanente inhaltliche Kontrolle der verlinkten Seiten ist jedoch ohne konkrete Anhaltspunkte einer Rechtsverletzung nicht zumutbar.
+      Bei Bekanntwerden von Rechtsverletzungen werde ich derartige Links umgehend entfernen.
+    </p>
+
+    <p>
+      <strong>Urheberrecht</strong><br>
+      Die durch den Seitenbetreiber erstellten Inhalte und Werke auf diesen Seiten unterliegen dem deutschen Urheberrecht.
+      Die Vervielfältigung, Bearbeitung, Verbreitung und jede Art der Verwertung außerhalb der Grenzen des Urheberrechtes bedürfen der schriftlichen Zustimmung des jeweiligen Autors bzw. Erstellers.
+      Downloads und Kopien dieser Seite sind nur für den privaten, nicht kommerziellen Gebrauch gestattet.
+      Soweit die Inhalte auf dieser Seite nicht vom Betreiber erstellt wurden, werden die Urheberrechte Dritter beachtet.
+      Insbesondere werden Inhalte Dritter als solche gekennzeichnet.
+      Solltest du trotzdem auf eine Urheberrechtsverletzung aufmerksam werden, bitte ich um einen entsprechenden Hinweis.
+      Bei Bekanntwerden von Rechtsverletzungen werde ich derartige Inhalte umgehend entfernen.
+    </p>
+
+    <section id="datenschutz" class="datenschutz">
+      <h2>Daten&shy;schutz&shy;erklärung</h2>
+
+      <h3>1. Datenschutz auf einen Blick</h3>
+
+      <p>
+        <strong>Allgemeine Hinweise</strong><br>
+        Die folgenden Hinweise geben dir einen einfachen Überblick darüber, was mit deinen personenbezogenen Daten passiert, wenn du diese Website besuchst.
+        Personenbezogene Daten sind alle Daten, mit denen du persönlich identifiziert werden kannst.
+        Ausführliche Informationen zum Thema Datenschutz findest du in dieser Datenschutzerklärung.
+      </p>
+
+      <p>
+        <strong>Datenerfassung auf dieser Website</strong><br>
+        Die Datenverarbeitung auf dieser Website erfolgt durch den Websitebetreiber.
+        Die Kontaktdaten findest du im Abschnitt „Hinweis zum Verantwortlichen“ in dieser Datenschutzerklärung.
+      </p>
+
+      <p>
+        Deine Daten werden zum einen dadurch erhoben, dass du sie mir mitteilst.
+        Hierbei kann es sich z. B. um Daten handeln, die du in eines der Formulare eingibst.
+        Sofern du ausdrücklich zustimmst, kann außerdem dein Standort mit einer Nachricht übermittelt werden.
+      </p>
+
+      <p>
+        Andere Daten werden automatisch beim Besuch der Website durch die IT-Systeme meines Hosting-Anbieters erfasst.
+        Das sind vor allem technische Daten, z. B. Internetbrowser, Betriebssystem, IP-Adresse oder Uhrzeit des Seitenaufrufs.
+        Die Erfassung dieser Daten erfolgt automatisch, sobald du diese Website betrittst.
+      </p>
+
+      <p>
+        Die Daten werden erhoben, um eine fehlerfreie und sichere Bereitstellung der Website zu gewährleisten und um Nachrichten, Anfragen oder Hinweise über die Formulare bearbeiten zu können.
+      </p>
+
+      <p>
+        <strong>Welche Rechte hast du bezüglich deiner Daten?</strong><br>
+        Du hast jederzeit das Recht, unentgeltlich Auskunft über Herkunft, Empfänger und Zweck deiner gespeicherten personenbezogenen Daten zu erhalten.
+        Du hast außerdem ein Recht, die Berichtigung oder Löschung dieser Daten zu verlangen.
+        Außerdem hast du das Recht, unter bestimmten Umständen die Einschränkung der Verarbeitung deiner personenbezogenen Daten zu verlangen.
+        Des Weiteren steht dir ein Beschwerderecht bei der zuständigen Aufsichtsbehörde zu.
+        Hierzu sowie zu weiteren Fragen zum Thema Datenschutz kannst du dich jederzeit an mich wenden.
+      </p>
+
+      <h3>2. Hosting</h3>
+
+      <p>
+        <strong>Hetzner</strong><br>
+        Meine Website wird im Internet von einem Dienstleister, also einem Provider bzw. Hoster, zum Abruf bereitgestellt.
+        Ich nutze hierfür den Dienst der Hetzner Online GmbH, Industriestr. 25, 91710 Gunzenhausen, Deutschland, im Folgenden „Hetzner“.
+      </p>
+
+      <p>
+        Ich habe mit meinem Provider einen Auftragsverarbeitungsvertrag abgeschlossen.
+        Danach ist mein Provider verpflichtet, deine Daten nur in meinem Auftrag und nach meiner Weisung zu verarbeiten.
+      </p>
+
+      <p>
+        Weitergehende Informationen zu der Datenverarbeitung bei meinem Provider findest du in dessen Datenschutzerklärung unter:<br>
+        <a href="https://www.hetzner.com/rechtliches/datenschutz/" target="_blank" rel="noopener noreferrer">
+          Datenschutzerklärung von Hetzner
+        </a>
+      </p>
+
+      <p>
+        Rechtsgrundlage für diese Datenverarbeitung ist mein berechtigtes Interesse gemäß Art. 6 Abs. 1 lit. f DSGVO an der Bereitstellung, Sicherheit und Nutzung meiner Website im Internet.
+      </p>
+
+      <p>
+        Mein Provider verarbeitet bei jeder Nutzung dieser Website Informationen in sogenannten Server-Log-Dateien, die automatisch bei jedem Aufruf von Websites im Internet von deinem Browser übermittelt werden. Dies sind:
+      </p>
+
+      <ul>
+        <li>deine IP-Adresse</li>
+        <li>Typ und Version deines Browsers</li>
+        <li>Hostname</li>
+        <li>Besuchszeitpunkt</li>
+        <li>die Website, von der aus du meine Website besucht hast</li>
+        <li>Name der aufgerufenen Website</li>
+        <li>genauer Zeitpunkt des Aufrufes</li>
+        <li>die übertragene Datenmenge</li>
+      </ul>
+
+      <p>
+        Diese Daten werden zur technischen Bereitstellung, Sicherheit und statistischen Auswertung des Websitebetriebs verwendet.
+        Eine Zusammenführung dieser Daten mit anderen Datenquellen findet durch mich nicht statt.
+      </p>
+
+      <p>
+        Weblogs werden nach den von mir gewählten Einstellungen beim Hosting-Anbieter gelöscht, wenn sie älter als 2 Wochen sind.
+        Spam- und Papierkorb-Ordner des Mailpostfachs werden nach den von mir gewählten Einstellungen automatisch gelöscht, wenn die darin enthaltenen Nachrichten älter als 14 Tage sind.
+      </p>
+
+      <h3>3. Allgemeine Hinweise und Pflichtinformationen</h3>
+
+      <p>
+        <strong>Datenschutz</strong><br>
+        Der Betreiber dieser Website nimmt den Schutz deiner persönlichen Daten sehr ernst.
+        Ich behandle deine personenbezogenen Daten vertraulich und entsprechend den gesetzlichen Datenschutzvorschriften sowie dieser Datenschutzerklärung.
+      </p>
+
+      <p>
+        Wenn du diese Website benutzt, können verschiedene personenbezogene Daten verarbeitet werden.
+        Personenbezogene Daten sind Daten, mit denen du persönlich identifiziert werden kannst.
+        Die vorliegende Datenschutzerklärung erläutert, welche Daten verarbeitet werden und wofür sie genutzt werden.
+        Sie erläutert auch, wie und zu welchem Zweck das geschieht.
+      </p>
+
+      <p>
+        Ich weise darauf hin, dass die Datenübertragung im Internet, z. B. bei der Kommunikation per E-Mail oder über ein Formular, Sicherheitslücken aufweisen kann.
+        Ein lückenloser Schutz der Daten vor dem Zugriff durch Dritte ist nicht möglich.
+      </p>
+
+      <p>
+        <strong>Hinweis zum Verantwortlichen</strong><br>
+        Der Verantwortliche für die Datenverarbeitung auf dieser Website ist:<br><br>
+        Carsten Wrage<br>
+        Dorfstr. 1<br>
+        25499 Tangstedt<br><br>
+        Telefon: <span aria-label="+49 152 51970150">+49 152&nbsp;5197&#8203;0150</span><br>
+        E-Mail: hallo@irkafirka.de
+      </p>
+
+      <p>
+        Verantwortlicher ist die natürliche oder juristische Person, die allein oder gemeinsam mit anderen über die Zwecke und Mittel der Verarbeitung von personenbezogenen Daten, z. B. Namen, E-Mail-Adressen o. Ä., entscheidet.
+      </p>
+
+      <p>
+        <strong>Speicherdauer</strong><br>
+        Soweit innerhalb dieser Datenschutzerklärung keine speziellere Speicherdauer genannt wurde, verbleiben personenbezogene Daten bei mir, bis der Zweck für die Datenverarbeitung entfällt.
+        Wenn du ein berechtigtes Löschersuchen geltend machst, werden deine Daten gelöscht, sofern keine rechtlich zulässigen Gründe für die weitere Speicherung bestehen.
+      </p>
+
+      <p>
+        <strong>Allgemeine Hinweise zu den Rechtsgrundlagen der Datenverarbeitung auf dieser Website</strong><br>
+        Die Verarbeitung personenbezogener Daten auf dieser Website erfolgt, soweit erforderlich, auf Grundlage meines berechtigten Interesses gemäß Art. 6 Abs. 1 lit. f DSGVO.
+        Mein berechtigtes Interesse liegt insbesondere in der sicheren und fehlerfreien Bereitstellung dieser Website sowie in der Bearbeitung von Nachrichten, Anfragen und Hinweisen, die über die Formulare an mich gerichtet werden.
+      </p>
+
+      <p>
+        Sofern im Einzelfall eine Einwilligung abgefragt wird, erfolgt die Verarbeitung auf Grundlage von Art. 6 Abs. 1 lit. a DSGVO.
+        Dies betrifft insbesondere die freiwillige Übermittlung des Standorts über eines der Formulare.
+        Eine erteilte Einwilligung kannst du jederzeit mit Wirkung für die Zukunft widerrufen.
+      </p>
+
+      <p>
+        <strong>Empfänger von personenbezogenen Daten</strong><br>
+        Im Rahmen des Betriebs dieser Website arbeite ich mit externen Stellen zusammen, soweit dies für die Bereitstellung und Nutzung der Website erforderlich ist.
+        Dies betrifft insbesondere den Hosting-Anbieter.
+      </p>
+
+      <p>
+        Beim Einsatz von Auftragsverarbeitern erfolgt die Verarbeitung personenbezogener Daten nur auf Grundlage eines gültigen Vertrags über Auftragsverarbeitung.
+      </p>
+
+      <p>
+        <strong>Widerruf deiner Einwilligung zur Datenverarbeitung</strong><br>
+        Soweit eine Verarbeitung personenbezogener Daten auf Grundlage deiner Einwilligung erfolgt, kannst du eine bereits erteilte Einwilligung jederzeit widerrufen.
+        Die Rechtmäßigkeit der bis zum Widerruf erfolgten Datenverarbeitung bleibt vom Widerruf unberührt.
+      </p>
+
+      <p>
+        <strong>Widerspruchsrecht gegen die Datenerhebung in besonderen Fällen, Art. 21 DSGVO</strong><br>
+        Wenn die Datenverarbeitung auf Grundlage von Art. 6 Abs. 1 lit. f DSGVO erfolgt, hast du jederzeit das Recht, aus Gründen, die sich aus deiner besonderen Situation ergeben, gegen die Verarbeitung deiner personenbezogenen Daten Widerspruch einzulegen.
+      </p>
+
+      <p>
+        Wenn du Widerspruch einlegst, werde ich deine betroffenen personenbezogenen Daten nicht mehr verarbeiten, es sei denn, es liegen zwingende schutzwürdige Gründe für die Verarbeitung vor, die deine Interessen, Rechte und Freiheiten überwiegen, oder die Verarbeitung dient der Geltendmachung, Ausübung oder Verteidigung von Rechtsansprüchen.
+      </p>
+
+      <p>
+        <strong>Beschwerderecht bei der zuständigen Aufsichtsbehörde</strong><br>
+        Im Falle von Verstößen gegen die DSGVO steht dir ein Beschwerderecht bei einer Aufsichtsbehörde zu, insbesondere in dem Mitgliedstaat deines gewöhnlichen Aufenthalts, deines Arbeitsplatzes oder des Orts des mutmaßlichen Verstoßes.
+        Das Beschwerderecht besteht unbeschadet anderweitiger verwaltungsrechtlicher oder gerichtlicher Rechtsbehelfe.
+      </p>
+
+      <p>
+        <strong>Auskunft, Berichtigung und Löschung</strong><br>
+        Du hast im Rahmen der geltenden gesetzlichen Bestimmungen jederzeit das Recht auf unentgeltliche Auskunft über deine gespeicherten personenbezogenen Daten, deren Herkunft und Empfänger sowie den Zweck der Datenverarbeitung.
+        Du hast außerdem ein Recht auf Berichtigung oder Löschung dieser Daten, soweit die gesetzlichen Voraussetzungen vorliegen.
+        Hierzu sowie zu weiteren Fragen zum Thema personenbezogene Daten kannst du dich jederzeit an mich wenden.
+      </p>
+
+      <p>
+        <strong>Recht auf Einschränkung der Verarbeitung</strong><br>
+        Du hast das Recht, die Einschränkung der Verarbeitung deiner personenbezogenen Daten zu verlangen.
+        Hierzu kannst du dich jederzeit an mich wenden.
+        Das Recht auf Einschränkung der Verarbeitung besteht insbesondere in folgenden Fällen:
+      </p>
+
+      <ul>
+        <li>Wenn du die Richtigkeit deiner bei mir gespeicherten personenbezogenen Daten bestreitest, benötige ich in der Regel Zeit, um dies zu überprüfen.</li>
+        <li>Wenn die Verarbeitung deiner personenbezogenen Daten unrechtmäßig geschah oder geschieht, kannst du statt der Löschung die Einschränkung der Datenverarbeitung verlangen.</li>
+        <li>Wenn ich deine personenbezogenen Daten nicht mehr benötige, du sie jedoch zur Ausübung, Verteidigung oder Geltendmachung von Rechtsansprüchen benötigst.</li>
+        <li>Wenn du einen Widerspruch nach Art. 21 DSGVO eingelegt hast, muss eine Abwägung zwischen deinen und meinen Interessen vorgenommen werden.</li>
+      </ul>
+
+      <p>
+        <strong>SSL- bzw. TLS-Verschlüsselung</strong><br>
+        Diese Website nutzt aus Sicherheitsgründen und zum Schutz der Übertragung vertraulicher Inhalte, wie zum Beispiel Nachrichten, Anfragen oder Hinweise, die du an mich als Seitenbetreiber sendest, eine SSL- bzw. TLS-Verschlüsselung.
+        Eine verschlüsselte Verbindung erkennst du daran, dass die Adresszeile des Browsers von „http://“ auf „https://“ wechselt und an dem Schloss-Symbol in deiner Browserzeile.
+      </p>
+
+      <p>
+        Wenn die SSL- bzw. TLS-Verschlüsselung aktiviert ist, können die Daten, die du an mich übermittelst, nicht von Dritten mitgelesen werden.
+      </p>
+
+      <p>
+        <strong>Keine Cookies, keine Tracking-Tools und keine extern eingebundenen Dienste</strong><br>
+        Diese Website verwendet keine Cookies, keine Tracking-Tools und keine extern eingebundenen Dienste.
+        Es findet keine Analyse deines Nutzerverhaltens durch mich statt.
+        Schriftarten und Icons werden lokal vom eigenen Server geladen.
+      </p>
+
+      <p>
+        <strong>Speicherung der Spracheinstellung</strong><br>
+        Diese Website speichert die von dir gewählte Spracheinstellung lokal in deinem Browser.
+        Diese Speicherung erfolgt über den lokalen Speicher des Browsers und dient ausschließlich dazu, die gewählte Spracheinstellung bei weiteren Seitenaufrufen beizubehalten.
+        Eine Auswertung oder Weitergabe dieser Information findet nicht statt.
+      </p>
+
+      <h3>4. Datenerfassung auf dieser Website</h3>
+
+      <p>
+        <strong>Kontakt- und Meldeformulare</strong><br>
+        Auf dieser Website stehen zwei Formulare zur Verfügung, über die du mir Nachrichten, Anfragen oder Hinweise übermitteln kannst.
+        Dabei werden die von dir eingegebenen Inhalte verarbeitet.
+        Hierzu können insbesondere dein Nachrichtentext, dein Name sowie freiwillig angegebene Kontaktdaten, z. B. E-Mail-Adresse oder Telefonnummer, gehören.
+      </p>
+
+      <p>
+        Sofern du ausdrücklich zustimmst, kann außerdem dein Standort mit der Nachricht übermittelt werden.
+        Die Übermittlung des Standorts ist freiwillig und erfolgt nur nach deiner ausdrücklichen Zustimmung.
+        Du kannst die Formulare auch nutzen, ohne deinen Standort zu übermitteln.
+      </p>
+
+      <p>
+        Die über die Formulare eingegebenen Daten werden per E-Mail an mich übermittelt und ausschließlich zur Bearbeitung deiner Nachricht, Anfrage oder deines Hinweises verwendet.
+        Eine dauerhafte Speicherung der Formulardaten in einer Datenbank erfolgt nicht.
+        Eine Weitergabe an Dritte erfolgt nicht ohne deine Einwilligung, sofern keine gesetzliche Verpflichtung besteht.
+        Eine Veröffentlichung der übermittelten Inhalte auf der Website erfolgt nicht ohne vorherige Zustimmung.
+      </p>
+
+      <p>
+        Die Übermittlung der Formulardaten erfolgt über eine verschlüsselte HTTPS-Verbindung.
+        Der Zugriff auf die eingehenden Nachrichten ist durch technische und organisatorische Maßnahmen geschützt.
+      </p>
+
+      <p>
+        Die Verarbeitung der Formularinhalte erfolgt auf Grundlage meines berechtigten Interesses an der Bearbeitung der an mich gerichteten Nachrichten, Anfragen und Hinweise gemäß Art. 6 Abs. 1 lit. f DSGVO.
+        Soweit du der Übermittlung deines Standorts zustimmst, erfolgt die Verarbeitung der Standortdaten auf Grundlage deiner Einwilligung gemäß Art. 6 Abs. 1 lit. a DSGVO.
+        Eine erteilte Einwilligung kannst du jederzeit mit Wirkung für die Zukunft widerrufen.
+      </p>
+
+      <p>
+        Die über die Formulare übermittelten Daten verbleiben bei mir, bis du mich zur Löschung aufforderst oder der Zweck für die Datenspeicherung entfällt, z. B. nach abgeschlossener Bearbeitung deiner Nachricht, Anfrage oder deines Hinweises.
+        Zwingende gesetzliche Bestimmungen bleiben unberührt.
+      </p>
+
+      <p>
+        Die Formulare verwenden kein Captcha, keinen externen Spam-Schutz, keine Cookies und keine externen Skripte.
+      </p>
+    </section>
+
+    <a class="back" href="index.html" id="back-button">
+      Zurück zur Startseite
+    </a>
+
+  </div>
+</main>
+
+<footer>
+  <div>© 2026</div>
+  <a href="impressum.html#impressum" id="footer-imprint">Impressum</a>
+  <span class="footer-separator" aria-hidden="true">·</span>
+  <a href="impressum.html#datenschutz" id="footer-privacy">Datenschutz</a>
+</footer>
+
+<script>
+const translations = {
+  de:{
+    navContact:"Gefunden?",
+    navAbout:"Über Irka‑Firka",
+    navRules:"Umgangstipps",
+    navFaq:"FAQ",
+    navStories:"Stories",
+    navInstagram:"Instagram",
+    mobileNavTitle:"Navigation",
+    mobileNavOpen:"Navigation öffnen",
+    mobileNavClose:"Navigation schließen",
+    pageTitle:"Impressum & Datenschutz",
+    pageTitleFull:"Impressum & Datenschutz | Irka‑Firka",
+    backButton:"Zurück zur Startseite",
+    footerImprint:"Impressum",
+    footerPrivacy:"Datenschutz"
+  },
+
+  en:{
+    navContact:"Found him?",
+    navAbout:"About Irka‑Firka",
+    navRules:"Interaction tips",
+    navFaq:"FAQ",
+    navStories:"Stories",
+    navInstagram:"Instagram",
+    mobileNavTitle:"Navigation",
+    mobileNavOpen:"Open navigation",
+    mobileNavClose:"Close navigation",
+    pageTitle:"Imprint & Privacy",
+    pageTitleFull:"Imprint & Privacy | Irka‑Firka",
+    backButton:"Back to homepage",
+    footerImprint:"Imprint",
+    footerPrivacy:"Privacy"
+  }
+};
+
+const LANGUAGE_STORAGE_KEY = "irkaLanguage";
+
+function getLanguagePreference(){
+  try {
+    const lang = localStorage.getItem(LANGUAGE_STORAGE_KEY);
+    return translations[lang] ? lang : "de";
+  } catch(error){
+    return "de";
+  }
+}
+
+function saveLanguagePreference(lang){
+  try {
+    localStorage.setItem(LANGUAGE_STORAGE_KEY, lang);
+  } catch(error){}
+}
+
+function setLanguage(lang){
+  if(!translations[lang]){
+    lang = "de";
+  }
+
+  const t = translations[lang];
+  saveLanguagePreference(lang);
+
+  document.documentElement.lang = lang;
+  document.title = t.pageTitleFull;
+
+  document.getElementById("nav-contact").innerText = t.navContact;
+  document.getElementById("nav-about").innerText = t.navAbout;
+  document.getElementById("nav-rules").innerText = t.navRules;
+  document.getElementById("nav-faq").innerText = t.navFaq;
+  document.getElementById("nav-stories").innerText = t.navStories;
+  document.getElementById("nav-instagram").innerText = t.navInstagram;
+  document.getElementById("page-title").innerText = t.pageTitle;
+  document.getElementById("back-button").innerText = t.backButton;
+  document.getElementById("footer-imprint").innerText = t.footerImprint;
+  document.getElementById("footer-privacy").innerText = t.footerPrivacy;
+
+  document.querySelectorAll(".lang button")
+    .forEach(btn => btn.classList.remove("active"));
+
+  document.querySelector(`.lang button[onclick="setLanguage('${lang}')"]`)
+    .classList.add("active");
+
+  syncMobileNavLabels();
+}
+
+function syncMobileNavLabels(){
+  const pairs = [
+    ["nav-contact", "mobile-nav-contact"],
+    ["nav-about", "mobile-nav-about"],
+    ["nav-rules", "mobile-nav-rules"],
+    ["nav-faq", "mobile-nav-faq"],
+    ["nav-stories", "mobile-nav-stories"],
+    ["nav-instagram", "mobile-nav-instagram"]
+  ];
+
+  pairs.forEach(function(pair){
+    const source = document.getElementById(pair[0]);
+    const target = document.getElementById(pair[1]);
+    if(source && target){
+      target.innerText = source.innerText;
+    }
+  });
+
+  const lang = document.documentElement.lang === "en" ? "en" : "de";
+  const title = document.getElementById("mobile-nav-title");
+  const toggle = document.getElementById("mobile-menu-toggle");
+  const close = document.getElementById("mobile-nav-close");
+
+  const t = translations[lang];
+
+  if(title){
+    title.innerText = t.mobileNavTitle;
+  }
+
+  if(toggle){
+    toggle.setAttribute("aria-label", t.mobileNavOpen);
+  }
+
+  if(close){
+    close.setAttribute("aria-label", t.mobileNavClose);
+  }
+}
+
+function setMobileNav(open){
+  const panel = document.getElementById("mobile-nav-panel");
+  const scrim = document.getElementById("mobile-nav-scrim");
+  const toggle = document.getElementById("mobile-menu-toggle");
+
+  if(!panel || !scrim || !toggle) return;
+
+  panel.classList.toggle("open", open);
+  scrim.classList.toggle("open", open);
+  document.body.classList.toggle("mobile-nav-open", open);
+  panel.setAttribute("aria-hidden", open ? "false" : "true");
+  toggle.setAttribute("aria-expanded", open ? "true" : "false");
+  scrim.hidden = !open;
+}
+
+function toggleMobileNav(){
+  const panel = document.getElementById("mobile-nav-panel");
+  if(panel){
+    setMobileNav(!panel.classList.contains("open"));
+  }
+}
+
+function initMobileNav(){
+  const toggle = document.getElementById("mobile-menu-toggle");
+  const close = document.getElementById("mobile-nav-close");
+  const scrim = document.getElementById("mobile-nav-scrim");
+
+  if(!toggle || !close || !scrim) return;
+
+  toggle.addEventListener("click", toggleMobileNav);
+  close.addEventListener("click", function(){
+    setMobileNav(false);
+  });
+  scrim.addEventListener("click", function(){
+    setMobileNav(false);
+  });
+  document.querySelectorAll(".mobile-nav-links a").forEach(function(link){
+    link.addEventListener("click", function(){
+      setMobileNav(false);
+    });
+  });
+  document.addEventListener("keydown", function(event){
+    if(event.key === "Escape"){
+      setMobileNav(false);
+    }
+  });
+  window.addEventListener("resize", function(){
+    if(!window.matchMedia("(max-width:920px)").matches){
+      setMobileNav(false);
+    }
+  });
+
+  syncMobileNavLabels();
+}
+
+setLanguage(getLanguagePreference());
+initMobileNav();
+</script>
+
+</body>
+</html>

@@ -1,0 +1,2928 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Irka‑Firka | Puli</title>
+<meta name="description" content="Irka-Firka ist ein Puli mit eigenem Kopf. Informationen, Kontakt im Notfall, Umgangstipps, FAQ und kleine Momente aus seinem Leben.">
+
+<link rel="icon" type="image/png" href="images/favicon.png">
+
+<meta name="robots" content="noindex,nofollow,noarchive,nosnippet">
+<meta name="googlebot" content="noindex,nofollow">
+
+<link rel="stylesheet" href="assets/fonts/inter/inter.css">
+<link rel="stylesheet" href="assets/fontawesome/css/all.min.css">
+<link rel="stylesheet" href="assets/css/site-shared.css">
+
+<style>
+*{
+  margin:0;
+  padding:0;
+  box-sizing:border-box;
+}
+
+:root{
+  --bg:#17110e;
+  --text:#fff7ef;
+  --muted:#c6b6a8;
+  --accent:#e2c39a;
+  --accent-dark:#b98d62;
+}
+
+html{
+  scroll-behavior:smooth;
+}
+
+body{
+  font-family:'Inter',sans-serif;
+  background:
+    linear-gradient(
+      180deg,
+      #3a2a20 0%,
+      #302219 18%,
+      #251a14 42%,
+      #1a120f 72%,
+      #0f0b09 100%
+    );
+  color:var(--text);
+  line-height:1.7;
+  overflow-x:hidden;
+  -webkit-font-smoothing:antialiased;
+}
+
+@media(min-width:921px){
+  body{
+    background:
+      linear-gradient(
+        180deg,
+        #463125 0%,
+        #3a291f 16%,
+        #2b1f18 38%,
+        #1c1410 70%,
+        #0f0b09 100%
+      );
+  }
+}
+
+img{
+  max-width:100%;
+  display:block;
+}
+
+a:focus-visible,
+button:focus-visible,
+textarea:focus-visible,
+input:focus-visible{
+  outline:2px solid var(--accent);
+  outline-offset:4px;
+}
+
+a{
+  color:inherit;
+  text-decoration:none;
+}
+
+.container{
+  width:min(1120px,92%);
+  margin:auto;
+}
+
+.nowrap{
+  white-space:nowrap;
+}
+
+/* HEADER */
+
+header{
+  position:fixed;
+  top:18px;
+  left:0;
+  width:100%;
+  padding:0 18px;
+  z-index:1000;
+}
+
+.header-inner{
+  width:min(1160px,96%);
+  margin:auto;
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  gap:22px;
+  padding:7px 22px;
+  border-radius:999px;
+  background:
+    linear-gradient(
+      135deg,
+      rgba(255,255,255,0.07),
+      rgba(255,255,255,0.015)
+    );
+  backdrop-filter:blur(30px);
+  -webkit-backdrop-filter:blur(30px);
+  border:1px solid rgba(255,255,255,0.055);
+  box-shadow:
+    inset 0 1px 0 rgba(255,255,255,0.07),
+    0 12px 30px rgba(0,0,0,0.14);
+}
+
+.logo{
+  display:flex;
+  align-items:center;
+  justify-content:flex-start;
+  flex:1 1 auto;
+  min-width:0;
+  overflow:hidden;
+}
+
+.logo img{
+  width:631px;
+  max-width:24vw;
+  max-height:66px;
+  height:auto;
+  object-fit:contain;
+  object-position:left center;
+  display:block;
+  transform:translateY(1px);
+  filter:none;
+}
+
+.nav{
+  display:flex;
+  gap:18px;
+  align-items:center;
+  margin-left:auto;
+  flex-shrink:0;
+}
+
+.nav a{
+  font-size:0.78rem;
+  letter-spacing:0.075em;
+  color:var(--muted);
+  transition:0.3s ease;
+  position:relative;
+  white-space:nowrap;
+}
+
+.nav a:hover{
+  color:var(--text);
+}
+
+.nav a::after{
+  content:"";
+  position:absolute;
+  left:0;
+  bottom:-6px;
+  width:0;
+  height:1px;
+  background:var(--accent);
+  transition:0.3s ease;
+}
+
+.nav a:hover::after{
+  width:100%;
+}
+
+.lang{
+  display:flex;
+  gap:8px;
+  flex-shrink:0;
+}
+
+.lang button{
+  border:none;
+  background:rgba(255,255,255,0.08);
+  color:var(--text);
+  padding:8px 12px;
+  border-radius:999px;
+  font-size:0.74rem;
+  letter-spacing:0.08em;
+  cursor:pointer;
+  transition:0.3s ease;
+}
+
+.lang button.active,
+.lang button:hover{
+  background:var(--accent);
+  color:#17110e;
+}
+
+.mobile-menu-toggle{
+  display:none;
+  width:26px;
+  height:34px;
+  border:none;
+  border-radius:0;
+  background:transparent;
+  color:var(--accent);
+  cursor:pointer;
+  align-items:center;
+  justify-content:center;
+  flex-shrink:0;
+  padding:0;
+  font-size:1.35rem;
+  line-height:1;
+  font-weight:300;
+  letter-spacing:0;
+  transition:0.3s ease;
+}
+
+.mobile-menu-toggle:hover,
+.mobile-menu-toggle[aria-expanded="true"]{
+  color:var(--text);
+  transform:rotate(45deg);
+}
+
+.mobile-nav-scrim{
+  position:fixed;
+  inset:0;
+  z-index:1400;
+  background:rgba(10,7,6,0.34);
+  opacity:0;
+  pointer-events:none;
+  transition:0.28s ease;
+}
+
+.mobile-nav-panel{
+  position:fixed;
+  left:14px;
+  right:14px;
+  bottom:14px;
+  z-index:1500;
+  padding:18px;
+  border-radius:28px;
+  background:linear-gradient(145deg,rgba(47,34,26,0.82),rgba(18,13,10,0.78));
+  border:1px solid rgba(255,255,255,0.09);
+  box-shadow:0 24px 70px rgba(0,0,0,0.38),inset 0 1px 0 rgba(255,255,255,0.06);
+  backdrop-filter:blur(28px);
+  -webkit-backdrop-filter:blur(28px);
+  transform:translateY(calc(100% + 24px));
+  opacity:0;
+  pointer-events:none;
+  transition:0.34s cubic-bezier(.2,.8,.2,1);
+}
+
+.mobile-nav-panel.open{
+  transform:translateY(0);
+  opacity:1;
+  pointer-events:auto;
+}
+
+.mobile-nav-scrim.open{
+  opacity:1;
+  pointer-events:auto;
+}
+
+.mobile-nav-head{
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:16px;
+  padding:2px 2px 12px;
+  color:var(--accent);
+  font-size:0.72rem;
+  letter-spacing:0.18em;
+  text-transform:uppercase;
+}
+
+.mobile-nav-close{
+  width:36px;
+  height:36px;
+  border:none;
+  border-radius:999px;
+  background:rgba(255,255,255,0.06);
+  color:var(--muted);
+  font-size:1.2rem;
+  line-height:1;
+  cursor:pointer;
+}
+
+.mobile-nav-links{
+  display:grid;
+}
+
+.mobile-nav-links a{
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:18px;
+  min-height:54px;
+  padding:0 2px;
+  border-top:1px solid rgba(255,255,255,0.075);
+  color:var(--text);
+  font-size:1rem;
+  letter-spacing:0.02em;
+}
+
+.mobile-nav-links a::after{
+  content:"";
+  width:6px;
+  height:6px;
+  border-top:1px solid var(--accent);
+  border-right:1px solid var(--accent);
+  transform:rotate(45deg);
+  opacity:0.68;
+}
+
+body.mobile-nav-open{
+  overflow:hidden;
+}
+
+/* HERO */
+
+.hero{
+  min-height:100vh;
+  display:flex;
+  align-items:center;
+  padding:150px 0 90px;
+  position:relative;
+  overflow:hidden;
+}
+
+.hero-grid{
+  display:grid;
+  grid-template-columns:1fr 1fr;
+  gap:80px;
+  align-items:center;
+}
+
+.eyebrow{
+  display:inline-block;
+  margin-bottom:28px;
+  font-size:0.78rem;
+  letter-spacing:0.18em;
+  text-transform:uppercase;
+  color:var(--accent);
+}
+
+.eyebrow span{
+  display:block;
+}
+
+.hero-title{
+  font-size:clamp(3rem,7vw,6.2rem);
+  line-height:0.95;
+  letter-spacing:0;
+  margin-bottom:30px;
+  max-width:660px;
+  color:var(--text);
+  text-shadow:0 18px 32px rgba(0,0,0,0.38);
+}
+
+.hero p{
+  font-size:1.12rem;
+  line-height:1.9;
+  color:var(--muted);
+  max-width:620px;
+}
+
+.hero-image img{
+  width:100%;
+  height:760px;
+  object-fit:cover;
+  border-radius:44px;
+  box-shadow:0 35px 90px rgba(0,0,0,0.42);
+  transition:0.5s ease;
+  will-change:transform;
+}
+
+.hero-image img:hover{
+  transform:translateY(-10px) scale(1.025);
+  box-shadow:0 50px 120px rgba(0,0,0,0.5);
+}
+
+/* GENERAL */
+
+section{
+  padding:110px 0;
+}
+
+section[id]{
+  scroll-margin-top:118px;
+}
+
+.section-title{
+  margin-bottom:42px;
+}
+
+.section-title > span{
+  display:block;
+  font-size:0.78rem;
+  letter-spacing:0.18em;
+  text-transform:uppercase;
+  color:var(--accent);
+  margin-bottom:12px;
+}
+
+.section-title h2 .nowrap{
+  display:inline;
+  font-size:inherit;
+  letter-spacing:inherit;
+  text-transform:none;
+  color:inherit;
+  margin-bottom:0;
+}
+
+.section-title h2{
+  font-size:clamp(2.3rem,5vw,3.5rem);
+  letter-spacing:0;
+  line-height:1;
+}
+
+.glass{
+  background:
+    linear-gradient(
+      145deg,
+      rgba(255,255,255,0.09),
+      rgba(255,255,255,0.03)
+    );
+  border:1px solid rgba(255,255,255,0.1);
+  backdrop-filter:blur(24px);
+  -webkit-backdrop-filter:blur(24px);
+  box-shadow:
+    inset 0 1px 0 rgba(255,255,255,0.08),
+    0 30px 80px rgba(0,0,0,0.22);
+}
+
+.button{
+  display:inline-flex;
+  align-items:center;
+  justify-content:center;
+  gap:12px;
+  padding:17px 34px;
+  border-radius:999px;
+  background:
+    linear-gradient(
+      180deg,
+      var(--accent),
+      var(--accent-dark)
+    );
+  color:#17110e;
+  font-weight:800;
+  transition:0.3s ease;
+  will-change:transform;
+  border:none;
+  cursor:pointer;
+  font-family:inherit;
+  font-size:1rem;
+}
+
+.button:hover{
+  transform:translateY(-5px) scale(1.03);
+  box-shadow:0 18px 40px rgba(185,141,98,0.35);
+}
+
+.button:disabled{
+  opacity:0.7;
+  cursor:wait;
+}
+
+/* CONTACT */
+
+.contact{
+  padding:52px;
+  border-radius:40px;
+}
+
+.contact-intro{
+  color:var(--muted);
+  font-size:1.05rem;
+  max-width:760px;
+  margin-bottom:36px;
+}
+
+.contact-layout{
+  display:grid;
+  grid-template-columns:0.9fr 1.1fr;
+  gap:36px;
+  align-items:start;
+}
+
+.contact-image{
+  border-radius:34px;
+  overflow:hidden;
+  box-shadow:0 24px 60px rgba(0,0,0,0.28);
+  border:1px solid rgba(255,255,255,0.08);
+  position:relative;
+  top:auto;
+}
+
+.contact-image img{
+  width:100%;
+  aspect-ratio:0.82 / 1;
+  object-fit:cover;
+  object-position:center bottom;
+  transition:0.45s ease;
+}
+
+.contact-image:hover img{
+  transform:scale(1.03);
+}
+
+.found-panel{
+  display:flex;
+  flex-direction:column;
+  gap:22px;
+}
+
+.found-start{
+  padding:30px;
+  border-radius:32px;
+  background:rgba(255,255,255,0.05);
+  border:1px solid rgba(255,255,255,0.08);
+}
+
+.found-start h3{
+  font-size:1.55rem;
+  letter-spacing:0;
+  margin-bottom:14px;
+}
+
+.found-start p{
+  color:var(--muted);
+  font-size:1rem;
+  line-height:1.85;
+  margin-bottom:24px;
+}
+
+.found-emergency-note{
+  margin-top:12px;
+  color:var(--muted);
+  font-size:0.86rem;
+  line-height:1.55;
+  text-align:center;
+}
+
+#found-toggle{
+  min-width:210px;
+  line-height:1.25;
+  text-align:center;
+  display:flex;
+  margin-left:auto;
+  margin-right:auto;
+}
+
+.found-toggle-small{
+  padding:11px 18px;
+  min-width:0 !important;
+  font-size:0.86rem;
+  background:rgba(255,255,255,0.06);
+  color:var(--muted);
+  border:1px solid rgba(226,195,154,0.22);
+  box-shadow:none;
+  display:flex;
+  margin-left:auto;
+  margin-right:auto;
+}
+
+.found-toggle-small:hover{
+  color:var(--text);
+  background:rgba(255,255,255,0.085);
+  border-color:rgba(226,195,154,0.34);
+  transform:translateY(-3px);
+  box-shadow:none;
+}
+
+.found-reveal{
+  overflow:hidden;
+  max-height:0;
+  opacity:0;
+  transform:translateY(-8px);
+  transition:
+    max-height 0.75s ease,
+    opacity 0.45s ease,
+    transform 0.45s ease;
+}
+
+.found-reveal.open{
+  max-height:2200px;
+  opacity:1;
+  transform:translateY(0);
+}
+
+.contact-card{
+  padding:28px;
+  border-radius:30px;
+  background:rgba(255,255,255,0.05);
+  border:1px solid rgba(255,255,255,0.08);
+  margin-top:18px;
+}
+
+.contact-card:first-child{
+  margin-top:0;
+}
+
+.contact-card label{
+  display:block;
+  margin-bottom:12px;
+  font-size:0.78rem;
+  letter-spacing:0.14em;
+  text-transform:uppercase;
+  color:var(--accent);
+  font-weight:700;
+}
+
+.contact-card textarea,
+.contact-card input[type="text"]{
+  width:100%;
+  border:none;
+  outline:none;
+  border-radius:24px;
+  padding:22px;
+  font-family:inherit;
+  font-size:1rem;
+  line-height:1.75;
+  color:var(--text);
+  background:rgba(15,11,9,0.42);
+  border:1px solid rgba(255,255,255,0.1);
+}
+
+.contact-card textarea{
+  min-height:220px;
+  resize:vertical;
+}
+
+.contact-card textarea::placeholder,
+.contact-card input::placeholder{
+  color:rgba(198,182,168,0.66);
+}
+
+.contact-card p{
+  color:var(--muted);
+  font-size:0.97rem;
+  line-height:1.75;
+  margin-bottom:18px;
+}
+
+.location-note{
+  margin-top:16px;
+  color:var(--muted);
+  font-size:0.92rem;
+  line-height:1.7;
+}
+
+.privacy-note{
+  margin-top:18px;
+  color:rgba(198,182,168,0.86);
+  font-size:0.92rem;
+  line-height:1.7;
+}
+
+.privacy-note a{
+  color:var(--accent);
+  text-decoration:underline;
+  text-underline-offset:4px;
+}
+
+.form-buttons{
+  display:flex;
+  flex-direction:column;
+  gap:14px;
+  margin-top:22px;
+}
+
+.secondary-button{
+  display:inline-flex;
+  align-items:center;
+  justify-content:center;
+  gap:10px;
+  width:100%;
+  padding:15px 22px;
+  border-radius:999px;
+  border:1px solid rgba(226,195,154,0.22);
+  background:rgba(255,255,255,0.06);
+  color:var(--text);
+  font-weight:800;
+  font-family:inherit;
+  cursor:pointer;
+  transition:0.3s ease;
+}
+
+.secondary-button:hover{
+  transform:translateY(-4px);
+  border-color:rgba(226,195,154,0.42);
+  background:rgba(255,255,255,0.085);
+}
+
+.secondary-button:disabled{
+  opacity:0.7;
+  cursor:default;
+}
+
+.call-button{
+  background:linear-gradient(180deg,#8ee6a8,#48b86b);
+  color:#102417;
+  border:none;
+  box-shadow:0 16px 34px rgba(72,184,107,0.26);
+}
+
+.call-button:hover{
+  transform:translateY(-5px) scale(1.03);
+  background:linear-gradient(180deg,#9cf0b4,#4cc572);
+  box-shadow:0 22px 46px rgba(72,184,107,0.38);
+}
+
+.direct-mail{
+  color:var(--accent);
+  font-weight:700;
+}
+
+.direct-mail:hover{
+  color:var(--text);
+}
+
+.call-note{
+  margin-top:16px;
+  color:var(--muted);
+  font-size:0.9rem;
+  line-height:1.7;
+}
+
+.status-message{
+  margin-top:16px;
+  padding:14px 18px;
+  border-radius:18px;
+  font-size:0.94rem;
+  line-height:1.6;
+}
+
+.status-success{
+  background:rgba(80,180,120,0.12);
+  border:1px solid rgba(80,180,120,0.35);
+  color:#bff0ca;
+}
+
+.status-error{
+  background:rgba(220,90,90,0.12);
+  border:1px solid rgba(220,90,90,0.35);
+  color:#ffc0c0;
+}
+
+.status-ok-button{
+  margin-top:14px;
+  display:inline-flex;
+  align-items:center;
+  justify-content:center;
+  padding:9px 18px;
+  border-radius:999px;
+  border:1px solid rgba(255,255,255,0.18);
+  background:rgba(255,255,255,0.12);
+  color:inherit;
+  font-family:inherit;
+  font-weight:800;
+  cursor:pointer;
+  transition:0.25s ease;
+}
+
+.status-ok-button:hover{
+  transform:translateY(-2px);
+  background:rgba(255,255,255,0.18);
+}
+
+/* DESKTOP CONTACT HEIGHT */
+
+@media(min-width:921px){
+
+  #kontakt .contact-layout{
+    align-items:stretch;
+  }
+
+  #kontakt .contact-image{
+    height:100%;
+    min-height:520px;
+  }
+
+  #kontakt .contact-image img{
+    height:100%;
+    aspect-ratio:auto;
+  }
+
+  #kontakt .found-panel{
+    height:100%;
+    align-self:stretch;
+  }
+
+  #kontakt .found-start{
+    height:100%;
+    min-height:540px;
+    display:flex;
+    flex-direction:column;
+    justify-content:flex-start;
+  }
+
+  #kontakt .found-start #found-toggle{
+    margin-top:28px;
+    margin-bottom:0;
+    align-self:center;
+  }
+
+  #kontakt .found-panel:has(.found-reveal.open) .found-start{
+    height:auto;
+    min-height:auto;
+    justify-content:flex-start;
+  }
+
+}
+
+/* GALLERY */
+
+.gallery{
+  display:grid;
+  grid-template-columns:repeat(3,1fr);
+  gap:24px;
+}
+
+.gallery img{
+  width:100%;
+  height:520px;
+  object-fit:cover;
+  object-position:center center;
+  border-radius:34px;
+  box-shadow:0 24px 60px rgba(0,0,0,0.26);
+  transition:0.4s ease;
+  will-change:transform;
+}
+
+.gallery img:hover{
+  transform:translateY(-10px) scale(1.02);
+  box-shadow:0 40px 100px rgba(0,0,0,0.42);
+}
+
+.gallery img:nth-child(2){
+  margin-top:40px;
+}
+
+/* ABOUT */
+
+.about{
+  padding:52px;
+  border-radius:42px;
+}
+
+.about-grid{
+  display:grid;
+  grid-template-columns:0.9fr 1.1fr;
+  gap:54px;
+  align-items:stretch;
+}
+
+.about-images{
+  display:grid;
+  grid-template-rows:1fr 1fr;
+  gap:24px;
+  height:100%;
+}
+
+.about-images img{
+  width:100%;
+  height:100%;
+  min-height:300px;
+  object-fit:cover;
+  object-position:center center;
+  border-radius:34px;
+  box-shadow:0 24px 60px rgba(0,0,0,0.26);
+  transition:0.45s ease;
+  will-change:transform;
+}
+
+.about-images img:hover{
+  transform:translateY(-10px) scale(1.02);
+  box-shadow:0 40px 100px rgba(0,0,0,0.42);
+}
+
+.desktop-only-about{
+  display:block;
+}
+
+.about-text{
+  display:flex;
+  flex-direction:column;
+  gap:24px;
+}
+
+.about-text p{
+  color:var(--muted);
+  font-size:1.05rem;
+  line-height:1.95;
+}
+
+.about-more{
+  overflow:visible;
+  max-height:none;
+  opacity:1;
+  transform:none;
+}
+
+.about-more-inner{
+  display:flex;
+  flex-direction:column;
+  gap:24px;
+  padding-top:0;
+}
+
+.about-toggle{
+  display:none;
+  align-self:flex-start;
+  margin-top:4px;
+  padding:14px 24px;
+  border-radius:999px;
+  border:1px solid rgba(226,195,154,0.18);
+  background:rgba(255,255,255,0.055);
+  color:var(--muted);
+  font-weight:800;
+  font-family:inherit;
+  cursor:pointer;
+  transition:0.3s ease;
+}
+
+.about-toggle:hover{
+  color:var(--text);
+  border-color:rgba(226,195,154,0.34);
+  transform:translateY(-3px);
+}
+
+/* INTERACTION NOTE */
+
+.interaction-section{
+  padding-top:0;
+}
+
+.interaction-note{
+  margin-top:0;
+  padding:42px;
+  border-radius:36px;
+  display:grid;
+  grid-template-columns:1.15fr auto;
+  gap:34px;
+  align-items:center;
+}
+
+.interaction-note p{
+  color:var(--muted);
+  font-size:1.04rem;
+  line-height:1.9;
+  max-width:760px;
+}
+
+.interaction-note .button{
+  white-space:nowrap;
+}
+
+/* FAQ */
+
+.faq{
+  display:flex;
+  flex-direction:column;
+  gap:18px;
+}
+
+.faq details{
+  border-radius:28px;
+  overflow:hidden;
+}
+
+.faq summary{
+  list-style:none;
+  cursor:pointer;
+  padding:28px;
+  font-size:1.06rem;
+  font-weight:600;
+  position:relative;
+  padding-right:74px;
+}
+
+.faq summary::-webkit-details-marker{
+  display:none;
+}
+
+.faq summary::after{
+  content:"+";
+  position:absolute;
+  right:28px;
+  top:50%;
+  transform:translateY(-50%);
+  width:30px;
+  height:30px;
+  display:grid;
+  place-items:center;
+  border-radius:50%;
+  background:var(--accent);
+  color:#17110e;
+  font-size:1rem;
+}
+
+.faq details[open] summary::after{
+  transform:translateY(-50%) rotate(45deg);
+}
+
+.faq p{
+  padding:0 28px 30px;
+  color:var(--muted);
+}
+
+/* SUNSET FEATURE */
+
+.sunset-feature{
+  position:relative;
+  overflow:hidden;
+  border-radius:44px;
+  padding:0;
+  border:1px solid rgba(226,195,154,0.22);
+  box-shadow:
+    inset 0 1px 0 rgba(255,255,255,0.08),
+    0 34px 90px rgba(0,0,0,0.32);
+}
+
+.sunset-feature img{
+  width:100%;
+  height:1115px;
+  object-fit:cover;
+  object-position:center 22%;
+  border-radius:44px;
+  transition:0.55s ease;
+  will-change:transform;
+}
+
+.sunset-feature::after{
+  content:"";
+  position:absolute;
+  inset:0;
+  background:
+    linear-gradient(
+      90deg,
+      rgba(15,11,9,0.72) 0%,
+      rgba(15,11,9,0.34) 38%,
+      rgba(15,11,9,0.06) 72%
+    ),
+    linear-gradient(
+      180deg,
+      rgba(226,195,154,0.08),
+      rgba(15,11,9,0.28)
+    );
+  pointer-events:none;
+}
+
+.sunset-feature:hover img{
+  transform:scale(1.025);
+}
+
+.sunset-caption{
+  position:absolute;
+  left:42px;
+  bottom:64px;
+  z-index:2;
+  max-width:420px;
+}
+
+.sunset-caption span{
+  display:block;
+  font-size:4.5rem;
+  line-height:0.7;
+  color:var(--accent);
+  font-weight:800;
+}
+
+.sunset-caption p{
+  color:var(--text);
+  font-size:1.08rem;
+  line-height:1.8;
+  margin-top:14px;
+}
+
+.sunset-caption small{
+  display:inline-block;
+  margin-top:8px;
+  font-size:0.82rem;
+  line-height:1.5;
+  color:var(--muted);
+}
+
+.sunset-caption p::after{
+  content:"";
+  display:block;
+  width:54px;
+  height:2px;
+  margin-top:24px;
+  background:var(--accent);
+}
+
+/* STORIES */
+
+.stories{
+  padding:54px;
+  border-radius:50px;
+  position:relative;
+  overflow:hidden;
+  isolation:isolate;
+  clip-path:inset(0 round 50px);
+  background-clip:padding-box;
+}
+
+.stories::before{
+  content:"";
+  position:absolute;
+  width:420px;
+  height:420px;
+  right:-150px;
+  top:-150px;
+  border-radius:50%;
+  background:rgba(226,195,154,0.14);
+  filter:blur(90px);
+}
+
+.stories-grid{
+  position:relative;
+  z-index:1;
+  display:grid;
+  grid-template-columns:1fr 1fr;
+  gap:46px;
+  align-items:center;
+}
+
+.stories p{
+  color:var(--muted);
+  margin-bottom:36px;
+  font-size:1.08rem;
+  max-width:520px;
+}
+
+.stories-image{
+  position:relative;
+  border-radius:38px;
+  overflow:hidden;
+  border:1px solid rgba(255,255,255,0.08);
+  box-shadow:
+    0 30px 80px rgba(0,0,0,0.32),
+    inset 0 1px 0 rgba(255,255,255,0.08);
+}
+
+.stories-image img{
+  width:100%;
+  aspect-ratio:1.12/1;
+  object-fit:cover;
+  object-position:center center;
+  transition:0.55s ease;
+}
+
+.stories-image::after{
+  content:"";
+  position:absolute;
+  inset:0;
+  background:
+    linear-gradient(
+      180deg,
+      rgba(23,17,14,0.04),
+      rgba(23,17,14,0.18)
+    );
+  pointer-events:none;
+}
+
+.stories-image:hover img{
+  transform:scale(1.035);
+}
+
+/* INSTAGRAM */
+
+.instagram{
+  padding:42px;
+  border-radius:34px;
+  position:relative;
+  overflow:hidden;
+}
+
+.instagram-grid{
+  position:relative;
+  z-index:1;
+  display:grid;
+  grid-template-columns:0.82fr 1.18fr;
+  gap:38px;
+  align-items:center;
+}
+
+.instagram h2{
+  font-size:clamp(2rem,4.4vw,3.45rem);
+  line-height:0.98;
+  letter-spacing:0;
+  margin-bottom:18px;
+}
+
+.instagram p{
+  color:var(--muted);
+  margin-bottom:28px;
+  font-size:1.02rem;
+  line-height:1.8;
+  max-width:420px;
+}
+
+.moment-gallery{
+  display:grid;
+  grid-template-columns:repeat(3,minmax(0,1fr));
+  gap:14px;
+  align-items:center;
+}
+
+.moment-photo{
+  position:relative;
+  margin:0;
+  border-radius:18px;
+  overflow:hidden;
+  background-image:var(--moment-image);
+  background-size:cover;
+  background-position:center center;
+  border:1px solid rgba(255,255,255,0.09);
+  box-shadow:
+    0 20px 52px rgba(0,0,0,0.24),
+    inset 0 1px 0 rgba(255,255,255,0.08);
+  transform:rotate(-0.7deg);
+}
+
+.moment-photo:nth-child(2){
+  transform:translateY(18px) rotate(0.5deg);
+}
+
+.moment-photo:nth-child(3){
+  transform:rotate(0.85deg);
+}
+
+.moment-photo img{
+  display:block;
+  width:100%;
+  aspect-ratio:4/5;
+  object-fit:cover;
+  object-position:center center;
+  opacity:1;
+  transition:0.55s ease;
+}
+
+.moment-photo::after{
+  content:"";
+  position:absolute;
+  inset:0;
+  background:
+    linear-gradient(
+      180deg,
+      rgba(23,17,14,0.04),
+      rgba(23,17,14,0.2)
+    );
+  pointer-events:none;
+}
+
+.moment-photo:hover img{
+  transform:scale(1.035);
+}
+
+/* FOOTER */
+
+footer{
+  padding:40px 0 60px;
+  text-align:center;
+  color:var(--muted);
+  font-size:0.9rem;
+  display:flex;
+  flex-direction:column;
+  gap:10px;
+  align-items:center;
+}
+
+footer a:hover{
+  color:var(--accent);
+}
+
+footer{
+  flex-direction:row;
+  flex-wrap:wrap;
+  justify-content:center;
+  gap:8px 12px;
+}
+
+footer div{
+  flex:0 0 100%;
+}
+
+.footer-separator{
+  color:rgba(226,195,154,0.72);
+}
+
+/* MOBILE */
+
+@media(max-width:920px){
+
+  .hero-grid,
+  .contact-layout,
+  .about-grid,
+  .stories-grid,
+  .instagram-grid{
+    grid-template-columns:1fr;
+  }
+
+  .nav{
+    display:none;
+  }
+
+  .mobile-menu-toggle{
+    display:inline-flex;
+  }
+
+  .hero{
+    padding:150px 0 60px;
+  }
+
+  .eyebrow span:first-child{
+    margin-bottom:12px;
+  }
+
+  .hero-title{
+    font-size:clamp(2.6rem,13vw,4.2rem);
+    margin-bottom:26px;
+  }
+
+  .hero-image img{
+    height:auto;
+  }
+
+  .gallery{
+    grid-template-columns:1fr;
+  }
+
+  .gallery img,
+  .gallery img:nth-child(2){
+    height:auto;
+    margin-top:0;
+  }
+
+  section{
+    padding:80px 0;
+  }
+
+  section[id]{
+    scroll-margin-top:104px;
+  }
+
+  .contact,
+  .about,
+  .stories,
+  .instagram{
+    padding:34px;
+    border-radius:34px;
+  }
+
+  .stories{
+    clip-path:inset(0 round 34px);
+  }
+
+  #kontakt .contact-intro{
+    display:none;
+  }
+
+  #kontakt .contact-image{
+    display:none;
+  }
+
+  #kontakt .contact{
+    padding:0;
+    border-radius:0;
+    background:none;
+    border:none;
+    box-shadow:none;
+    backdrop-filter:none;
+    -webkit-backdrop-filter:none;
+  }
+
+  #kontakt .contact-layout{
+    display:block;
+  }
+
+  #kontakt .found-start{
+    overflow:hidden;
+  }
+
+  #kontakt .found-reveal{
+    margin-top:0;
+  }
+
+  #kontakt .found-reveal.open{
+    margin-top:24px;
+  }
+
+  #kontakt .found-reveal .contact-card{
+    margin-top:20px;
+    padding:22px 0 0;
+    border:0;
+    border-top:1px solid rgba(226,195,154,0.14);
+    border-radius:0;
+    background:none;
+  }
+
+  #kontakt .found-reveal .contact-card:first-child{
+    margin-top:0;
+    padding-top:0;
+    border-top:0;
+  }
+
+  #kontakt .found-reveal .contact-card p{
+    margin-bottom:12px;
+  }
+
+  #kontakt .found-reveal .call-note{
+    margin-top:10px;
+    font-size:0.84rem;
+  }
+
+  #kontakt #found-form{
+    display:block;
+  }
+
+  #kontakt #found-form label{
+    margin-top:18px;
+  }
+
+  #kontakt #found-form label:first-child{
+    margin-top:0;
+  }
+
+  #kontakt #found-message{
+    min-height:170px;
+    border-radius:20px;
+    padding:18px;
+  }
+
+  #kontakt #found-contact{
+    border-radius:20px;
+    padding:16px 18px;
+  }
+
+  #kontakt .form-buttons{
+    gap:10px;
+    margin-top:18px;
+  }
+
+  #kontakt .privacy-note{
+    margin-top:14px;
+  }
+
+  #found-toggle{
+    width:100%;
+  }
+
+  #found-toggle.found-toggle-small{
+    width:auto;
+    align-self:center;
+  }
+
+  .about-images{
+    grid-template-rows:auto;
+  }
+
+  .about-images img{
+    height:auto;
+    min-height:auto;
+  }
+
+  .desktop-only-about{
+    display:none;
+  }
+
+  .about-more{
+    overflow:hidden;
+    max-height:0;
+    opacity:0;
+    transform:translateY(-8px);
+    transition:
+      max-height 0.75s ease,
+      opacity 0.45s ease,
+      transform 0.45s ease;
+  }
+
+  .about-more.open{
+    max-height:1200px;
+    opacity:1;
+    transform:translateY(0);
+  }
+
+  .about-more-inner{
+    padding-top:2px;
+  }
+
+  .about-toggle{
+    display:block;
+    width:100%;
+    text-align:center;
+  }
+
+  .interaction-section{
+    padding-top:0;
+  }
+
+  .interaction-note{
+    grid-template-columns:1fr;
+    padding:32px;
+    border-radius:32px;
+    gap:26px;
+  }
+
+  .interaction-note .button{
+    justify-content:center;
+    width:100%;
+    text-align:center;
+  }
+
+  .sunset-feature img{
+    height:680px;
+    object-position:center 38%;
+  }
+
+  .sunset-caption{
+    left:28px;
+    bottom:30px;
+    max-width:280px;
+  }
+
+  .sunset-caption span{
+    font-size:3.6rem;
+  }
+
+  .stories,
+  .instagram{
+    text-align:center;
+  }
+
+  .stories p,
+  .instagram p{
+    margin-left:auto;
+    margin-right:auto;
+  }
+
+  .stories-image,
+  .moment-photo{
+    border-radius:30px;
+  }
+
+  .moment-gallery{
+    gap:10px;
+  }
+
+  .logo img{
+    width:347px;
+    max-width:38vw;
+    max-height:49px;
+  }
+
+  .header-inner{
+    gap:14px;
+    padding:7px 18px;
+  }
+
+  .contact-card textarea{
+    min-height:190px;
+  }
+
+  .contact-item:active,
+  .gallery img:active,
+  .about-images img:active,
+  .hero-image img:active,
+  .button:active{
+    transform:scale(0.98);
+    transition:0.15s ease;
+  }
+
+  .button:active{
+    box-shadow:0 10px 24px rgba(185,141,98,0.45);
+  }
+}
+
+@media(max-width:430px){
+  .header-inner{
+    gap:10px;
+    padding:7px 14px;
+  }
+
+  .logo img{
+    max-width:34vw;
+    max-height:44px;
+  }
+
+  .lang{
+    gap:5px;
+  }
+
+  .lang button{
+    padding:7px 10px;
+  }
+}
+</style>
+</head>
+
+<body id="top">
+<a class="skip-link" href="#main-content">Zum Inhalt springen</a>
+
+<header>
+  <div class="header-inner">
+
+    <a class="logo" href="#top" aria-label="Zum Anfang der Seite">
+      <img src="images/irka_firka_logo_gross.png?v=20260521-clean" alt="Irka‑Firka Logo" width="1160" height="366">
+    </a>
+
+    <nav class="nav" aria-label="Hauptnavigation">
+      <a href="#kontakt" id="nav-contact">Gefunden?</a>
+      <a href="#about" id="nav-about">Über Irka&#8209;Firka</a>
+      <a href="regeln.html" id="nav-rules">Umgangstipps</a>
+      <a href="#faq" id="nav-faq">FAQ</a>
+      <a href="stories.html" id="nav-stories">Stories</a>
+      <a href="#instagram" id="nav-instagram">Instagram</a>
+    </nav>
+
+    <div class="lang">
+      <button class="active" onclick="setLanguage('de')" aria-label="Sprache Deutsch">DE</button>
+      <button onclick="setLanguage('en')" aria-label="Switch to English">EN</button>
+    </div>
+
+    <button class="mobile-menu-toggle" id="mobile-menu-toggle" type="button" aria-label="Navigation öffnen" aria-expanded="false" aria-controls="mobile-nav-panel">+</button>
+
+  </div>
+</header>
+
+<div class="mobile-nav-scrim" id="mobile-nav-scrim" hidden></div>
+
+<aside class="mobile-nav-panel" id="mobile-nav-panel" aria-hidden="true">
+  <div class="mobile-nav-head">
+    <span id="mobile-nav-title">Navigation</span>
+    <button class="mobile-nav-close" type="button" id="mobile-nav-close" aria-label="Navigation schließen">&times;</button>
+  </div>
+  <nav class="mobile-nav-links" aria-label="Mobile Navigation">
+    <a href="#kontakt" id="mobile-nav-contact">Gefunden?</a>
+    <a href="#about" id="mobile-nav-about">Über Irka&#8209;Firka</a>
+    <a href="regeln.html" id="mobile-nav-rules">Umgangstipps</a>
+    <a href="#faq" id="mobile-nav-faq">FAQ</a>
+    <a href="stories.html" id="mobile-nav-stories">Stories</a>
+    <a href="#instagram" id="mobile-nav-instagram">Instagram</a>
+  </nav>
+</aside>
+
+<main id="main-content">
+
+<section class="hero">
+  <div class="container hero-grid">
+
+    <div>
+      <div class="eyebrow" id="eyebrow">
+        <span>Irka‑Firka der Puli</span>
+        <span>Der liebenswerte Hütehund mit den ikonischen Zotten</span>
+      </div>
+
+      <h1 class="hero-title" id="hero-title">
+        Hallo und<br>Wau Wau!
+      </h1>
+
+      <p id="hero-text">
+        Willkommen auf der Seite von Irka‑Firka, dem liebenswerten Puli. Falls du ihn gefunden hast, kannst du hier direkt Kontakt aufnehmen. Außerdem erwarten dich einige schöne Fotos und interessante Informationen über die besondere Hunderasse Puli.
+        <br><br>
+        Viel Freude beim Entdecken!
+      </p>
+    </div>
+
+    <div class="hero-image">
+      <img src="images/irka1.jpg" alt="Irka‑Firka" width="1125" height="1779" fetchpriority="high">
+    </div>
+
+  </div>
+</section>
+
+<section id="kontakt">
+  <div class="container">
+
+    <div class="section-title">
+      <span id="contact-kicker">Irka‑Firka gefunden?</span>
+      <h2 id="contact-title">Kontakt</h2>
+    </div>
+
+    <div class="contact glass">
+
+      <p class="contact-intro" id="contact-text">
+        Bitte kontaktiere mich sofort, falls Irka‑Firka gefunden wurde oder du hilfreiche Informationen über seinen Verbleib hast.
+      </p>
+
+      <div class="contact-layout">
+
+        <div class="contact-image">
+          <img src="images/irka_kontakt_wanderweg_neu.webp"
+               alt="Irka‑Firka auf einem Wanderweg"
+               width="1254"
+               height="1254"
+               loading="lazy"
+               decoding="async">
+        </div>
+
+        <div class="found-panel" id="found-panel">
+
+          <div class="found-start" id="found-start">
+            <h3 id="found-headline">Du hast Irka‑Firka gefunden?</h3>
+
+            <p id="found-text">
+              Ist dir Irka‑Firka zugelaufen und du hast diese Website-Adresse auf seiner Marke gefunden? Kannst du Irka‑Firkas Menschen nirgends entdecken? Dann nimm bitte sofort Kontakt auf. Du kannst hier schnell eine Nachricht senden, deinen Standort hinzufügen oder auch direkt anrufen.
+            </p>
+
+            <button class="button"
+                    type="button"
+                    onclick="toggleFoundPanel()"
+                    id="found-toggle"
+                    aria-expanded="false"
+                    aria-controls="found-reveal">
+              Ich habe<br>Irka‑Firka<br>gefunden!
+            </button>
+            <div class="found-emergency-note" id="found-emergency-note">
+              Bitte verwende diese Funktion nur im Notfall.
+            </div>
+          </div>
+
+          <div class="found-reveal" id="found-reveal">
+
+            <div class="contact-card">
+
+              <p id="call-text">
+                Bitte rufe direkt an:
+              </p>
+
+              <a class="secondary-button call-button"
+                 href="tel:+4915251970150">
+                <i class="fa-solid fa-phone"></i>
+                <span id="call-button-text">Anruf</span>
+              </a>
+
+              <div class="call-note" id="call-note">
+                Hinweis: Diese Funktion funktioniert zuverlässig nur auf Smartphones.
+              </div>
+
+            </div>
+
+            <form class="contact-card" id="found-form" method="post" action="kontakt.php">
+
+              <label for="found-message" id="message-label">Nachricht</label>
+
+              <textarea id="found-message"
+                        name="message"
+                        placeholder="Schreibe hier bitte kurz, wo und wann du Irka‑Firka gesehen oder gefunden hast."
+                        maxlength="5000"
+                        aria-describedby="location-note found-privacy-note"
+                        required></textarea>
+
+              <label for="found-contact" id="found-contact-label">Kontakt für Rückfragen</label>
+
+              <input id="found-contact"
+                     name="contact"
+                     type="text"
+                     placeholder="Optional: Name, Mail, Telefon"
+                     maxlength="1000"
+                     autocomplete="on">
+
+              <div class="location-note" id="location-note">
+                Der Standort wird nur übertragen, wenn du der Freigabe ausdrücklich zustimmst.
+              </div>
+
+              <div class="form-buttons">
+
+                <button class="secondary-button"
+                        type="button"
+                        id="location-button"
+                        onclick="shareLocation()">
+                  <i class="fa-solid fa-location-dot"></i>
+                  <span id="location-button-text">Standort teilen</span>
+                </button>
+
+                <button class="button"
+                        type="submit"
+                        id="send-button">
+                  <i class="fa-solid fa-envelope"></i>
+                  <span id="send-button-text">Nachricht senden</span>
+                </button>
+
+              </div>
+
+              <div class="privacy-note" id="found-privacy-note">
+                Mit dem Absenden des Formulars werden die eingegebenen Daten zur Bearbeitung deiner Nachricht verarbeitet. Weitere Informationen findest du in der <a href="impressum.html#datenschutz">Datenschutzerklärung</a>.
+              </div>
+
+              <div id="form-status"></div>
+
+            </form>
+
+            <div class="contact-card">
+
+              <p id="mail-box-text">
+                Alternativ kannst du direkt eine E-Mail über den Verbleib von Irka‑Firka schreiben:
+              </p>
+
+              <a class="direct-mail"
+                 href="mailto:hallo@irkafirka.de">
+                hallo@irkafirka.de
+              </a>
+
+            </div>
+
+          </div>
+
+        </div>
+
+      </div>
+
+    </div>
+
+  </div>
+</section>
+
+<section>
+  <div class="container gallery">
+    <img src="images/irka_galerie_1.jpg" alt="Irka‑Firka" width="1126" height="1397" loading="lazy" decoding="async">
+    <img src="images/irka_extra_2.png" alt="Irka‑Firka" width="1086" height="1448" loading="lazy" decoding="async">
+    <img src="images/irka_extra_3.png" alt="Irka‑Firka" width="1086" height="1448" loading="lazy" decoding="async">
+  </div>
+</section>
+
+<section id="about">
+  <div class="container">
+
+    <div class="section-title">
+      <span id="about-kicker">Über Irka‑Firka</span>
+      <h2 id="about-title">Ein kleiner Hütehund aus Ungarn</h2>
+    </div>
+
+    <div class="about glass">
+
+      <div class="about-grid">
+
+        <div class="about-images">
+
+          <img src="images/irka_auf_stein.jpg?v=20260522-3"
+               alt="Irka‑Firka auf einem Stein"
+               width="933"
+               height="1207"
+               loading="lazy"
+               decoding="async">
+
+          <img src="images/irka_about_desktop.jpg"
+               alt="Irka‑Firka im Garten"
+               width="1296"
+               height="1046"
+               loading="lazy"
+               decoding="async"
+               class="desktop-only-about">
+
+        </div>
+
+        <div class="about-text">
+
+          <p id="about-p1">
+            Irka‑Firka ist ein liebenswerter Puli aus Ungarn, der heute in Norddeutschland lebt. Sein Name bedeutet auf Deutsch ungefähr „Krickelkrakel“ — was erstaunlich gut zu seinem ganz besonderen Fell passt. Gute Freunde nennen ihn aber meistens nur Irka.
+          </p>
+
+          <div class="about-more" id="about-more">
+            <div class="about-more-inner">
+
+              <p id="about-p2">
+                Irka wurde im Sommer 2024 in Ungarn geboren und kam etwa zehn Monate später nach Norddeutschland, um hier auf seine neue Familie aufzupassen.
+              </p>
+
+              <p id="about-p3">
+                Er ist übrigens ein Hütehund und seine Rasse wird auch heute noch in seinem Heimatland gerne zum Hüten von Kühen, Hühnern und Schafen eingesetzt.
+              </p>
+
+              <p id="about-p4">
+                Das Auffälligste ist sicherlich sein spezielles Fell: Es verfilzt in Streifen und bildet so Zotten, umgangssprachlich auch Dreadlocks genannt.
+              </p>
+
+              <p id="about-p5">
+                Aber auch seine inneren Werte sind bemerkenswert: Als Hütehund passt er gerne auf seine Menschen auf, hat eine sehr schnelle Auffassungsgabe und handelt sehr selbstständig, was ihm manchmal als Dickköpfigkeit ausgelegt wird.
+              </p>
+
+              <p id="about-p6">
+                Außerdem liebt er es, schnell herumzuflitzen, mit anderen Hunden zu spielen, Bällen hinterherzujagen oder im Garten zu buddeln.
+              </p>
+
+              <p id="about-p7">
+                Zudem bellt er leidenschaftlich gerne und träumt vermutlich davon, eines Tages eine große Schafherde bewachen zu dürfen.
+              </p>
+
+            </div>
+          </div>
+
+          <button class="about-toggle"
+                  type="button"
+                  onclick="toggleAbout()"
+                  id="about-toggle"
+                  aria-expanded="false"
+                  aria-controls="about-more">
+            Mehr lesen
+          </button>
+
+        </div>
+
+      </div>
+
+    </div>
+
+  </div>
+</section>
+
+<section class="interaction-section" id="umgangstipps">
+  <div class="container">
+
+    <div class="section-title">
+      <span id="interaction-kicker">Umgangstipps</span>
+      <h2 id="interaction-title">Irka‑Firka richtig begegnen</h2>
+    </div>
+
+    <div class="interaction-note glass">
+
+      <div>
+        <p id="interaction-text">
+          Irka‑Firka freut sich sehr über Menschen, die ihm ruhig, freundlich und souverän begegnen. Als Puli ist er aufmerksam, sensibel und manchmal etwas dickköpfig.
+          <br><br>
+          Ein paar einfache Hinweise helfen dabei, Begegnungen angenehm zu gestalten — ob zu Hause, bei der Arbeit oder unterwegs.
+        </p>
+      </div>
+
+      <a class="button"
+         href="regeln.html"
+         id="interaction-button">
+        Begegnungstipps
+      </a>
+
+    </div>
+
+  </div>
+</section>
+
+<section id="faq">
+  <div class="container">
+
+    <div class="section-title">
+      <span id="faq-kicker">Wissenswertes</span>
+      <h2 id="faq-title">Puli FAQ</h2>
+    </div>
+
+    <div class="faq">
+
+      <details class="glass">
+        <summary id="faq1-q">Was ist ein Puli?</summary>
+        <p id="faq1-a">
+          Der Puli gehört zu den älteren Hunderassen und stammt aus Ungarn. Bereits auf jahrtausendealten Schmuckstücken aus Mesopotamien sollen Hunde dargestellt sein, die dem heutigen Puli erstaunlich ähnlich sehen. Der Puli ist ein Hütehund und wird noch heute zum Aufpassen auf Kleintiere, aber auch Kühe und Schafe eingesetzt.
+        </p>
+      </details>
+
+      <details class="glass">
+        <summary id="faq2-q">Warum sieht das Fell so besonders aus?</summary>
+        <p id="faq2-a">
+          Beim Puli bildet das Fell natürliche Schnüre, auch Zotten genannt. Dieses besondere Fell schützt ihn beim Hüten von Schafen und anderen Tieren. Es wärmt im Winter und isoliert tatsächlich auch gegen Hitze im Sommer. Übrigens verursacht diese natürliche Verfilzung dem Hund keine Schmerzen, da die Zotten nur immer kleine Hautbereiche betreffen und erst einige Millimeter über der Haut anfangen zu verfilzen.
+        </p>
+      </details>
+
+      <details class="glass">
+        <summary id="faq3-q">Wie ist der Charakter des Puli?</summary>
+        <p id="faq3-a">
+          Der Puli ist ein echter Arbeitshund und wird in seiner ungarischen Heimat bis heute gerne zum Hüten von Schafen und anderen Tieren eingesetzt. Dadurch gilt er als besonders intelligent, belastbar und fähig, selbstständig Entscheidungen zu treffen. Gleichzeitig ist der Puli seinen Menschen gegenüber äußerst loyal, aufmerksam und liebevoll.
+        </p>
+      </details>
+
+      <details class="glass">
+        <summary id="faq4-q">Ist der Puli ein Doodle?</summary>
+        <p id="faq4-a">
+          Nein. Der Puli ist kein Pudelmischling oder „Doodle“, sondern eine eigenständige, sehr alte Hunderasse mit einer langen Geschichte.
+        </p>
+      </details>
+
+      <details class="glass">
+        <summary id="faq5-q">Sind diese Hunde nicht eigentlich viel größer?</summary>
+        <p id="faq5-a">
+          Tatsächlich gibt es eine deutlich größere ungarische Hunderasse mit ähnlichem Fell: den Komondor. Dieser wird traditionell als Herdenschutzhund eingesetzt. Der Puli hingegen ist ein kleinerer, wendiger Hütehund.
+        </p>
+      </details>
+
+      <details class="glass">
+        <summary id="faq6-q">Ist der Puli gefährlich?</summary>
+        <p id="faq6-a">
+          Nein, Pulik gelten normalerweise nicht als gefährliche Hunde. Allerdings sind sie oft temperamentvoll und gegenüber Fremden anfangs etwas skeptisch. Am besten verhält man sich am Anfang etwas ruhiger und zurückhaltend, damit der Puli Vertrauen fasst.
+        </p>
+      </details>
+
+      <details class="glass">
+        <summary id="faq7-q">Haart der Puli?</summary>
+        <p id="faq7-a">
+          Nein, praktisch überhaupt nicht. Außerdem gilt das Fell des Puli als vergleichsweise hypoallergen. Allerdings sammelt sich im Fell gerne alles Mögliche: kleine Pflanzenreste, Blätter und andere interessante Fundstücke von unterwegs.
+        </p>
+      </details>
+
+      <details class="glass">
+        <summary id="faq8-q">Wie pflegeintensiv ist das Fell?</summary>
+        <p id="faq8-a">
+          Es ist ziemlich viel zu tun: Das Fell muss regelmäßig von Hand in Strähnen geteilt und kontrolliert werden, damit es nicht zu größeren Matten verfilzt. Das Baden und insbesondere das Trocknen können Stunden dauern.
+        </p>
+      </details>
+
+      <details class="glass">
+        <summary id="faq9-q">Warum ist der Puli so selten?</summary>
+        <p id="faq9-a">
+          Die Antwort ist komplex: Wahrscheinlich fürchten viele Menschen den Pflegeaufwand, da das Zottenfell zwar natürlich entsteht, manuell aber immer wieder unterstützt werden muss, um ein schönes Gesamtbild zu erreichen. Außerdem ist der Puli ein Hund mit Ecken und Kanten: Als Hütehund ist er sehr wachsam, bellfreudig und benötigt viel geistige Beschäftigung. Die heute typischen Familienhunde sind da sicherlich unkomplizierter im Alltag. All dies hat dazu geführt, dass heute nur noch wenige Züchter existieren, die sich um den Puli kümmern.
+        </p>
+      </details>
+
+    </div>
+
+  </div>
+</section>
+
+<section>
+  <div class="container">
+
+    <div class="sunset-feature glass">
+
+      <img src="images/irka_sonnenuntergang_neu.jpg"
+           alt="Irka‑Firka im Sonnenuntergang"
+           width="639"
+           height="1209"
+           loading="lazy"
+           decoding="async">
+
+      <div class="sunset-caption">
+        <span>„</span>
+
+        <p id="sunset-text">
+          Ein Puli ist kein Hund,<br>
+          sondern ein Puli.<br>
+          <small>(ungarisches Sprichwort)</small>
+        </p>
+      </div>
+
+    </div>
+
+  </div>
+</section>
+
+<section id="stories">
+  <div class="container">
+
+    <div class="section-title">
+      <span id="stories-kicker">Inspiriert durch Irka‑Firka</span>
+      <h2 id="stories-title">Stories</h2>
+    </div>
+
+    <div class="stories glass">
+
+      <div class="stories-grid">
+
+        <div>
+          <p id="stories-text">
+            Kleine Geschichten, Anekdoten, Gedanken und Wissenswertes rund um Irka‑Firka und die besondere Hunderasse Puli.
+          </p>
+
+          <a class="button"
+             href="stories.html"
+             id="stories-button">
+            Stories lesen
+          </a>
+        </div>
+
+        <div class="stories-image">
+          <img src="images/irka_stories.webp"
+               alt="Irka‑Firka auf einer Decke"
+               loading="lazy"
+               decoding="async">
+        </div>
+
+      </div>
+
+    </div>
+
+  </div>
+</section>
+
+<section id="instagram">
+  <div class="container">
+
+    <div class="section-title">
+      <span id="instagram-kicker">Alltagsmomente</span>
+      <h2 id="instagram-heading">Noch mehr <span class="nowrap">Irka‑Firka</span></h2>
+    </div>
+
+    <div class="instagram glass">
+
+      <div class="instagram-grid">
+
+        <div>
+          <h2 id="insta-title">
+            Kleine Momente auf Instagram
+          </h2>
+
+          <p id="insta-text">
+            Schnappschüsse, kurze Videos und kleine Abenteuer aus Irka‑Firkas Alltag.
+          </p>
+
+          <a class="button"
+             href="https://www.instagram.com/irka_firka_the_puli"
+             target="_blank"
+             rel="noopener noreferrer">
+
+            <i class="fa-brands fa-instagram"></i>
+            @irka_firka_the_puli
+
+          </a>
+        </div>
+
+        <div class="moment-gallery" aria-label="Fotos von Irka‑Firka">
+          <figure class="moment-photo" style="--moment-image:url('images/momente/irka-gras.jpeg?v=20260522-2')">
+            <img src="images/momente/irka-gras.jpeg?v=20260522-2"
+                 alt="Irka‑Firka liegt im Gras"
+                 loading="lazy"
+                 decoding="async">
+          </figure>
+
+          <figure class="moment-photo" style="--moment-image:url('images/momente/irka-wald.jpeg?v=20260522-2')">
+            <img src="images/momente/irka-wald.jpeg?v=20260522-2"
+                 alt="Irka‑Firka nach einem Spaziergang im Wald"
+                 loading="lazy"
+                 decoding="async">
+          </figure>
+
+          <figure class="moment-photo" style="--moment-image:url('images/momente/irka-zuhause.jpeg?v=20260522-2')">
+            <img src="images/momente/irka-zuhause.jpeg?v=20260522-2"
+                 alt="Irka‑Firka schaut verspielt in die Kamera"
+                 loading="lazy"
+                 decoding="async">
+          </figure>
+        </div>
+
+      </div>
+
+    </div>
+
+  </div>
+</section>
+
+</main>
+
+<footer>
+  <div>© 2026</div>
+  <a href="impressum.html#impressum" id="footer-imprint">Impressum</a>
+  <span class="footer-separator" aria-hidden="true">·</span>
+  <a href="impressum.html#datenschutz" id="footer-privacy">Datenschutz</a>
+</footer>
+
+<script>
+if ("scrollRestoration" in history) {
+  history.scrollRestoration = "manual";
+}
+
+function forceTopOnNormalPageLoad(){
+  if (!window.location.hash) {
+    window.scrollTo(0, 0);
+  }
+}
+
+window.addEventListener("load", forceTopOnNormalPageLoad);
+window.addEventListener("pageshow", function(event){
+  if (event.persisted || !window.location.hash) {
+    forceTopOnNormalPageLoad();
+  }
+});
+
+function getHeaderOffset(){
+  const header = document.querySelector("header");
+  return header ? header.getBoundingClientRect().height + 24 : 110;
+}
+
+function scrollToSectionHash(hash, updateHash){
+  if(!hash || hash === "#"){
+    return false;
+  }
+
+  const id = decodeURIComponent(hash.slice(1));
+  const target = document.getElementById(id);
+
+  if(!target){
+    return false;
+  }
+
+  const targetTop = target.getBoundingClientRect().top + window.pageYOffset - getHeaderOffset();
+
+  window.scrollTo({
+    top:Math.max(0, targetTop),
+    behavior:"smooth"
+  });
+
+  if(updateHash && history.pushState){
+    history.pushState(null, "", hash);
+  }
+
+  return true;
+}
+
+function stabilizeHashScroll(){
+  if(!window.location.hash){
+    return;
+  }
+
+  const hash = window.location.hash;
+  requestAnimationFrame(function(){
+    scrollToSectionHash(hash, false);
+    window.setTimeout(function(){
+      scrollToSectionHash(hash, false);
+    }, 250);
+    window.setTimeout(function(){
+      scrollToSectionHash(hash, false);
+    }, 900);
+  });
+}
+
+let currentLanguage = "de";
+let aboutExpanded = false;
+let foundExpanded = false;
+let locationAdded = false;
+let locationRequestInProgress = false;
+
+const translations = {
+  de:{
+    navContact:"Gefunden?",
+    navAbout:"Über Irka‑Firka",
+    navRules:"Umgangstipps",
+    navStories:"Stories",
+    navFaq:"FAQ",
+    navInstagram:"Instagram",
+    mobileNavTitle:"Navigation",
+    mobileNavOpen:"Navigation öffnen",
+    mobileNavClose:"Navigation schließen",
+
+    eyebrow:"<span>Irka‑Firka der Puli</span><span>Der liebenswerte Hütehund mit den ikonischen Zotten</span>",
+
+    heroTitle:"Hallo und<br>Wau Wau!",
+
+    heroText:"Willkommen auf der Seite von Irka‑Firka, dem liebenswerten Puli. Falls du ihn gefunden hast, kannst du hier direkt Kontakt aufnehmen. Außerdem erwarten dich einige schöne Fotos und interessante Informationen über die besondere Hunderasse Puli.<br><br>Viel Freude beim Entdecken!",
+
+    contactKicker:"Irka‑Firka gefunden?",
+    contactTitle:"Kontakt",
+    contactText:"Bitte kontaktiere mich sofort, falls Irka‑Firka gefunden wurde oder du hilfreiche Informationen über seinen Verbleib hast.",
+
+    foundHeadline:"Du hast Irka‑Firka gefunden?",
+    foundText:"Ist dir Irka‑Firka zugelaufen und du hast diese Website-Adresse auf seiner Marke gefunden? Kannst du Irka‑Firkas Menschen nirgends entdecken? Dann nimm bitte sofort Kontakt auf. Du kannst hier schnell eine Nachricht senden, deinen Standort hinzufügen oder auch direkt anrufen.",
+    foundToggleClosed:"Ich habe<br>Irka‑Firka<br>gefunden!",
+    foundToggleOpen:"Kontakt ausblenden",
+    foundEmergencyNote:"Bitte verwende diese Funktion nur im Notfall.",
+
+    messageLabel:"Nachricht",
+    messagePlaceholder:"Schreibe hier bitte kurz, wo und wann du Irka‑Firka gesehen oder gefunden hast.",
+    foundContactLabel:"Kontakt für Rückfragen",
+    foundContactPlaceholder:"Optional: Name, Mail, Telefon",
+    locationNote:"Der Standort wird nur übertragen, wenn du der Freigabe ausdrücklich zustimmst.",
+    privacyNote:'Mit dem Absenden des Formulars werden die eingegebenen Daten zur Bearbeitung deiner Nachricht verarbeitet. Weitere Informationen findest du in der <a href="impressum.html#datenschutz">Datenschutzerklärung</a>.',
+    locationButton:"Standort teilen",
+    locationPending:"Standort wird ermittelt...",
+    locationUpdate:"Standort aktualisieren",
+    locationAdded:"✓ Standort hinzugefügt",
+    locationUnsupported:"Standortfreigabe wird von diesem Gerät oder Browser nicht unterstützt.",
+    locationError:"Standort konnte nicht ermittelt werden.",
+
+    sendButton:"Nachricht senden",
+    sending:"Wird gesendet...",
+    sendSuccess:"Vielen Dank. Die Nachricht wurde erfolgreich gesendet.",
+    sendError:"Beim Versand ist ein Fehler aufgetreten.",
+    localFileError:"Das Formular kann nur online über irkafirka.de versendet werden. In der lokalen Vorschau ist der Versand nicht möglich.",
+
+    callText:"Bitte rufe direkt an:",
+    callButton:"Anruf",
+    callNote:"Hinweis: Diese Funktion funktioniert zuverlässig nur auf Smartphones.",
+
+    mailBoxText:"Alternativ kannst du direkt eine E-Mail über den Verbleib von Irka‑Firka schreiben:",
+
+    aboutKicker:"Über Irka‑Firka",
+    aboutTitle:"Ein kleiner Hütehund aus Ungarn",
+
+    aboutP1:"Irka‑Firka ist ein liebenswerter Puli aus Ungarn, der heute in Norddeutschland lebt. Sein Name bedeutet auf Deutsch ungefähr „Krickelkrakel“ — was erstaunlich gut zu seinem ganz besonderen Fell passt. Gute Freunde nennen ihn aber meistens nur Irka.",
+    aboutP2:"Irka wurde im Sommer 2024 in Ungarn geboren und kam etwa zehn Monate später nach Norddeutschland, um hier auf seine neue Familie aufzupassen.",
+    aboutP3:"Er ist übrigens ein Hütehund und seine Rasse wird auch heute noch in seinem Heimatland gerne zum Hüten von Kühen, Hühnern und Schafen eingesetzt.",
+    aboutP4:"Das Auffälligste ist sicherlich sein spezielles Fell: Es verfilzt in Streifen und bildet so Zotten, umgangssprachlich auch Dreadlocks genannt.",
+    aboutP5:"Aber auch seine inneren Werte sind bemerkenswert: Als Hütehund passt er gerne auf seine Menschen auf, hat eine sehr schnelle Auffassungsgabe und handelt sehr selbstständig, was ihm manchmal als Dickköpfigkeit ausgelegt wird.",
+    aboutP6:"Außerdem liebt er es, schnell herumzuflitzen, mit anderen Hunden zu spielen, Bällen hinterherzujagen oder im Garten zu buddeln.",
+    aboutP7:"Zudem bellt er leidenschaftlich gerne und träumt vermutlich davon, eines Tages eine große Schafherde bewachen zu dürfen.",
+    aboutMore:"Mehr lesen",
+    aboutLess:"Weniger anzeigen",
+
+    interactionKicker:"Umgangstipps",
+    interactionTitle:"Irka‑Firka richtig begegnen",
+    interactionText:"Irka‑Firka freut sich sehr über Menschen, die ihm ruhig, freundlich und souverän begegnen. Als Puli ist er aufmerksam, sensibel und manchmal etwas dickköpfig.<br><br>Ein paar einfache Hinweise helfen dabei, Begegnungen angenehm zu gestalten — ob zu Hause, bei der Arbeit oder unterwegs.",
+    interactionButton:"Begegnungstipps",
+
+    faqKicker:"Wissenswertes",
+    faqTitle:"Puli FAQ",
+
+    faq1q:"Was ist ein Puli?",
+    faq1a:"Der Puli gehört zu den älteren Hunderassen und stammt aus Ungarn. Bereits auf jahrtausendealten Schmuckstücken aus Mesopotamien sollen Hunde dargestellt sein, die dem heutigen Puli erstaunlich ähnlich sehen. Der Puli ist ein Hütehund und wird noch heute zum Aufpassen auf Kleintiere, aber auch Kühe und Schafe eingesetzt.",
+
+    faq2q:"Warum sieht das Fell so besonders aus?",
+    faq2a:"Beim Puli bildet das Fell natürliche Schnüre, auch Zotten genannt. Dieses besondere Fell schützt ihn beim Hüten von Schafen und anderen Tieren. Es wärmt im Winter und isoliert tatsächlich auch gegen Hitze im Sommer. Übrigens verursacht diese natürliche Verfilzung dem Hund keine Schmerzen, da die Zotten nur immer kleine Hautbereiche betreffen und erst einige Millimeter über der Haut anfangen zu verfilzen.",
+
+    faq3q:"Wie ist der Charakter des Puli?",
+    faq3a:"Der Puli ist ein echter Arbeitshund und wird in seiner ungarischen Heimat bis heute gerne zum Hüten von Schafen und anderen Tieren eingesetzt. Dadurch gilt er als besonders intelligent, belastbar und fähig, selbstständig Entscheidungen zu treffen. Gleichzeitig ist der Puli seinen Menschen gegenüber äußerst loyal, aufmerksam und liebevoll.",
+
+    faq4q:"Ist der Puli ein Doodle?",
+    faq4a:"Nein. Der Puli ist kein Pudelmischling oder „Doodle“, sondern eine eigenständige, sehr alte Hunderasse mit einer langen Geschichte.",
+
+    faq5q:"Sind diese Hunde nicht eigentlich viel größer?",
+    faq5a:"Tatsächlich gibt es eine deutlich größere ungarische Hunderasse mit ähnlichem Fell: den Komondor. Dieser wird traditionell als Herdenschutzhund eingesetzt. Der Puli hingegen ist ein kleinerer, wendiger Hütehund.",
+
+    faq6q:"Ist der Puli gefährlich?",
+    faq6a:"Nein, Pulik gelten normalerweise nicht als gefährliche Hunde. Allerdings sind sie oft temperamentvoll und gegenüber Fremden anfangs etwas skeptisch. Am besten verhält man sich am Anfang etwas ruhiger und zurückhaltend, damit der Puli Vertrauen fasst.",
+
+    faq7q:"Haart der Puli?",
+    faq7a:"Nein, praktisch überhaupt nicht. Außerdem gilt das Fell des Puli als vergleichsweise hypoallergen. Allerdings sammelt sich im Fell gerne alles Mögliche: kleine Pflanzenreste, Blätter und andere interessante Fundstücke von unterwegs.",
+
+    faq8q:"Wie pflegeintensiv ist das Fell?",
+    faq8a:"Es ist ziemlich viel zu tun: Das Fell muss regelmäßig von Hand in Strähnen geteilt und kontrolliert werden, damit es nicht zu größeren Matten verfilzt. Das Baden und insbesondere das Trocknen können Stunden dauern.",
+
+    faq9q:"Warum ist der Puli so selten?",
+    faq9a:"Die Antwort ist komplex: Wahrscheinlich fürchten viele Menschen den Pflegeaufwand, da das Zottenfell zwar natürlich entsteht, manuell aber immer wieder unterstützt werden muss, um ein schönes Gesamtbild zu erreichen. Außerdem ist der Puli ein Hund mit Ecken und Kanten: Als Hütehund ist er sehr wachsam, bellfreudig und benötigt viel geistige Beschäftigung. Die heute typischen Familienhunde sind da sicherlich unkomplizierter im Alltag. All dies hat dazu geführt, dass heute nur noch wenige Züchter existieren, die sich um den Puli kümmern.",
+
+    sunsetText:"Ein Puli ist kein Hund,<br>sondern ein Puli.<br><small>(ungarisches Sprichwort)</small>",
+
+    storiesKicker:"Inspiriert durch Irka‑Firka",
+    storiesTitle:"Stories",
+    storiesText:"Kleine Geschichten, Anekdoten, Gedanken und Wissenswertes rund um Irka‑Firka und die besondere Hunderasse Puli.",
+    storiesButton:"Stories lesen",
+
+    instagramKicker:"Alltagsmomente",
+    instagramHeading:'Noch mehr <span class="nowrap">Irka‑Firka</span>',
+
+    instaTitle:"Kleine Momente auf Instagram",
+    instaText:"Schnappschüsse, kurze Videos und kleine Abenteuer aus Irka‑Firkas Alltag.",
+    footerImprint:"Impressum",
+    footerPrivacy:"Datenschutz"
+  },
+
+  en:{
+    navContact:"Found him?",
+    navAbout:"About Irka‑Firka",
+    navRules:"Interaction tips",
+    navStories:"Stories",
+    navFaq:"FAQ",
+    navInstagram:"Instagram",
+    mobileNavTitle:"Navigation",
+    mobileNavOpen:"Open navigation",
+    mobileNavClose:"Close navigation",
+
+    eyebrow:"<span>Irka‑Firka the Puli</span><span>The lovable herding dog with the iconic cords</span>",
+
+    heroTitle:"Hello and<br>Woof Woof!",
+
+    heroText:"Welcome to the page of Irka‑Firka, the lovable Puli. If you have found him, you can find the most important contact details here right away. You will also discover some lovely photos and interesting information about the unique Puli dog breed.<br><br>Enjoy exploring!",
+
+    contactKicker:"Found Irka‑Firka?",
+    contactTitle:"Contact",
+    contactText:"Please contact me immediately if Irka‑Firka has been found or if you have any helpful information about his whereabouts.",
+
+    foundHeadline:"Have you found Irka‑Firka?",
+    foundText:"Did Irka‑Firka run up to you and did you find this website address on his tag? Can you not find Irka‑Firka’s humans anywhere? Then please contact us immediately. You can quickly send a message here, share your location or call directly.",
+    foundToggleClosed:"I have found<br>Irka‑Firka!",
+    foundToggleOpen:"Hide contact",
+    foundEmergencyNote:"Please use this function only in an emergency.",
+
+    messageLabel:"Message",
+    messagePlaceholder:"Please briefly describe where and when you saw or found Irka‑Firka.",
+    foundContactLabel:"Contact for replies",
+    foundContactPlaceholder:"Optional: name, mail, phone",
+    locationNote:"The location is only transmitted if you explicitly allow it.",
+    privacyNote:'By submitting this form, the data entered will be processed in order to handle your message. You can find more information in the <a href="impressum.html#datenschutz">privacy policy</a>.',
+    locationButton:"Share location",
+    locationPending:"Locating...",
+    locationUpdate:"Update location",
+    locationAdded:"✓ Location added",
+    locationUnsupported:"Location sharing is not supported by this device or browser.",
+    locationError:"Location could not be determined.",
+
+    sendButton:"Send message",
+    sending:"Sending...",
+    sendSuccess:"Thank you. The message was sent successfully.",
+    sendError:"An error occurred while sending.",
+    localFileError:"This form can only be sent online via irkafirka.de. Sending is not possible from the local preview.",
+
+    callText:"Please call directly:",
+    callButton:"Call",
+    callNote:"Note: This function works reliably only on smartphones.",
+
+    mailBoxText:"Alternatively, you can write a direct email about Irka‑Firka’s whereabouts:",
+
+    aboutKicker:"About Irka‑Firka",
+    aboutTitle:"A little herding dog from Hungary",
+
+    aboutP1:"Irka‑Firka is a lovable Puli from Hungary who now lives in northern Germany. His name roughly means “scribble-scrabble” in German — which surprisingly suits his very special coat quite well. Good friends usually just call him Irka.",
+    aboutP2:"Irka was born in Hungary in the summer of 2024 and came to northern Germany about ten months later to watch over his new family.",
+    aboutP3:"He is, by the way, a herding dog, and his breed is still commonly used in its homeland to herd cows, chickens and sheep.",
+    aboutP4:"His most striking feature is certainly his special coat: it naturally mats into long cords, often informally referred to as dreadlocks.",
+    aboutP5:"But his inner qualities are remarkable as well: as a herding dog, he likes to watch over his people, learns extremely quickly and acts very independently — which is sometimes mistaken for stubbornness.",
+    aboutP6:"He also loves zooming around at high speed, playing with other dogs, chasing balls or digging enthusiastically in the garden.",
+    aboutP7:"In addition, he loves barking passionately and probably dreams of guarding a huge flock of sheep one day.",
+    aboutMore:"Read more",
+    aboutLess:"Show less",
+
+    interactionKicker:"Interaction tips",
+    interactionTitle:"How to approach Irka‑Firka",
+    interactionText:"Irka‑Firka is very happy about people who approach him calmly, kindly and confidently. As a Puli, he is attentive, sensitive and sometimes a little stubborn.<br><br>A few simple guidelines help make encounters pleasant — at home, at work or out and about.",
+    interactionButton:"Meeting tips",
+
+    faqKicker:"Good to know",
+    faqTitle:"Puli FAQ",
+
+    faq1q:"What is a Puli?",
+    faq1a:"The Puli is one of the older dog breeds and originates from Hungary. Ancient artifacts from Mesopotamia are said to show dogs that look remarkably similar to today’s Puli. The Puli is a herding dog and is still used today to watch over small animals, as well as cows and sheep.",
+
+    faq2q:"Why does the coat look so special?",
+    faq2a:"The Puli’s coat naturally forms cords, sometimes called tassels. This special coat protects the dog while herding sheep and other animals. It keeps the dog warm in winter and even insulates against heat in summer. This natural matting does not hurt the dog, because the cords only affect small areas of skin at a time and begin to felt a few millimetres above the skin.",
+
+    faq3q:"What is the Puli’s character like?",
+    faq3a:"The Puli is a true working dog and is still used in its Hungarian homeland to herd sheep and other animals. The breed is known for being intelligent, resilient and capable of making independent decisions. At the same time, the Puli is extremely loyal, attentive and affectionate towards its people.",
+
+    faq4q:"Is the Puli a Doodle?",
+    faq4a:"No. The Puli is not a Poodle mix or “Doodle”, but an independent and very old dog breed with a long history.",
+
+    faq5q:"Aren’t these dogs usually much bigger?",
+    faq5a:"There actually is a much larger Hungarian dog breed with a similar coat: the Komondor. It is traditionally used as a livestock guardian dog, while the Puli is a smaller and agile herding dog.",
+
+    faq6q:"Is the Puli dangerous?",
+    faq6a:"No, Pulik are generally not considered dangerous dogs. However, they are often spirited and initially somewhat cautious around strangers. It is best to behave a little more calmly and reservedly at first, so the Puli can build trust.",
+
+    faq7q:"Does the Puli shed?",
+    faq7a:"Hardly at all. In addition, the Puli’s coat is often considered relatively hypoallergenic. However, the coat does tend to collect all sorts of things: little plants, leaves and other interesting souvenirs from walks outside.",
+
+    faq8q:"How much care does the coat need?",
+    faq8a:"It takes quite a lot of work: the coat has to be regularly separated by hand into cords and checked so it does not felt into larger mats. Bathing and especially drying can take hours.",
+
+    faq9q:"Why is the Puli so rare?",
+    faq9a:"The answer is complex: many people are probably put off by the amount of coat care, because although the corded coat forms naturally, it still needs regular manual support to achieve a neat overall appearance. In addition, the Puli is a dog with character: as a herding dog, it is very alert, enjoys barking and needs plenty of mental stimulation. Today’s typical family dogs are certainly easier to manage in everyday life. All of this has led to there being only a few breeders today who continue to care for the Puli.",
+
+    sunsetText:"A Puli is not a dog,<br>but a Puli.<br><small>(Hungarian saying)</small>",
+
+    storiesKicker:"Inspired by Irka‑Firka",
+    storiesTitle:"Stories",
+    storiesText:"Little stories, anecdotes, thoughts and interesting facts about Irka‑Firka and the special Puli dog breed.",
+    storiesButton:"Read stories",
+
+    instagramKicker:"Everyday moments",
+    instagramHeading:'More <span class="nowrap">Irka‑Firka</span>',
+
+    instaTitle:"Little moments on Instagram",
+    instaText:"Snapshots, short videos and small adventures from Irka‑Firka’s everyday life.",
+    footerImprint:"Imprint",
+    footerPrivacy:"Privacy"
+  }
+};
+
+function isMobileView(){
+  return window.matchMedia("(max-width:920px)").matches;
+}
+
+function arrangeFoundRevealForViewport(){
+  const reveal = document.getElementById("found-reveal");
+  const start = document.getElementById("found-start");
+  const panel = document.getElementById("found-panel");
+
+  if(!reveal || !start || !panel) return;
+
+  if(isMobileView()){
+    if(reveal.parentElement !== start){
+      start.appendChild(reveal);
+    }
+  } else {
+    if(reveal.parentElement !== panel){
+      panel.appendChild(reveal);
+    }
+  }
+}
+
+function updateAboutStateForViewport(){
+  const more = document.getElementById("about-more");
+
+  if(!more) return;
+
+  if(!isMobileView()){
+    more.classList.remove("open");
+    aboutExpanded = false;
+  }
+
+  updateAboutButton();
+}
+
+function updateAboutButton(){
+  const t = translations[currentLanguage];
+  const button = document.getElementById("about-toggle");
+
+  if(!button) return;
+
+  if(aboutExpanded){
+    button.innerText = t.aboutLess;
+    button.setAttribute("aria-expanded", "true");
+  } else {
+    button.innerText = t.aboutMore;
+    button.setAttribute("aria-expanded", "false");
+  }
+}
+
+function setMobileNav(open){
+  const panel = document.getElementById("mobile-nav-panel");
+  const scrim = document.getElementById("mobile-nav-scrim");
+  const toggle = document.getElementById("mobile-menu-toggle");
+
+  if(!panel || !scrim || !toggle) return;
+
+  panel.classList.toggle("open", open);
+  scrim.classList.toggle("open", open);
+  document.body.classList.toggle("mobile-nav-open", open);
+  panel.setAttribute("aria-hidden", open ? "false" : "true");
+  toggle.setAttribute("aria-expanded", open ? "true" : "false");
+  scrim.hidden = !open;
+}
+
+function toggleMobileNav(){
+  const panel = document.getElementById("mobile-nav-panel");
+  setMobileNav(!panel.classList.contains("open"));
+}
+
+function toggleAbout(){
+  if(!isMobileView()) return;
+
+  const more = document.getElementById("about-more");
+
+  aboutExpanded = !aboutExpanded;
+  more.classList.toggle("open", aboutExpanded);
+
+  updateAboutButton();
+}
+
+function updateFoundButton(){
+  const t = translations[currentLanguage];
+  const button = document.getElementById("found-toggle");
+
+  if(!button) return;
+
+  if(foundExpanded){
+    button.innerHTML = t.foundToggleOpen;
+    button.classList.add("found-toggle-small");
+    button.setAttribute("aria-expanded", "true");
+  } else {
+    button.innerHTML = t.foundToggleClosed;
+    button.classList.remove("found-toggle-small");
+    button.setAttribute("aria-expanded", "false");
+  }
+}
+
+function toggleFoundPanel(){
+  const panel = document.getElementById("found-reveal");
+
+  foundExpanded = !foundExpanded;
+  panel.classList.toggle("open", foundExpanded);
+
+  updateFoundButton();
+}
+
+function resetLocationButton(){
+  const t = translations[currentLanguage];
+  const button = document.getElementById("location-button");
+  const text = document.getElementById("location-button-text");
+
+  if(!button || !text) return;
+
+  text.innerText = locationAdded ? t.locationUpdate : t.locationButton;
+  button.disabled = false;
+  if(locationRequestInProgress){
+    button.setAttribute("aria-busy", "true");
+  } else {
+    button.removeAttribute("aria-busy");
+  }
+}
+
+function clearFormStatus(){
+  const status = document.getElementById("form-status");
+  if(status){
+    status.innerHTML = "";
+  }
+}
+
+function shareLocation(){
+  const t = translations[currentLanguage];
+  const button = document.getElementById("location-button");
+  const text = document.getElementById("location-button-text");
+  const textarea = document.getElementById("found-message");
+
+  if(locationRequestInProgress){
+    return;
+  }
+
+  if(!navigator.geolocation){
+    alert(t.locationUnsupported);
+    return;
+  }
+
+  locationRequestInProgress = true;
+  text.innerText = t.locationPending;
+  button.setAttribute("aria-busy", "true");
+
+  const finish = function(){
+    locationRequestInProgress = false;
+    button.removeAttribute("aria-busy");
+    text.innerText = locationAdded ? t.locationUpdate : t.locationButton;
+  };
+
+  const saveLocation = function(position){
+    const latitude = position.coords.latitude;
+    const longitude = position.coords.longitude;
+    const mapsLink = `https://maps.google.com/?q=${latitude},${longitude}`;
+    const locationText = `Standort / Location:\n${mapsLink}`;
+
+    if(/(?:^|\n\n)Standort \/ Location:\nhttps:\/\/maps\.google\.com\/\?q=[^\n]+/.test(textarea.value)){
+      textarea.value = textarea.value.replace(/(?:^|\n\n)Standort \/ Location:\nhttps:\/\/maps\.google\.com\/\?q=[^\n]+/, `\n\n${locationText}`).trimStart();
+    } else {
+      textarea.value += textarea.value.trim() ? `\n\n${locationText}` : locationText;
+    }
+
+    locationAdded = true;
+    finish();
+  };
+
+  const showError = function(){
+    finish();
+    alert(t.locationError);
+  };
+
+  const retryWithRelaxedAccuracy = function(error){
+    if(error && error.code === error.PERMISSION_DENIED){
+      showError();
+      return;
+    }
+
+    navigator.geolocation.getCurrentPosition(
+      saveLocation,
+      showError,
+      {
+        enableHighAccuracy:false,
+        timeout:22000,
+        maximumAge:60000
+      }
+    );
+  };
+
+  navigator.geolocation.getCurrentPosition(
+    saveLocation,
+    retryWithRelaxedAccuracy,
+    {
+      enableHighAccuracy:true,
+      timeout:12000,
+      maximumAge:0
+    }
+  );
+}
+
+const foundForm = document.getElementById("found-form");
+
+if(foundForm){
+  foundForm.addEventListener("submit", async function(event){
+    event.preventDefault();
+
+    const t = translations[currentLanguage];
+    const status = document.getElementById("form-status");
+    const button = document.getElementById("send-button");
+    const buttonText = document.getElementById("send-button-text");
+    const formData = new FormData(foundForm);
+
+    button.disabled = true;
+    buttonText.innerText = t.sending;
+    status.innerHTML = "";
+
+    try {
+      if(window.location.protocol === "file:"){
+        throw new Error("local-file-preview");
+      }
+
+      const response = await fetch("kontakt.php", {
+        method:"POST",
+        body:formData
+      });
+
+      const responseText = await response.text();
+      let result;
+
+      try {
+        result = JSON.parse(responseText);
+      } catch(parseError){
+        throw new Error("invalid-json-response");
+      }
+
+      if(result.success){
+        status.innerHTML = `
+          <div class="status-message status-success">
+            <div>${t.sendSuccess}</div>
+            <button class="status-ok-button"
+                    type="button"
+                    onclick="clearFormStatus()">
+              OK
+            </button>
+          </div>
+        `;
+
+        foundForm.reset();
+        locationAdded = false;
+        locationRequestInProgress = false;
+        resetLocationButton();
+
+      } else {
+        status.innerHTML = `
+          <div class="status-message status-error">
+            ${result.message || t.sendError}
+          </div>
+        `;
+      }
+
+    } catch(error){
+      const message = error.message === "local-file-preview" ? t.localFileError : t.sendError;
+
+      status.innerHTML = `
+        <div class="status-message status-error">
+          ${message}
+        </div>
+      `;
+    }
+
+    button.disabled = false;
+    buttonText.innerText = t.sendButton;
+  });
+}
+
+const LANGUAGE_STORAGE_KEY = "irkaLanguage";
+
+function getLanguagePreference(){
+  try {
+    const lang = localStorage.getItem(LANGUAGE_STORAGE_KEY);
+    return translations[lang] ? lang : "de";
+  } catch(error){
+    return "de";
+  }
+}
+
+function saveLanguagePreference(lang){
+  try {
+    localStorage.setItem(LANGUAGE_STORAGE_KEY, lang);
+  } catch(error){}
+}
+
+function setLanguage(lang){
+  if(!translations[lang]){
+    lang = "de";
+  }
+
+  const t = translations[lang];
+  saveLanguagePreference(lang);
+  currentLanguage = lang;
+
+  document.documentElement.lang = lang;
+
+  document.getElementById("nav-contact").innerText = t.navContact;
+  document.getElementById("nav-about").innerText = t.navAbout;
+  document.getElementById("nav-rules").innerText = t.navRules;
+  document.getElementById("nav-faq").innerText = t.navFaq;
+  document.getElementById("nav-stories").innerText = t.navStories;
+  document.getElementById("nav-instagram").innerText = t.navInstagram;
+  document.getElementById("mobile-nav-contact").innerText = t.navContact;
+  document.getElementById("mobile-nav-about").innerText = t.navAbout;
+  document.getElementById("mobile-nav-rules").innerText = t.navRules;
+  document.getElementById("mobile-nav-faq").innerText = t.navFaq;
+  document.getElementById("mobile-nav-stories").innerText = t.navStories;
+  document.getElementById("mobile-nav-instagram").innerText = t.navInstagram;
+  document.getElementById("mobile-nav-title").innerText = t.mobileNavTitle;
+  document.getElementById("mobile-menu-toggle").setAttribute("aria-label", t.mobileNavOpen);
+  document.getElementById("mobile-nav-close").setAttribute("aria-label", t.mobileNavClose);
+
+  document.getElementById("eyebrow").innerHTML = t.eyebrow;
+  document.getElementById("hero-title").innerHTML = t.heroTitle;
+  document.getElementById("hero-text").innerHTML = t.heroText;
+
+  document.getElementById("contact-kicker").innerText = t.contactKicker;
+  document.getElementById("contact-title").innerText = t.contactTitle;
+  document.getElementById("contact-text").innerText = t.contactText;
+
+  document.getElementById("found-headline").innerText = t.foundHeadline;
+  document.getElementById("found-text").innerText = t.foundText;
+  document.getElementById("found-emergency-note").innerText = t.foundEmergencyNote;
+  document.getElementById("message-label").innerText = t.messageLabel;
+  document.getElementById("found-message").placeholder = t.messagePlaceholder;
+  document.getElementById("found-contact-label").innerText = t.foundContactLabel;
+  document.getElementById("found-contact").placeholder = t.foundContactPlaceholder;
+  document.getElementById("location-note").innerText = t.locationNote;
+  document.getElementById("found-privacy-note").innerHTML = t.privacyNote;
+  document.getElementById("send-button-text").innerText = t.sendButton;
+  document.getElementById("call-text").innerText = t.callText;
+  document.getElementById("call-button-text").innerText = t.callButton;
+  document.getElementById("call-note").innerText = t.callNote;
+  document.getElementById("mail-box-text").innerText = t.mailBoxText;
+
+  updateFoundButton();
+  resetLocationButton();
+
+  document.getElementById("about-kicker").innerText = t.aboutKicker;
+  document.getElementById("about-title").innerText = t.aboutTitle;
+
+  document.getElementById("about-p1").innerText = t.aboutP1;
+  document.getElementById("about-p2").innerText = t.aboutP2;
+  document.getElementById("about-p3").innerText = t.aboutP3;
+  document.getElementById("about-p4").innerText = t.aboutP4;
+  document.getElementById("about-p5").innerText = t.aboutP5;
+  document.getElementById("about-p6").innerText = t.aboutP6;
+  document.getElementById("about-p7").innerText = t.aboutP7;
+
+  updateAboutButton();
+
+  document.getElementById("interaction-kicker").innerText = t.interactionKicker;
+  document.getElementById("interaction-title").innerText = t.interactionTitle;
+  document.getElementById("interaction-text").innerHTML = t.interactionText;
+  document.getElementById("interaction-button").innerText = t.interactionButton;
+
+  document.getElementById("faq-kicker").innerText = t.faqKicker;
+  document.getElementById("faq-title").innerText = t.faqTitle;
+
+  for(let i=1;i<=9;i++){
+    document.getElementById(`faq${i}-q`).innerText = t[`faq${i}q`];
+    document.getElementById(`faq${i}-a`).innerText = t[`faq${i}a`];
+  }
+
+  document.getElementById("sunset-text").innerHTML = t.sunsetText;
+
+  document.getElementById("stories-kicker").innerText = t.storiesKicker;
+  document.getElementById("stories-title").innerText = t.storiesTitle;
+  document.getElementById("stories-text").innerText = t.storiesText;
+  document.getElementById("stories-button").innerText = t.storiesButton;
+
+  document.getElementById("instagram-kicker").innerText = t.instagramKicker;
+  document.getElementById("instagram-heading").innerHTML = t.instagramHeading;
+
+  document.getElementById("insta-title").innerText = t.instaTitle;
+  document.getElementById("insta-text").innerText = t.instaText;
+  document.getElementById("footer-imprint").innerText = t.footerImprint;
+  document.getElementById("footer-privacy").innerText = t.footerPrivacy;
+
+  document.querySelectorAll(".lang button")
+    .forEach(btn => btn.classList.remove("active"));
+
+  document.querySelector(`.lang button[onclick="setLanguage('${lang}')"]`)
+    .classList.add("active");
+}
+
+window.addEventListener("resize", function(){
+  arrangeFoundRevealForViewport();
+  updateAboutStateForViewport();
+
+  if(!isMobileView()){
+    setMobileNav(false);
+  }
+});
+
+window.addEventListener("load", function(){
+  arrangeFoundRevealForViewport();
+  updateAboutStateForViewport();
+  stabilizeHashScroll();
+});
+
+window.addEventListener("pageshow", function(){
+  stabilizeHashScroll();
+});
+
+document.getElementById("mobile-menu-toggle").addEventListener("click", toggleMobileNav);
+document.getElementById("mobile-nav-close").addEventListener("click", function(){
+  setMobileNav(false);
+});
+document.getElementById("mobile-nav-scrim").addEventListener("click", function(){
+  setMobileNav(false);
+});
+document.querySelectorAll(".mobile-nav-links a").forEach(function(link){
+  link.addEventListener("click", function(){
+    setMobileNav(false);
+  });
+});
+document.querySelectorAll('a[href^="#"]').forEach(function(link){
+  link.addEventListener("click", function(event){
+    const hash = link.getAttribute("href");
+
+    if(scrollToSectionHash(hash, true)){
+      event.preventDefault();
+      setMobileNav(false);
+    }
+  });
+});
+document.addEventListener("keydown", function(event){
+  if(event.key === "Escape"){
+    setMobileNav(false);
+  }
+});
+
+arrangeFoundRevealForViewport();
+updateAboutStateForViewport();
+updateAboutButton();
+updateFoundButton();
+resetLocationButton();
+setLanguage(getLanguagePreference());
+</script>
+
+</body>
+</html>

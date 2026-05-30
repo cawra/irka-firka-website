@@ -1,0 +1,1040 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Nachricht | Irka&#8209;Firka</title>
+<meta name="description" content="Sende eine Nachricht zu Irka-Firka, optional mit Standort oder Anhang wie einem Foto.">
+<link rel="icon" type="image/png" href="images/favicon.png">
+<meta name="robots" content="noindex,nofollow,noarchive,nosnippet">
+<meta name="googlebot" content="noindex,nofollow">
+
+<link rel="stylesheet" href="assets/fonts/inter/inter.css">
+<link rel="stylesheet" href="assets/fontawesome/css/all.min.css">
+<link rel="stylesheet" href="assets/css/site-shared.css">
+
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+:root{
+  --bg:#17110e;
+  --text:#fff7ef;
+  --muted:#c6b6a8;
+  --accent:#e2c39a;
+  --accent-dark:#b98d62;
+}
+html{scroll-behavior:smooth}
+body{
+  font-family:'Inter',sans-serif;
+  background:
+    linear-gradient(180deg,#3a2a20 0%,#302219 18%,#251a14 42%,#1a120f 72%,#0f0b09 100%);
+  color:var(--text);
+  line-height:1.8;
+  overflow-x:hidden;
+  -webkit-font-smoothing:antialiased;
+  min-height:100vh;
+  padding:150px 0 80px;
+}
+@media(min-width:921px){
+  body{
+    background:
+      linear-gradient(180deg,#463125 0%,#3a291f 16%,#2b1f18 38%,#1c1410 70%,#0f0b09 100%);
+  }
+}
+img{max-width:100%;display:block}
+a{color:inherit;text-decoration:none}
+.container{width:min(1120px,92%);margin:auto}
+
+header{
+  position:fixed;
+  top:18px;
+  left:0;
+  width:100%;
+  padding:0 18px;
+  z-index:1000;
+}
+.header-inner{
+  width:min(1160px,96%);
+  margin:auto;
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  gap:22px;
+  padding:7px 22px;
+  border-radius:999px;
+  background:linear-gradient(135deg,rgba(255,255,255,0.07),rgba(255,255,255,0.015));
+  backdrop-filter:blur(30px);
+  -webkit-backdrop-filter:blur(30px);
+  border:1px solid rgba(255,255,255,0.055);
+  box-shadow:inset 0 1px 0 rgba(255,255,255,0.07),0 12px 30px rgba(0,0,0,0.14);
+}
+.logo{
+  display:flex;
+  align-items:center;
+  justify-content:flex-start;
+  flex:1 1 auto;
+  min-width:0;
+  overflow:hidden;
+}
+.logo img{
+  width:631px;
+  max-width:24vw;
+  max-height:66px;
+  height:auto;
+  object-fit:contain;
+  object-position:left center;
+  transform:translateY(1px);
+  filter:none;
+}
+.nav{
+  display:flex;
+  gap:18px;
+  align-items:center;
+  margin-left:auto;
+  flex-shrink:0;
+}
+.nav a{
+  font-size:0.78rem;
+  letter-spacing:0.075em;
+  color:var(--muted);
+  transition:0.3s ease;
+  position:relative;
+  white-space:nowrap;
+}
+.nav a:hover{color:var(--text)}
+.nav a::after{
+  content:"";
+  position:absolute;
+  left:0;
+  bottom:-6px;
+  width:0;
+  height:1px;
+  background:var(--accent);
+  transition:0.3s ease;
+}
+.nav a:hover::after{width:100%}
+.lang{display:flex;gap:8px;flex-shrink:0}
+.lang button{
+  border:none;
+  background:rgba(255,255,255,0.08);
+  color:var(--text);
+  padding:8px 12px;
+  border-radius:999px;
+  font-size:0.74rem;
+  letter-spacing:0.08em;
+  cursor:pointer;
+  transition:0.3s ease;
+}
+.lang button.active,
+.lang button:hover{background:var(--accent);color:#17110e}
+
+.message-shell{
+  max-width:920px;
+  padding:48px;
+  border-radius:42px;
+  background:linear-gradient(145deg,rgba(255,255,255,0.09),rgba(255,255,255,0.03));
+  border:1px solid rgba(255,255,255,0.1);
+  backdrop-filter:blur(24px);
+  -webkit-backdrop-filter:blur(24px);
+  box-shadow:inset 0 1px 0 rgba(255,255,255,0.08),0 30px 80px rgba(0,0,0,0.22);
+}
+.section-title{margin-bottom:34px}
+.section-title span{
+  display:block;
+  font-size:0.78rem;
+  letter-spacing:0.18em;
+  text-transform:uppercase;
+  color:var(--accent);
+  margin-bottom:12px;
+}
+.section-title h1{
+  font-size:clamp(2.8rem,8vw,5.2rem);
+  line-height:0.9;
+  letter-spacing:0;
+  font-weight:750;
+}
+.intro{
+  color:var(--muted);
+  max-width:760px;
+  margin:0 0 34px;
+  font-size:1.08rem;
+}
+.context-note{
+  display:flex;
+  max-width:760px;
+  margin:0 0 30px;
+  padding:11px 16px;
+  border-radius:18px;
+  background:rgba(226,195,154,0.09);
+  color:rgba(255,247,239,0.9);
+  font-size:0.94rem;
+  line-height:1.55;
+}
+.message-form{display:grid;gap:22px}
+.back-button{margin:0 0 18px}
+.field{display:grid;gap:10px}
+label{color:var(--text);font-weight:800}
+textarea,
+input[type="text"],
+input[type="file"]{
+  width:100%;
+  border:none;
+  border-radius:24px;
+  background:rgba(255,255,255,0.08);
+  color:var(--text);
+  padding:18px 20px;
+  font:inherit;
+  outline:none;
+  border:1px solid rgba(255,255,255,0.08);
+}
+textarea{min-height:190px;resize:vertical}
+textarea::placeholder,
+input::placeholder{color:rgba(198,182,168,0.75)}
+input[type="file"]{cursor:pointer}
+input[type="file"]::file-selector-button{
+  margin-right:14px;
+  border:none;
+  border-radius:999px;
+  padding:10px 14px;
+  background:var(--accent);
+  color:#17110e;
+  font-weight:800;
+  cursor:pointer;
+}
+a:focus-visible,
+button:focus-visible,
+textarea:focus-visible,
+input:focus-visible{
+  outline:2px solid var(--accent);
+  outline-offset:4px;
+}
+.note{
+  color:var(--muted);
+  font-size:0.95rem;
+  line-height:1.7;
+}
+.privacy-note{
+  color:rgba(198,182,168,0.86);
+  font-size:0.95rem;
+  line-height:1.7;
+}
+.privacy-note a{
+  color:var(--accent);
+  text-decoration:underline;
+  text-underline-offset:4px;
+}
+.form-actions{
+  display:flex;
+  flex-wrap:wrap;
+  gap:14px;
+  align-items:center;
+}
+.button,
+.secondary-button{
+  display:inline-flex;
+  align-items:center;
+  justify-content:center;
+  gap:12px;
+  padding:17px 34px;
+  border-radius:999px;
+  font-weight:800;
+  transition:0.3s ease;
+  border:none;
+  cursor:pointer;
+  font:inherit;
+}
+.button{
+  background:linear-gradient(180deg,var(--accent),var(--accent-dark));
+  color:#17110e;
+}
+.button:hover{
+  transform:translateY(-5px) scale(1.03);
+  box-shadow:0 18px 40px rgba(185,141,98,0.35);
+}
+.secondary-button{
+  background:rgba(255,255,255,0.055);
+  border:1px solid rgba(255,255,255,0.08);
+  color:var(--muted);
+}
+.secondary-button:hover{
+  color:var(--text);
+  border-color:rgba(226,195,154,0.32);
+  transform:translateY(-4px);
+}
+.secondary-button:disabled,
+.button:disabled{
+  opacity:0.58;
+  cursor:not-allowed;
+  transform:none;
+}
+.status-message{
+  margin-top:6px;
+  padding:18px 20px;
+  border-radius:22px;
+  font-weight:700;
+}
+.status-success{background:rgba(109,191,127,0.16);border:1px solid rgba(109,191,127,0.28)}
+.status-error{background:rgba(220,96,80,0.15);border:1px solid rgba(220,96,80,0.28)}
+.status-ok-button{
+  margin-top:14px;
+  padding:11px 18px;
+  border:none;
+  border-radius:999px;
+  background:rgba(255,255,255,0.1);
+  color:var(--text);
+  font:inherit;
+  font-size:0.92rem;
+  font-weight:800;
+  cursor:pointer;
+  transition:0.3s ease;
+}
+.status-ok-button:hover{
+  background:var(--accent);
+  color:#17110e;
+}
+footer{
+  padding:40px 0 0;
+  text-align:center;
+  color:var(--muted);
+  font-size:0.9rem;
+  display:flex;
+  flex-direction:column;
+  gap:10px;
+  align-items:center;
+}
+footer a:hover{color:var(--accent)}
+
+footer{
+  flex-direction:row;
+  flex-wrap:wrap;
+  justify-content:center;
+  gap:8px 12px;
+}
+
+footer div{
+  flex:0 0 100%;
+}
+
+.footer-separator{
+  color:rgba(226,195,154,0.72);
+}
+@media(max-width:920px){
+  .nav{display:none}
+  .logo img{width:347px;max-width:38vw;max-height:49px}
+}
+@media(max-width:700px){
+  body{padding:125px 0 44px}
+  .message-shell{padding:34px;border-radius:34px}
+  .form-actions{flex-direction:column;align-items:stretch}
+  .button,
+  .secondary-button{width:100%}
+}
+
+
+.mobile-menu-toggle{
+  display:none;
+  width:26px;
+  height:34px;
+  border:none;
+  border-radius:0;
+  background:transparent;
+  color:var(--accent);
+  cursor:pointer;
+  align-items:center;
+  justify-content:center;
+  flex-shrink:0;
+  padding:0;
+  font-size:1.35rem;
+  line-height:1;
+  font-weight:300;
+  letter-spacing:0;
+  transition:0.3s ease;
+}
+
+.mobile-menu-toggle:hover,
+.mobile-menu-toggle[aria-expanded="true"]{
+  color:var(--text);
+  transform:rotate(45deg);
+}
+
+.mobile-nav-scrim{
+  position:fixed;
+  inset:0;
+  z-index:1400;
+  background:rgba(10,7,6,0.34);
+  opacity:0;
+  pointer-events:none;
+  transition:0.28s ease;
+}
+
+.mobile-nav-panel{
+  position:fixed;
+  left:14px;
+  right:14px;
+  bottom:14px;
+  z-index:1500;
+  padding:18px;
+  border-radius:28px;
+  background:linear-gradient(145deg,rgba(47,34,26,0.82),rgba(18,13,10,0.78));
+  border:1px solid rgba(255,255,255,0.09);
+  box-shadow:0 24px 70px rgba(0,0,0,0.38),inset 0 1px 0 rgba(255,255,255,0.06);
+  backdrop-filter:blur(28px);
+  -webkit-backdrop-filter:blur(28px);
+  transform:translateY(calc(100% + 24px));
+  opacity:0;
+  pointer-events:none;
+  transition:0.34s cubic-bezier(.2,.8,.2,1);
+}
+
+.mobile-nav-panel.open{
+  transform:translateY(0);
+  opacity:1;
+  pointer-events:auto;
+}
+
+.mobile-nav-scrim.open{
+  opacity:1;
+  pointer-events:auto;
+}
+
+.mobile-nav-head{
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:16px;
+  padding:2px 2px 12px;
+  color:var(--accent);
+  font-size:0.72rem;
+  letter-spacing:0.18em;
+  text-transform:uppercase;
+}
+
+.mobile-nav-close{
+  width:36px;
+  height:36px;
+  border:none;
+  border-radius:999px;
+  background:rgba(255,255,255,0.06);
+  color:var(--muted);
+  font-size:1.2rem;
+  line-height:1;
+  cursor:pointer;
+}
+
+.mobile-nav-links{
+  display:grid;
+}
+
+.mobile-nav-links a{
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:18px;
+  min-height:54px;
+  padding:0 2px;
+  border-top:1px solid rgba(255,255,255,0.075);
+  color:var(--text);
+  font-size:1rem;
+  letter-spacing:0.02em;
+}
+
+.mobile-nav-links a::after{
+  content:"";
+  width:6px;
+  height:6px;
+  border-top:1px solid var(--accent);
+  border-right:1px solid var(--accent);
+  transform:rotate(45deg);
+  opacity:0.68;
+}
+
+body.mobile-nav-open{
+  overflow:hidden;
+}
+
+@media(max-width:920px){
+  .mobile-menu-toggle{
+    display:inline-flex;
+  }
+
+  .header-inner{
+    gap:14px;
+    padding:7px 18px;
+  }
+}
+
+@media(max-width:430px){
+  .header-inner{
+    gap:10px;
+    padding:7px 14px;
+  }
+
+  .logo img{
+    max-width:34vw;
+    max-height:44px;
+  }
+
+  .lang{
+    gap:5px;
+  }
+
+  .lang button{
+    padding:7px 10px;
+  }
+}
+
+</style>
+</head>
+
+<body id="top">
+<a class="skip-link" href="#main-content">Zum Inhalt springen</a>
+
+<header>
+  <div class="header-inner">
+
+    <a class="logo" href="index.html" aria-label="Zur Startseite">
+      <img src="images/irka_firka_logo_gross.png?v=20260521-clean" alt="Irka‑Firka Logo" width="1160" height="366">
+    </a>
+
+    <nav class="nav" aria-label="Hauptnavigation">
+      <a href="index.html#kontakt" id="nav-contact">Gefunden?</a>
+      <a href="index.html#about" id="nav-about">Über Irka&#8209;Firka</a>
+      <a href="regeln.html" id="nav-rules">Umgangstipps</a>
+      <a href="index.html#faq" id="nav-faq">FAQ</a>
+      <a href="stories.html" id="nav-stories">Stories</a>
+      <a href="index.html#instagram" id="nav-instagram">Instagram</a>
+    </nav>
+
+    <div class="lang">
+      <button class="active" onclick="setLanguage('de')" aria-label="Sprache Deutsch">DE</button>
+      <button onclick="setLanguage('en')" aria-label="Switch to English">EN</button>
+    </div>
+
+    <button class="mobile-menu-toggle" id="mobile-menu-toggle" type="button" aria-label="Navigation öffnen" aria-expanded="false" aria-controls="mobile-nav-panel">+</button>
+
+  </div>
+</header>
+
+<div class="mobile-nav-scrim" id="mobile-nav-scrim" hidden></div>
+
+<aside class="mobile-nav-panel" id="mobile-nav-panel" aria-hidden="true">
+  <div class="mobile-nav-head">
+    <span id="mobile-nav-title">Navigation</span>
+    <button class="mobile-nav-close" type="button" id="mobile-nav-close" aria-label="Navigation schließen">&times;</button>
+  </div>
+  <nav class="mobile-nav-links" aria-label="Mobile Navigation">
+    <a href="index.html#kontakt" id="mobile-nav-contact">Gefunden?</a>
+    <a href="index.html#about" id="mobile-nav-about">Über Irka&#8209;Firka</a>
+    <a href="regeln.html" id="mobile-nav-rules">Umgangstipps</a>
+    <a href="index.html#faq" id="mobile-nav-faq">FAQ</a>
+    <a href="stories.html" id="mobile-nav-stories">Stories</a>
+    <a href="index.html#instagram" id="mobile-nav-instagram">Instagram</a>
+  </nav>
+</aside>
+
+
+<main id="main-content">
+  <div class="container">
+    <section class="message-shell">
+      <div class="section-title">
+        <span id="page-kicker">Gedanken, Geschichten & Hinweise</span>
+        <h1 id="page-title">Nachricht</h1>
+      </div>
+
+      <p class="intro" id="page-intro">
+        Hast du Gedanken zu einem Beitrag, eine kleine Geschichte oder einen Hinweis zu Irka&#8209;Firka? Dann kannst du hier eine Nachricht senden. Optional kannst du deinen Standort teilen oder einen Anhang, zum Beispiel ein Foto, hinzufügen.
+      </p>
+
+      <button class="secondary-button back-button" type="button" id="back-button" onclick="goBack()">
+        <i class="fa-solid fa-arrow-left"></i>
+        <span id="back-button-text">Zurück</span>
+      </button>
+
+      <p class="context-note" id="context-note"></p>
+
+      <form class="message-form" id="message-form" method="post" action="nachricht.php" enctype="multipart/form-data">
+        <div class="field">
+          <label for="message" id="message-label">Nachricht</label>
+          <textarea id="message" name="message" placeholder="Schreibe hier deine Nachricht." maxlength="5000" required></textarea>
+        </div>
+
+        <div class="field">
+          <label for="contact" id="contact-label">Kontakt für Rückfragen</label>
+          <input id="contact" name="contact" type="text" placeholder="Optional: Name, Mail, Telefon" maxlength="1000" autocomplete="on">
+        </div>
+
+        <div class="field">
+          <label for="attachment" id="attachment-label">Anhang</label>
+          <input id="attachment" name="attachment" type="file" accept="image/*,.heic,.heif,.pdf" aria-describedby="attachment-note">
+          <div class="note" id="attachment-note">Optional, zum Beispiel ein Foto oder PDF. Bitte maximal 8 MB hochladen.</div>
+        </div>
+
+        <input type="hidden" id="location" name="location" maxlength="1000">
+        <input type="hidden" id="context" name="context" maxlength="1000">
+
+        <div class="note" id="location-note">
+          Der Standort wird nur übertragen, wenn du der Freigabe ausdrücklich zustimmst.
+        </div>
+
+        <div class="form-actions">
+          <button class="secondary-button" type="button" id="location-button" onclick="shareLocation()" aria-describedby="location-note">
+            <i class="fa-solid fa-location-dot"></i>
+            <span id="location-button-text">Standort teilen</span>
+          </button>
+
+          <button class="button" type="submit" id="send-button">
+            <i class="fa-solid fa-envelope"></i>
+            <span id="send-button-text">Nachricht senden</span>
+          </button>
+        </div>
+
+        <div class="privacy-note" id="privacy-note">
+          Mit dem Absenden des Formulars werden die eingegebenen Daten zur Bearbeitung deiner Nachricht verarbeitet. Weitere Informationen findest du in der <a href="impressum.html#datenschutz">Datenschutzerklärung</a>.
+        </div>
+
+        <div id="form-status"></div>
+      </form>
+    </section>
+  </div>
+</main>
+
+<footer>
+  <div>© 2026</div>
+  <a href="impressum.html#impressum" id="footer-imprint">Impressum</a>
+  <span class="footer-separator" aria-hidden="true">·</span>
+  <a href="impressum.html#datenschutz" id="footer-privacy">Datenschutz</a>
+</footer>
+
+<script>
+let currentLanguage = "de";
+let locationAdded = false;
+let locationRequestInProgress = false;
+let messageContext = "";
+
+const translations = {
+  de:{
+    navContact:"Gefunden?",
+    navAbout:"Über Irka‑Firka",
+    navRules:"Umgangstipps",
+    navFaq:"FAQ",
+    navStories:"Stories",
+    navInstagram:"Instagram",
+    pageKicker:"Gedanken, Geschichten & Hinweise",
+    pageTitle:"Nachricht",
+    pageIntro:"Hast du Gedanken zu einem Beitrag, eine kleine Geschichte oder einen Hinweis zu Irka‑Firka? Dann kannst du hier eine Nachricht senden. Optional kannst du deinen Standort teilen oder einen Anhang, zum Beispiel ein Foto, hinzufügen.",
+    messageLabel:"Nachricht",
+    messagePlaceholder:"Schreibe hier deine Nachricht.",
+    contactLabel:"Kontakt für Rückfragen",
+    contactPlaceholder:"Optional: Name, Mail, Telefon",
+    attachmentLabel:"Anhang",
+    attachmentNote:"Optional, zum Beispiel ein Foto oder PDF. Bitte maximal 8 MB hochladen.",
+    contextPrefix:"Bezug:",
+    contextTitles:{
+      "Warum ein Puli?":"Warum ein Puli?",
+      "Was ein Hund besser macht":"Was ein Hund besser macht",
+      "Die Geschichte des Puli":"Die Geschichte des Puli",
+      "Ein Puli zieht ein":"Ein Puli zieht ein",
+      "Was ist das denn?!":"Was ist das denn?!",
+      "Generelle Anmerkung":"Generelle Anmerkung",
+      "Beitragstitel":"Beitragstitel"
+    },
+    backButton:"Zurück",
+    locationNote:"Der Standort wird nur übertragen, wenn du der Freigabe ausdrücklich zustimmst.",
+    privacyNote:'Mit dem Absenden des Formulars werden die eingegebenen Daten zur Bearbeitung deiner Nachricht verarbeitet. Weitere Informationen findest du in der <a href="impressum.html#datenschutz">Datenschutzerklärung</a>.',
+    locationButton:"Standort teilen",
+    locationPending:"Standort wird ermittelt...",
+    locationUpdate:"Standort aktualisieren",
+    locationAdded:"Standort hinzugefügt",
+    locationUnsupported:"Standortfreigabe wird von diesem Gerät oder Browser nicht unterstützt.",
+    locationError:"Standort konnte nicht ermittelt werden.",
+    sendButton:"Nachricht senden",
+    sending:"Wird gesendet...",
+    sendSuccess:"Vielen Dank. Die Nachricht wurde erfolgreich gesendet.",
+    okBackButton:"OK und Zurück",
+    sendError:"Beim Versand ist ein Fehler aufgetreten.",
+    localFileError:"Das Formular kann nur online über irkafirka.de versendet werden. In der lokalen Vorschau ist der Versand nicht möglich.",
+    footerImprint:"Impressum",
+    footerPrivacy:"Datenschutz"
+  },
+  en:{
+    navContact:"Found him?",
+    navAbout:"About Irka‑Firka",
+    navRules:"Interaction tips",
+    navFaq:"FAQ",
+    navStories:"Stories",
+    navInstagram:"Instagram",
+    pageKicker:"Thoughts, stories & notes",
+    pageTitle:"Message",
+    pageIntro:"Do you have thoughts about a post, a little story or a note about Irka‑Firka? You can send a message here. Optionally, you can share your location or add an attachment, for example a photo.",
+    messageLabel:"Message",
+    messagePlaceholder:"Write your message here.",
+    contactLabel:"Contact for replies",
+    contactPlaceholder:"Optional: name, mail, phone",
+    attachmentLabel:"Attachment",
+    attachmentNote:"Optional, for example a photo or PDF. Please upload a maximum of 8 MB.",
+    contextPrefix:"Reference:",
+    contextTitles:{
+      "Warum ein Puli?":"Why a Puli?",
+      "Was ein Hund besser macht":"What a dog makes better",
+      "Die Geschichte des Puli":"The history of the Puli",
+      "Ein Puli zieht ein":"A Puli moves in",
+      "Was ist das denn?!":"What is that?!",
+      "Generelle Anmerkung":"General note",
+      "Beitragstitel":"Post title"
+    },
+    backButton:"Back",
+    locationNote:"The location is only transmitted if you explicitly allow it.",
+    privacyNote:'By submitting this form, the data entered will be processed in order to handle your message. You can find more information in the <a href="impressum.html#datenschutz">privacy policy</a>.',
+    locationButton:"Share location",
+    locationPending:"Locating...",
+    locationUpdate:"Update location",
+    locationAdded:"Location added",
+    locationUnsupported:"Location sharing is not supported by this device or browser.",
+    locationError:"Location could not be determined.",
+    sendButton:"Send message",
+    sending:"Sending...",
+    sendSuccess:"Thank you. The message was sent successfully.",
+    okBackButton:"OK and back",
+    sendError:"An error occurred while sending.",
+    localFileError:"This form can only be sent online via irkafirka.de. Sending is not possible from the local preview.",
+    footerImprint:"Imprint",
+    footerPrivacy:"Privacy"
+  }
+};
+
+const LANGUAGE_STORAGE_KEY = "irkaLanguage";
+
+function getLanguagePreference(){
+  try {
+    const lang = localStorage.getItem(LANGUAGE_STORAGE_KEY);
+    return translations[lang] ? lang : "de";
+  } catch(error){
+    return "de";
+  }
+}
+
+function saveLanguagePreference(lang){
+  try {
+    localStorage.setItem(LANGUAGE_STORAGE_KEY, lang);
+  } catch(error){}
+}
+
+function setText(id, value){
+  const element = document.getElementById(id);
+  if(element){
+    element.innerText = value;
+  }
+}
+
+function setLanguage(lang){
+  if(!translations[lang]){
+    lang = "de";
+  }
+
+  const t = translations[lang];
+  currentLanguage = lang;
+  saveLanguagePreference(lang);
+  document.documentElement.lang = lang;
+
+  setText("nav-contact", t.navContact);
+  setText("nav-about", t.navAbout);
+  setText("nav-rules", t.navRules);
+  setText("nav-faq", t.navFaq);
+  setText("nav-stories", t.navStories);
+  setText("nav-instagram", t.navInstagram);
+  setText("page-kicker", t.pageKicker);
+  setText("page-title", t.pageTitle);
+  setText("page-intro", t.pageIntro);
+  setText("message-label", t.messageLabel);
+  setText("contact-label", t.contactLabel);
+  setText("attachment-label", t.attachmentLabel);
+  setText("attachment-note", t.attachmentNote);
+  updateContextNote();
+  setText("back-button-text", t.backButton);
+  setText("location-note", t.locationNote);
+  document.getElementById("privacy-note").innerHTML = t.privacyNote;
+  setText("send-button-text", t.sendButton);
+  setText("footer-imprint", t.footerImprint);
+  setText("footer-privacy", t.footerPrivacy);
+
+  document.getElementById("message").placeholder = t.messagePlaceholder;
+  document.getElementById("contact").placeholder = t.contactPlaceholder;
+
+  setText("location-button-text", locationAdded ? t.locationUpdate : t.locationButton);
+
+  document.querySelectorAll(".lang button")
+    .forEach(btn => btn.classList.remove("active"));
+
+  document.querySelector(`.lang button[onclick="setLanguage('${lang}')"]`)
+    .classList.add("active");
+}
+
+function getMessageContextFromUrl(){
+  const params = new URLSearchParams(window.location.search);
+  const context = (params.get("bezug") || params.get("context") || "").trim();
+  return (context || "Generelle Anmerkung").slice(0, 1000);
+}
+
+function updateContextNote(){
+  const note = document.getElementById("context-note");
+  const field = document.getElementById("context");
+  const displayedContext = translations[currentLanguage].contextTitles[messageContext] || messageContext;
+
+  if(field){
+    field.value = messageContext;
+  }
+
+  if(!note){
+    return;
+  }
+
+  note.hidden = false;
+  note.innerText = `${translations[currentLanguage].contextPrefix} ${displayedContext}`;
+}
+
+function shareLocation(){
+  const t = translations[currentLanguage];
+  const locationField = document.getElementById("location");
+  const button = document.getElementById("location-button");
+
+  if(locationRequestInProgress){
+    return;
+  }
+
+  if(!navigator.geolocation){
+    alert(t.locationUnsupported);
+    return;
+  }
+
+  locationRequestInProgress = true;
+  setText("location-button-text", t.locationPending);
+  button.setAttribute("aria-busy", "true");
+
+  const finish = function(){
+    locationRequestInProgress = false;
+    button.removeAttribute("aria-busy");
+    setText("location-button-text", locationAdded ? t.locationUpdate : t.locationButton);
+  };
+
+  const saveLocation = function(position){
+    const latitude = position.coords.latitude;
+    const longitude = position.coords.longitude;
+
+    locationField.value = `https://maps.google.com/?q=${latitude},${longitude}`;
+    locationAdded = true;
+    finish();
+  };
+
+  const showError = function(){
+    if(locationField.value){
+      locationAdded = true;
+      finish();
+      return;
+    }
+
+    finish();
+    alert(t.locationError);
+  };
+
+  const retryWithRelaxedAccuracy = function(error){
+    if(error && error.code === error.PERMISSION_DENIED){
+      alert(t.locationError);
+      finish();
+      return;
+    }
+
+    navigator.geolocation.getCurrentPosition(
+      saveLocation,
+      showError,
+      {
+        enableHighAccuracy:false,
+        timeout:22000,
+        maximumAge:60000
+      }
+    );
+  };
+
+  navigator.geolocation.getCurrentPosition(
+    saveLocation,
+    retryWithRelaxedAccuracy,
+    {
+      enableHighAccuracy:true,
+      timeout:12000,
+      maximumAge:0
+    },
+  );
+}
+
+function goBack(){
+  try {
+    if(document.referrer && new URL(document.referrer).origin === window.location.origin){
+      history.back();
+      return;
+    }
+  } catch(error){
+    // Falls der Browser keinen verwertbaren Referrer liefert.
+  }
+
+  window.location.href = "index.html";
+}
+
+const messageForm = document.getElementById("message-form");
+
+messageForm.addEventListener("submit", async function(event){
+  event.preventDefault();
+
+  const t = translations[currentLanguage];
+  const status = document.getElementById("form-status");
+  const button = document.getElementById("send-button");
+  const buttonText = document.getElementById("send-button-text");
+  const formData = new FormData(messageForm);
+
+  button.disabled = true;
+  buttonText.innerText = t.sending;
+  status.innerHTML = "";
+
+  try {
+    if(window.location.protocol === "file:"){
+      throw new Error("local-file-preview");
+    }
+
+    const response = await fetch("nachricht.php", {
+      method:"POST",
+      body:formData
+    });
+
+    const responseText = await response.text();
+    let result;
+
+    try {
+      result = JSON.parse(responseText);
+    } catch(parseError){
+      throw new Error("invalid-json-response");
+    }
+
+    if(result.success){
+      status.innerHTML = `
+        <div class="status-message status-success">
+          <div>${t.sendSuccess}</div>
+          <button class="status-ok-button"
+                  type="button"
+                  onclick="goBack()">
+            ${t.okBackButton}
+          </button>
+        </div>
+      `;
+      messageForm.reset();
+      locationAdded = false;
+      locationRequestInProgress = false;
+      document.getElementById("location-button").disabled = false;
+      setText("location-button-text", t.locationButton);
+    } else {
+      status.innerHTML = `<div class="status-message status-error">${result.message || t.sendError}</div>`;
+    }
+  } catch(error){
+    const message = error.message === "local-file-preview" ? t.localFileError : t.sendError;
+    status.innerHTML = `<div class="status-message status-error">${message}</div>`;
+  }
+
+  button.disabled = false;
+  buttonText.innerText = t.sendButton;
+});
+
+messageContext = getMessageContextFromUrl();
+setLanguage(getLanguagePreference());
+
+
+function syncMobileNavLabels(){
+  const pairs = [
+    ["nav-contact", "mobile-nav-contact"],
+    ["nav-about", "mobile-nav-about"],
+    ["nav-rules", "mobile-nav-rules"],
+    ["nav-faq", "mobile-nav-faq"],
+    ["nav-stories", "mobile-nav-stories"],
+    ["nav-instagram", "mobile-nav-instagram"]
+  ];
+
+  pairs.forEach(function(pair){
+    const source = document.getElementById(pair[0]);
+    const target = document.getElementById(pair[1]);
+    if(source && target){
+      target.innerText = source.innerText;
+    }
+  });
+
+  const lang = document.documentElement.lang === "en" ? "en" : "de";
+  const title = document.getElementById("mobile-nav-title");
+  const toggle = document.getElementById("mobile-menu-toggle");
+  const close = document.getElementById("mobile-nav-close");
+
+  if(title){
+    title.innerText = "Navigation";
+  }
+
+  if(toggle){
+    toggle.setAttribute("aria-label", lang === "en" ? "Open navigation" : "Navigation öffnen");
+  }
+
+  if(close){
+    close.setAttribute("aria-label", lang === "en" ? "Close navigation" : "Navigation schließen");
+  }
+}
+
+function setMobileNav(open){
+  const panel = document.getElementById("mobile-nav-panel");
+  const scrim = document.getElementById("mobile-nav-scrim");
+  const toggle = document.getElementById("mobile-menu-toggle");
+
+  if(!panel || !scrim || !toggle) return;
+
+  panel.classList.toggle("open", open);
+  scrim.classList.toggle("open", open);
+  document.body.classList.toggle("mobile-nav-open", open);
+  panel.setAttribute("aria-hidden", open ? "false" : "true");
+  toggle.setAttribute("aria-expanded", open ? "true" : "false");
+  scrim.hidden = !open;
+}
+
+function toggleMobileNav(){
+  const panel = document.getElementById("mobile-nav-panel");
+  if(panel){
+    setMobileNav(!panel.classList.contains("open"));
+  }
+}
+
+function initMobileNav(){
+  const toggle = document.getElementById("mobile-menu-toggle");
+  const close = document.getElementById("mobile-nav-close");
+  const scrim = document.getElementById("mobile-nav-scrim");
+
+  if(!toggle || !close || !scrim) return;
+
+  toggle.addEventListener("click", toggleMobileNav);
+  close.addEventListener("click", function(){
+    setMobileNav(false);
+  });
+  scrim.addEventListener("click", function(){
+    setMobileNav(false);
+  });
+  document.querySelectorAll(".mobile-nav-links a").forEach(function(link){
+    link.addEventListener("click", function(){
+      setMobileNav(false);
+    });
+  });
+  document.addEventListener("keydown", function(event){
+    if(event.key === "Escape"){
+      setMobileNav(false);
+    }
+  });
+  window.addEventListener("resize", function(){
+    if(!window.matchMedia("(max-width:920px)").matches){
+      setMobileNav(false);
+    }
+  });
+
+  syncMobileNavLabels();
+}
+
+initMobileNav();
+</script>
+</body>
+</html>

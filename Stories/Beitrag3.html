@@ -1,0 +1,1163 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+  <!-- =========================================================
+       EINZELBEITRAG / IRKA-FIRKA STORIES
+       Datei: Stories/Beitrag3.html
+
+       Bilder für diesen Beitrag:
+       Stories/Stories_Images/
+
+       Empfohlene Bilddateien:
+       - puli-historisch-1947-hundeausstellung-funkturm.jpg
+       - puli-historisch-1965-amsterdam-hundeausstellung.jpg
+       - puli-historisch-1938-fortepan-zeitung.jpg
+
+       Sprachwechsel:
+       - Texte im Objekt "translations" unten bearbeiten.
+       - articleContent enthält den eigentlichen Beitragstext.
+       ========================================================= -->
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Die Geschichte des Puli | Irka‑Firka Stories</title>
+<meta name="description" content="Die Geschichte des Puli: Herkunft, Hütehund-Tradition und historische Spuren dieser besonderen ungarischen Hunderasse.">
+  <link rel="icon" type="image/png" href="../images/favicon.png">
+  <meta name="robots" content="noindex,nofollow,noarchive,nosnippet">
+  <meta name="googlebot" content="noindex,nofollow">
+
+<link rel="stylesheet" href="../assets/fonts/inter/inter.css">
+<link rel="stylesheet" href="../assets/css/site-shared.css">
+
+<style>
+/* =========================================================
+   01. BASIS / VARIABLEN
+   ========================================================= */
+*{margin:0;padding:0;box-sizing:border-box}
+:root{--bg:#17110e;--text:#fff7ef;--muted:#c6b6a8;--accent:#e2c39a;--accent-dark:#b98d62}
+html{scroll-behavior:smooth}
+body{
+  font-family:'Inter',sans-serif;
+  background:linear-gradient(180deg,#3a2a20 0%,#302219 18%,#251a14 42%,#1a120f 72%,#0f0b09 100%);
+  color:var(--text);line-height:1.8;overflow-x:hidden;-webkit-font-smoothing:antialiased
+}
+@media(min-width:921px){body{background:linear-gradient(180deg,#463125 0%,#3a291f 16%,#2b1f18 38%,#1c1410 70%,#0f0b09 100%)}}
+img{max-width:100%;display:block}a{color:inherit;text-decoration:none}a:focus-visible,button:focus-visible,textarea:focus-visible,input:focus-visible{outline:2px solid var(--accent);outline-offset:4px}.container{width:min(1120px,92%);margin:auto}
+
+/* =========================================================
+   02. HEADER / NAVIGATION
+   ========================================================= */
+header{position:fixed;top:18px;left:0;width:100%;padding:0 18px;z-index:1000}
+.header-inner{
+  width:min(1160px,96%);margin:auto;display:flex;justify-content:space-between;align-items:center;gap:22px;
+  padding:7px 22px;border-radius:999px;background:linear-gradient(135deg,rgba(255,255,255,.07),rgba(255,255,255,.015));
+  backdrop-filter:blur(30px);-webkit-backdrop-filter:blur(30px);border:1px solid rgba(255,255,255,.055);
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.07),0 12px 30px rgba(0,0,0,.14)
+}
+.logo{display:flex;align-items:center;justify-content:flex-start;flex:1 1 auto;min-width:0;overflow:hidden}
+.logo img{width:631px;max-width:24vw;max-height:66px;height:auto;object-fit:contain;object-position:left center;transform:translateY(1px);filter:none}
+.nav{display:flex;gap:18px;align-items:center;margin-left:auto;flex-shrink:0}
+.nav a{font-size:.78rem;letter-spacing:.075em;color:var(--muted);transition:.3s ease;position:relative;white-space:nowrap}
+.nav a:hover,.nav a.active{color:var(--text)}
+.nav a::after{content:"";position:absolute;left:0;bottom:-6px;width:0;height:1px;background:var(--accent);transition:.3s ease}
+.nav a:hover::after,.nav a.active::after{width:100%}
+.lang{display:flex;gap:8px;flex-shrink:0}
+.lang button{border:none;background:rgba(255,255,255,.08);color:var(--text);padding:8px 12px;border-radius:999px;font-size:.74rem;letter-spacing:.08em;cursor:pointer;transition:.3s ease}
+.lang button.active,.lang button:hover{background:var(--accent);color:#17110e}
+
+/* =========================================================
+   03. ARTIKEL
+   ========================================================= */
+.glass{background:linear-gradient(145deg,rgba(255,255,255,.09),rgba(255,255,255,.03));border:1px solid rgba(255,255,255,.1);backdrop-filter:blur(24px);-webkit-backdrop-filter:blur(24px);box-shadow:inset 0 1px 0 rgba(255,255,255,.08),0 30px 80px rgba(0,0,0,.22)}
+.button,.secondary-button{display:inline-flex;align-items:center;justify-content:center;gap:12px;padding:17px 34px;border-radius:999px;font-weight:800;transition:.3s ease}
+.button{background:linear-gradient(180deg,var(--accent),var(--accent-dark));color:#17110e}
+.button:hover{transform:translateY(-5px) scale(1.03);box-shadow:0 18px 40px rgba(185,141,98,.35)}
+.secondary-button{padding:17px 28px;background:rgba(255,255,255,.055);border:1px solid rgba(255,255,255,.08);color:var(--muted)}
+.secondary-button:hover{color:var(--text);border-color:rgba(226,195,154,.32);transform:translateY(-4px)}
+.article-section{padding:160px 0 90px}
+.article-shell{max-width:920px;padding:52px;border-radius:44px;margin:auto;overflow:hidden;isolation:isolate;clip-path:inset(0 round 44px)}
+.article-headline-row{
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:24px;
+  margin-bottom:14px;
+}
+
+.article-kicker{
+  display:block;
+  font-size:.78rem;
+  letter-spacing:.18em;
+  text-transform:uppercase;
+  color:var(--accent);
+}
+
+.article-date{
+  display:block;
+  color:var(--muted);
+  font-size:.78rem;
+  letter-spacing:.12em;
+  text-transform:uppercase;
+  white-space:nowrap;
+}
+h1{font-size:clamp(2.45rem,6vw,4.65rem);line-height:.95;letter-spacing:0;color:var(--text);text-shadow:0 18px 32px rgba(0,0,0,.38);margin-bottom:30px}
+.article-intro{color:var(--muted);font-size:1.16rem;line-height:1.95;max-width:760px;margin-bottom:38px}
+.article-meta{display:flex;flex-wrap:wrap;gap:12px;margin-bottom:36px}
+.article-pill{display:inline-flex;align-items:center;justify-content:center;padding:9px 14px;border-radius:999px;background:rgba(226,195,154,.09);border:1px solid rgba(226,195,154,.16);color:var(--accent);font-size:.76rem;letter-spacing:.12em;text-transform:uppercase;font-weight:800}
+.article-image{margin:8px 0 42px;border-radius:32px;overflow:hidden;border:1px solid rgba(255,255,255,.08);box-shadow:0 24px 60px rgba(0,0,0,.28)}
+.article-image img{width:100%;height:auto;object-fit:cover;border-radius:28px 28px 0 0}
+.article-image{
+  background:rgba(23,17,14,0.34);
+}
+
+.article-image img{
+  border-radius:28px 28px 0 0;
+}
+
+.article-caption{
+  display:block;
+  padding:14px 18px 16px;
+  color:#ead4b8;
+  font-size:.9rem;
+  line-height:1.65;
+  font-style:italic;
+  text-align:center;
+  background:rgba(23,17,14,0.42);
+}
+
+.article-image.float-left,
+.article-image.float-right{
+  width:min(44%,380px);
+  margin-top:8px;
+  margin-bottom:28px;
+}
+
+.article-image.float-left{
+  float:left;
+  margin-right:28px;
+}
+
+.article-image.float-right{
+  float:right;
+  margin-left:28px;
+}
+
+.article-content h2{
+  clear:both;
+}
+
+.article-content::after{
+  content:"";
+  display:block;
+  clear:both;
+}
+.article-content{color:var(--muted);font-size:1.06rem;line-height:1.95}
+.article-content h2{color:var(--text);font-size:clamp(1.7rem,3vw,2.4rem);line-height:1.05;letter-spacing:0;margin:44px 0 18px}
+.article-content p{margin-bottom:24px}.article-content strong{color:var(--text)}code{color:#ead4b8}
+.article-note{margin:34px 0;padding:22px 24px;border-radius:24px;background:rgba(226,195,154,.075);border:1px solid rgba(226,195,154,.12);color:#ead4b8}
+.article-message{margin:38px 0 0;padding:28px 0 0;border-top:1px solid rgba(226,195,154,.1);display:flex;align-items:center;justify-content:space-between;gap:18px;flex-wrap:wrap;color:var(--muted);font-size:.98rem;line-height:1.7}.article-message p{margin:0}.article-message .secondary-button{width:auto;padding:12px 22px;font-size:.92rem}
+.article-content h2{
+  clear:both;
+}
+
+.magazine-figure{
+  width:min(42%,360px);
+  margin:4px 0 24px;
+}
+
+.magazine-figure.float-left{
+  float:left;
+  margin-right:30px;
+}
+
+.magazine-figure.float-right{
+  float:right;
+  margin-left:30px;
+}
+
+.magazine-figure.article-image{
+  border-radius:30px;
+}
+
+.magazine-figure img{
+  width:100%;
+  aspect-ratio:4/3;
+  object-fit:cover;
+}
+
+.magazine-figure.square img{
+  aspect-ratio:1/1;
+}
+
+.magazine-figure.portrait img{
+  aspect-ratio:3/4;
+}
+
+.magazine-figure.wide{
+  width:min(48%,420px);
+}
+
+.magazine-figure.wide img{
+  aspect-ratio:16/10;
+}
+
+.magazine-break{
+  clear:both;
+}
+
+.article-content::after{
+  content:"";
+  display:block;
+  clear:both;
+}
+
+
+.source-heading{
+  font-size:clamp(1.18rem,2vw,1.48rem)!important;
+  letter-spacing:0!important;
+  margin-top:52px!important;
+  margin-bottom:12px!important;
+  color:#ead4b8!important;
+  opacity:.9;
+}
+
+.source-list{
+  font-size:.84rem;
+  line-height:1.65;
+  margin:8px 0 24px 1.05rem;
+  color:rgba(198,182,168,.82);
+}
+
+.source-list li{
+  margin-bottom:10px;
+  padding-left:2px;
+}
+
+.source-list a{
+  color:#dcc3a5;
+  text-decoration:underline;
+  text-underline-offset:4px;
+  text-decoration-thickness:1px;
+}
+
+.source-list a:hover{
+  color:var(--accent);
+}
+
+.article-nav{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;margin-top:28px;padding-top:28px;border-top:1px solid rgba(226,195,154,.14)}
+footer{padding:40px 0 60px;text-align:center;color:var(--muted);font-size:.9rem;display:flex;flex-direction:column;gap:10px;align-items:center}footer a:hover{color:var(--accent)}
+
+footer{
+  flex-direction:row;
+  flex-wrap:wrap;
+  justify-content:center;
+  gap:8px 12px;
+}
+
+footer div{
+  flex:0 0 100%;
+}
+
+.footer-separator{
+  color:rgba(226,195,154,0.72);
+}
+@media(max-width:920px){
+  .article-headline-row{
+    align-items:flex-start;
+    flex-direction:column;
+    gap:8px;
+  }
+  .magazine-figure,
+  .magazine-figure.float-left,
+  .magazine-figure.float-right,
+  .magazine-figure.wide{
+    float:none;
+    width:100%;
+    margin:8px 0 34px;
+  }
+
+  .magazine-figure img,
+  .magazine-figure.square img,
+  .magazine-figure.portrait img,
+  .magazine-figure.wide img{
+    aspect-ratio:auto;
+  }
+
+.article-image.float-left,
+  .article-image.float-right{
+    float:none;
+    width:100%;
+    margin:8px 0 34px;
+  }
+
+  .article-caption{
+    padding:14px 18px 18px;
+  }
+
+  .nav{display:none}.logo img{width:347px;max-width:38vw;max-height:49px}
+  .article-section{padding:138px 0 70px}.article-shell{padding:34px;border-radius:34px;clip-path:inset(0 round 34px)}
+  .article-nav{flex-direction:column}.article-nav a,.article-nav span{width:100%}
+}
+@media(max-width:620px){h1{font-size:clamp(2.2rem,12vw,3.35rem)}.button,.secondary-button{width:100%;text-align:center}}
+
+
+.mobile-menu-toggle{
+  display:none;
+  width:26px;
+  height:34px;
+  border:none;
+  border-radius:0;
+  background:transparent;
+  color:var(--accent);
+  cursor:pointer;
+  align-items:center;
+  justify-content:center;
+  flex-shrink:0;
+  padding:0;
+  font-size:1.35rem;
+  line-height:1;
+  font-weight:300;
+  letter-spacing:0;
+  transition:0.3s ease;
+}
+
+.mobile-menu-toggle:hover,
+.mobile-menu-toggle[aria-expanded="true"]{
+  color:var(--text);
+  transform:rotate(45deg);
+}
+
+.mobile-nav-scrim{
+  position:fixed;
+  inset:0;
+  z-index:1400;
+  background:rgba(10,7,6,0.34);
+  opacity:0;
+  pointer-events:none;
+  transition:0.28s ease;
+}
+
+.mobile-nav-panel{
+  position:fixed;
+  left:14px;
+  right:14px;
+  bottom:14px;
+  z-index:1500;
+  padding:18px;
+  border-radius:28px;
+  background:linear-gradient(145deg,rgba(47,34,26,0.82),rgba(18,13,10,0.78));
+  border:1px solid rgba(255,255,255,0.09);
+  box-shadow:0 24px 70px rgba(0,0,0,0.38),inset 0 1px 0 rgba(255,255,255,0.06);
+  backdrop-filter:blur(28px);
+  -webkit-backdrop-filter:blur(28px);
+  transform:translateY(calc(100% + 24px));
+  opacity:0;
+  pointer-events:none;
+  transition:0.34s cubic-bezier(.2,.8,.2,1);
+}
+
+.mobile-nav-panel.open{
+  transform:translateY(0);
+  opacity:1;
+  pointer-events:auto;
+}
+
+.mobile-nav-scrim.open{
+  opacity:1;
+  pointer-events:auto;
+}
+
+.mobile-nav-head{
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:16px;
+  padding:2px 2px 12px;
+  color:var(--accent);
+  font-size:0.72rem;
+  letter-spacing:0.18em;
+  text-transform:uppercase;
+}
+
+.mobile-nav-close{
+  width:36px;
+  height:36px;
+  border:none;
+  border-radius:999px;
+  background:rgba(255,255,255,0.06);
+  color:var(--muted);
+  font-size:1.2rem;
+  line-height:1;
+  cursor:pointer;
+}
+
+.mobile-nav-links{
+  display:grid;
+}
+
+.mobile-nav-links a{
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:18px;
+  min-height:54px;
+  padding:0 2px;
+  border-top:1px solid rgba(255,255,255,0.075);
+  color:var(--text);
+  font-size:1rem;
+  letter-spacing:0.02em;
+}
+
+.mobile-nav-links a::after{
+  content:"";
+  width:6px;
+  height:6px;
+  border-top:1px solid var(--accent);
+  border-right:1px solid var(--accent);
+  transform:rotate(45deg);
+  opacity:0.68;
+}
+
+body.mobile-nav-open{
+  overflow:hidden;
+}
+
+@media(max-width:920px){
+  .mobile-menu-toggle{
+    display:inline-flex;
+  }
+
+  .header-inner{
+    gap:14px;
+    padding:7px 18px;
+  }
+}
+
+@media(max-width:430px){
+  .header-inner{
+    gap:10px;
+    padding:7px 14px;
+  }
+
+  .logo img{
+    max-width:34vw;
+    max-height:44px;
+  }
+
+  .lang{
+    gap:5px;
+  }
+
+  .lang button{
+    padding:7px 10px;
+  }
+}
+
+@media(max-width:620px){.article-message{justify-content:center;text-align:center;gap:12px}.article-message p{flex:0 0 100%}.article-message .secondary-button{width:auto;min-width:126px;padding:10px 18px;font-size:.86rem}}
+</style>
+
+</head>
+
+<body id="top">
+<a class="skip-link" href="#main-content">Zum Inhalt springen</a>
+  <header>
+  <div class="header-inner">
+
+    <a class="logo" href="../index.html" aria-label="Zur Startseite">
+      <img src="../images/irka_firka_logo_gross.png?v=20260521-clean" alt="Irka‑Firka Logo" width="1160" height="366">
+    </a>
+
+    <nav class="nav" aria-label="Hauptnavigation">
+      <a href="../index.html#kontakt" id="nav-contact">Gefunden?</a>
+      <a href="../index.html#about" id="nav-about">Über Irka&#8209;Firka</a>
+      <a href="../regeln.html" id="nav-rules">Umgangstipps</a>
+      <a href="../index.html#faq" id="nav-faq">FAQ</a>
+      <a href="../stories.html" id="nav-stories" class="active" aria-current="page">Stories</a>
+      <a href="../index.html#instagram" id="nav-instagram">Instagram</a>
+    </nav>
+
+    <div class="lang">
+      <button class="active" onclick="setLanguage('de')" aria-label="Sprache Deutsch">DE</button>
+      <button onclick="setLanguage('en')" aria-label="Switch to English">EN</button>
+    </div>
+
+    <button class="mobile-menu-toggle" id="mobile-menu-toggle" type="button" aria-label="Navigation öffnen" aria-expanded="false" aria-controls="mobile-nav-panel">+</button>
+
+  </div>
+</header>
+
+<div class="mobile-nav-scrim" id="mobile-nav-scrim" hidden></div>
+
+<aside class="mobile-nav-panel" id="mobile-nav-panel" aria-hidden="true">
+  <div class="mobile-nav-head">
+    <span id="mobile-nav-title">Navigation</span>
+    <button class="mobile-nav-close" type="button" id="mobile-nav-close" aria-label="Navigation schließen">&times;</button>
+  </div>
+  <nav class="mobile-nav-links" aria-label="Mobile Navigation">
+    <a href="../index.html#kontakt" id="mobile-nav-contact">Gefunden?</a>
+    <a href="../index.html#about" id="mobile-nav-about">Über Irka&#8209;Firka</a>
+    <a href="../regeln.html" id="mobile-nav-rules">Umgangstipps</a>
+    <a href="../index.html#faq" id="mobile-nav-faq">FAQ</a>
+    <a href="../stories.html" id="mobile-nav-stories" aria-current="page">Stories</a>
+    <a href="../index.html#instagram" id="mobile-nav-instagram">Instagram</a>
+  </nav>
+</aside>
+
+
+  <main id="main-content">
+    <section class="article-section">
+      <div class="container">
+        <article class="article-shell glass">
+          <div class="article-headline-row">
+            <span class="article-kicker" id="article-kicker">HISTORIE</span>
+            <span class="article-date" id="article-date">5. Juli 2025</span>
+          </div>
+
+          <h1 id="article-title">Die Geschichte des Puli</h1>
+
+          <p class="article-intro" id="article-intro">
+            Ein kleiner ungarischer Hirtenhund mit großem Charakter, langer Vergangenheit und einem Fell, das man nicht so schnell vergisst.
+          </p>
+
+          <div class="article-content" id="article-content">
+
+          <p>
+            Wer einem Puli begegnet, bleibt meistens zuerst am Fell hängen. Verständlich. Dieser Hund sieht nicht aus, als hätte jemand ihn einfach nur gekämmt und vor die Tür geschickt. Er sieht eher aus wie ein lebendiger Wischmopp mit Meinung, Temperament und erstaunlich viel Selbstbewusstsein.
+          </p>
+
+          <p>
+            Aber genau darin liegt das Missverständnis: Der Puli ist kein kurioser Modehund mit ungewöhnlicher Frisur. Er ist eine alte ungarische Hütehundrasse, deren Geschichte eng mit Schäfern, Herden, weiter Landschaft und harter Arbeit verbunden ist. Sein besonderes Fell ist also nicht bloß Show. Es gehört zu einem Hund, der über Jahrhunderte draußen lebte, mitdachte, Herden bewegte und seinem Menschen ein verlässlicher Partner war.
+          </p>
+
+          <h2>Der ungarische Hirte und sein Puli</h2>
+
+          <figure class="article-image magazine-figure float-right square">
+            <img src="Stories_Images/puli-historie-ungarischer-hirte.jpg"
+                 alt="Illustration eines ungarischen Hirten mit weißem Puli in der Puszta"
+                 loading="lazy"
+                 decoding="async">
+            <figcaption class="article-caption">
+              Der ungarische Hirte und sein Puli: eine Illustration der alten Verbindung zwischen Schäfer, Landschaft und Hütehund.
+            </figcaption>
+          </figure>
+
+          <p>
+            Das Bild vom ungarischen Hirten mit seinem Puli ist fast schon sinnbildlich für diese Rasse. Der Mensch steht in der weiten Landschaft, der Hund direkt an seiner Seite: nicht als Dekoration, sondern als Arbeitspartner. Genau aus dieser Welt kommt der Puli.
+          </p>
+
+          <p>
+            Er war klein genug, um schnell zu sein, mutig genug, um sich durchzusetzen, und klug genug, um nicht für jede Bewegung eine schriftliche Einladung zu benötigen. Ein guter Puli musste beobachten, einschätzen und handeln – oft schneller, als ein Mensch überhaupt rufen konnte.
+          </p>
+
+          <div class="magazine-break"></div>
+
+          <h2>Alte Wurzeln in Ungarn</h2>
+
+          <figure class="article-image magazine-figure float-left">
+            <img src="Stories_Images/puli-historisch-1938-fortepan-zeitung.jpg"
+                 alt="Historische Alltagsszene mit Puli in Ungarn, 1938"
+                 loading="lazy"
+                 decoding="async">
+            <figcaption class="article-caption">
+              Alltagsszene mit Puli, Ungarn, 1938. Foto: FORTEPAN / Fóris Gábor / Vastagh Miklós hagyatéka.
+            </figcaption>
+          </figure>
+
+          <p>
+            Die Wurzeln des Puli reichen weit zurück. Ganz genau lässt sich sein Ursprung heute nicht mehr rekonstruieren. Viele Quellen verbinden ihn mit den alten Magyaren, die aus Asien in das Karpatenbecken kamen und dort ihre Herden, ihre Lebensweise und wohl auch ihre Hunde mitbrachten. Der offizielle FCI-Standard formuliert es vorsichtig: Der Puli ist eine ungarische Hütehundrasse asiatischen Ursprungs, deren Vorfahren wahrscheinlich mit den wandernden Magyaren ins Karpatenbecken kamen.
+          </p>
+
+          <p>
+            Das klingt etwas trocken, bedeutet aber eigentlich: Der Puli ist kein Hund, der gestern erfunden wurde. Er gehört zu einer sehr alten Hirtenkultur. Während große, kräftige Hunde wie Kuvasz oder Komondor eher für den Schutz der Herden zuständig waren, hatte der Puli eine andere Aufgabe: Er war der flinke Arbeiter am Vieh.
+          </p>
+
+          <div class="magazine-break"></div>
+
+          <h2>Ein wertvoller Mitarbeiter der Schäfer</h2>
+
+          <p>
+            Ein Puli musste nicht imposant aussehen. Er musste funktionieren. Für die Schäfer zählte nicht, ob ein Hund hübsch dastand, sondern ob er seine Arbeit machte. Er sollte aufmerksam sein, schnell reagieren, Schafe zusammenhalten, treiben, stoppen und dabei eng mit dem Menschen zusammenarbeiten.
+          </p>
+
+          <p>
+            Ein guter Puli war wertvoll. Sehr wertvoll sogar. Der Deutsche Puli Klub berichtet, dass Schäfer für einen besonders guten Puli früher bis zu einem Jahreseinkommen bezahlen konnten. Das sagt viel über diese Rasse. Ein Puli war kein nettes Extra am Hof. Er war ein echter Mitarbeiter. Einer, der seinen Job verstand und ernst nahm.
+          </p>
+
+          <p>
+            Vielleicht erklärt das auch den alten Satz, der bis heute gern über diese Rasse gesagt wird: „Ein Puli ist kein Hund – er ist ein Puli.“
+          </p>
+
+          <p>
+            Natürlich ist dieser Satz übertrieben. Aber wie viele gute Übertreibungen trifft er einen wahren Kern. Der Puli ist eigen. Er schaut nicht nur zu, er bewertet. Er bewegt sich nicht einfach irgendwie, sondern mit erstaunlicher Wendigkeit. Er ist wachsam, schnell, lebhaft und oft auch ziemlich überzeugt von der eigenen Einschätzung der Lage. Wer mit einem Puli lebt, hat nicht nur einen Hund im Haus, sondern einen kleinen Charakterdarsteller mit eingebautem Hütehund-Erbe.
+          </p>
+
+          <h2>Das Zottenfell hatte einen Zweck</h2>
+
+          <p>
+            Auch das berühmte Fell passt zu dieser Geschichte. Die Zotten sind nicht bloß ein optisches Markenzeichen. Das dichte, schnurige Fell schützte den Hund bei Wind, Wetter, Kälte und Hitze. Es machte ihn widerstandsfähiger für das Leben draußen. Zugleich erschwerte es Raubtieren vermutlich, den Hund ernsthaft zu packen. Unter all den Zotten steckt allerdings kein schwerfälliger Teppich, sondern ein drahtiger, muskulöser, beweglicher Hund.
+          </p>
+
+          <p>
+            Dabei wird ein Puli nicht einfach fertig „mit Zotten“ geboren. Das Welpenfell ist zunächst weich, dicht, wellig oder lockig. Erst später entwickeln sich die typischen Schnüre. Genau dieses Fell macht den Puli unverwechselbar, verlangt aber auch Pflege und Erfahrung. Aus natürlicher Verfilzung sollen schließlich geordnete Zotten entstehen – keine ungepflegten Matten.
+          </p>
+
+          <h2>Vom Arbeitshund zum Rassehund</h2>
+
+          <figure class="article-image magazine-figure float-right wide">
+            <img src="Stories_Images/puli-historisch-1947-hundeausstellung-funkturm.jpg"
+                 alt="Pulis bei einer Hundeausstellung am Berliner Funkturm, 1947"
+                 loading="lazy"
+                 decoding="async">
+            <figcaption class="article-caption">
+              Pulis bei der Preisverteilung einer Hundeausstellung am Berliner Funkturm, Berlin, Juni 1947. Foto: Bundesarchiv.
+            </figcaption>
+          </figure>
+
+          <p>
+            Die organisierte Zucht begann erst viel später, nämlich im frühen 20. Jahrhundert. Eine wichtige Rolle spielte Professor Emil Raitsits, der sich intensiv mit den ungarischen Hirtenhunden beschäftigte und den Puli um 1920 genau beschrieb. Vorher war der Puli vor allem ein praktischer Arbeitshund der Schäfer.
+          </p>
+
+          <p>
+            Nach dem Ersten Weltkrieg verlor Ungarn große Gebiete, und mit ihnen gingen auch viele Herden und viele Pulis verloren. In den 1920er-Jahren versuchte man, die Zucht wieder besser zu organisieren. 1923 wurde der Puli laut United Kennel Club erstmals auf einer Budapester Hundeausstellung gezeigt. Damit trat der frühere Hof- und Herdenarbeiter stärker in die Welt der Ausstellungen und Zuchtbücher ein.
+          </p>
+
+          <div class="magazine-break"></div>
+
+          <h2>Ein kurzer Ausflug zur Polizeiarbeit</h2>
+
+          <p>
+            In den 1930er-Jahren gab es sogar Versuche, den Puli als Polizeihund einzusetzen. Das wirkt aus heutiger Sicht vielleicht überraschend, wenn man zuerst an Zotten und Familienhund denkt. Aber eigentlich passt es: Der Puli ist aufmerksam, gelehrig, wachsam und mutig.
+          </p>
+
+          <p>
+            Der Deutsche Puli Klub berichtet, dass 1933 ein ungarischer Puli bei einem internationalen Polizeihundewettbewerb den ersten Platz belegte. Zeitweise gab es sogar Größenklassen wie den sogenannten „Polizeipuli“. Dauerhaft setzte sich diese Richtung aber nicht durch.
+          </p>
+
+          <h2>Krieg, Verlust und Neubeginn</h2>
+
+          <figure class="article-image magazine-figure float-left portrait">
+            <img src="Stories_Images/puli-historisch-1965-amsterdam-hundeausstellung.jpg"
+                 alt="Puli auf einer internationalen Hundeausstellung in Amsterdam, 1965"
+                 loading="lazy"
+                 decoding="async">
+            <figcaption class="article-caption">
+              Ein Puli auf der Internationalen Hundeausstellung in der RAI Amsterdam, 30. Oktober 1965. Foto: Jack de Nijs / Anefo, Nationaal Archief.
+            </figcaption>
+          </figure>
+
+          <p>
+            Der Zweite Weltkrieg wurde für die Rasse zu einem schweren Einschnitt. Viele Hunde gingen verloren, Zuchtlinien wurden zerstört, und Hunger sowie Arzneimangel erschwerten die Situation zusätzlich. Nach dem Krieg musste die Puli-Zucht in Ungarn mühsam wieder aufgebaut werden.
+          </p>
+
+          <p>
+            Erst ab etwa 1950 ging es langsam wieder aufwärts. Nach der ungarischen Revolution von 1956 konnten auch wieder Hunde ins Ausland exportiert werden. 1960 wurde der Standard neu formuliert, und die Rasse stabilisierte sich wieder.
+          </p>
+
+          <div class="magazine-break"></div>
+
+          <h2>Der Puli heute</h2>
+
+          <p>
+            Heute ist der Puli offiziell als ungarische Hütehundrasse anerkannt. Die FCI führt ihn in der Gruppe der Hüte- und Treibhunde. Der moderne Puli ist längst nicht mehr nur auf den Weiden Ungarns zu Hause. Er lebt heute auch als Familienhund, Sporthund und Begleiter. Aber seine Herkunft hat er nicht abgelegt. Sie steckt noch immer in seinem Wesen.
+          </p>
+
+          <p>
+            Wer einen Puli nur nach seinem Aussehen beurteilt, verpasst also das Beste. Die Zotten sind nur die Verpackung. Darunter steckt ein Hund mit Geschichte, Energie und Köpfchen. Ein Hund, der über viele Generationen dafür gezüchtet wurde, mit Menschen zusammenzuarbeiten und trotzdem selbstständig zu denken. Das macht ihn faszinierend, aber auch anspruchsvoll.
+          </p>
+
+          <p>
+            Ein Puli ist kein Hund für Menschen, die nur eine hübsche Dekoration fürs Sofa suchen. Er möchte beschäftigt werden. Er möchte verstanden werden. Und vermutlich möchte er auch gelegentlich erklären, dass er die Situation längst besser eingeschätzt hat als alle anderen im Raum.
+          </p>
+
+          <h2>Berühmte Puli-Menschen</h2>
+
+          <p>
+            Dass der Puli kein Hund für völlige Unauffälligkeit ist, zeigt sich auch an einigen bekannten Menschen, die mit dieser Rasse verbunden waren oder sind. Heinz Rühmann besaß einen schwarzen Puli-Rüden namens Arpad, Thomas Gottschalk wird mit einem weißen Puli in Verbindung gebracht, und Mark Zuckerbergs weißer Puli Beast wurde im Internet fast selbst zum kleinen Star.
+          </p>
+
+          <p>
+            Auch in der Literatur tauchen Pulik immer wieder auf. Der amerikanische Schriftsteller T. C. Boyle lebte mit seiner Puli-Hündin Ilka, die 2026 gestorben ist; in einem Interview wurde sie ausdrücklich als ungarischer Puli vorgestellt. Und der Science-Fiction-Autor Harlan Ellison hatte mit Ahbhu einen Puli, der ihn literarisch inspirierte.
+          </p>
+
+          <p>
+            Man könnte also sagen: Der Puli ist selten – aber wenn er auftaucht, dann gerne mit Auftritt.
+          </p>
+
+          <h2>Ein Stück ungarische Hirtenkultur</h2>
+
+          <p>
+            Gerade deshalb ist seine Geschichte so spannend. Der Puli ist nicht einfach ein ungewöhnlich aussehender Hund. Er ist ein Stück ungarischer Hirtenkultur auf vier Beinen: flink, wachsam, eigensinnig, treu und mit einem Fell, das man nicht so schnell vergisst.
+          </p>
+
+          <p>
+            Vielleicht ist das der Kern seiner Faszination. Der Puli sieht aus wie kein anderer Hund, aber er ist nicht nur wegen seines Aussehens besonders. Seine Geschichte erklärt, warum er so ist, wie er ist: ein kleiner, mutiger Hirtenhund mit wachem Kopf, großem Charakter und einer sehr eigenen Vorstellung davon, wie die Welt zu funktionieren hat.
+          </p>
+
+          <h2 class="source-heading">Textquellen</h2>
+
+          <ul class="source-list">
+            <li>Deutscher Puli Klub: <a href="https://www.puli.de/hunderasse-puli-hund/die-geschichte-des-puli/" target="_blank" rel="noopener noreferrer">Die Geschichte des Puli</a></li>
+            <li>FCI: <a href="https://www.fci.be/Nomenclature/Standards/055g01-en.pdf" target="_blank" rel="noopener noreferrer">Offizieller Puli-Standard Nr. 55</a></li>
+            <li>Hungária Puli Klub: <a href="https://puli.hu/en/standard/" target="_blank" rel="noopener noreferrer">Puli-Standard und historischer Überblick</a></li>
+            <li>American Kennel Club: <a href="https://www.akc.org/expert-advice/dog-breeds/puli-history/" target="_blank" rel="noopener noreferrer">Puli History: How the Ancient Hungarian Sheepdog Became Corded</a></li>
+            <li>American Kennel Club: <a href="https://www.akc.org/dog-breeds/puli/" target="_blank" rel="noopener noreferrer">Puli Dog Breed Information</a></li>
+            <li>United Kennel Club: <a href="https://www.ukcdogs.com/puli" target="_blank" rel="noopener noreferrer">Puli Breed Standard / History</a></li>
+            <li>Reuters: <a href="https://www.reuters.com/article/markets/hungarian-dogs-draw-celebrity-interest-but-no-money-idUSL6N0GT2M6/" target="_blank" rel="noopener noreferrer">Hungarian dogs draw celebrity interest, but no money</a></li>
+            <li>brand eins: <a href="https://www.brandeins.de/magazine/brand-eins-wirtschaftsmagazin/2019/unabhaengigkeit/t-c-boyle-wer-mir-folgen-will-soll-das-gerne-tun" target="_blank" rel="noopener noreferrer">Interview mit T. C. Boyle</a></li>
+            <li>Animal Fair: <a href="https://animalfair.com/furry-muse-renowned-writers-four-legged-inspirations/" target="_blank" rel="noopener noreferrer">Furry Muse – Renowned Writers and Their Four-legged Inspirations</a></li>
+            <li>Animal Fair: <a href="https://animalfair.com/ahbhu-passing-mans-inspiration-friend/" target="_blank" rel="noopener noreferrer">AHBHU – The Passing of One Man’s Inspiration and Best Friend</a></li>
+          </ul>
+
+          <h2 class="source-heading">Bildnachweise</h2>
+
+          <ul class="source-list">
+            <li>Illustration „Der ungarische Hirte und sein Puli“: eigenes/hochgeladenes Bild, für die Website als JPG optimiert.</li>
+            <li>Historische Alltagsszene mit Puli, Ungarn, 1938: <a href="https://mandadb.hu/tetel/913553" target="_blank" rel="noopener noreferrer">FORTEPAN / Fóris Gábor / Vastagh Miklós hagyatéka</a>, Bildnr. 226437, CC BY-SA. Bearbeitung: für die Website verkleinert und komprimiert.</li>
+            <li>Pulis bei der Preisverteilung einer Hundeausstellung am Berliner Funkturm, Berlin, Juni 1947: <a href="https://commons.wikimedia.org/wiki/File:Bundesarchiv_Bild_183-2005-0626-517,_Berlin,_Hundeausstellung_am_Funkturm.jpg" target="_blank" rel="noopener noreferrer">Bundesarchiv, Bild 183-2005-0626-517</a>, CC-BY-SA 3.0 DE. Bearbeitung: für die Website verkleinert und komprimiert.</li>
+            <li>Puli auf der Internationalen Hundeausstellung in der RAI Amsterdam, 30. Oktober 1965: <a href="https://commons.wikimedia.org/wiki/File:Vrouw_terwijl_ze_een_Hongaarse_herdershond_van_het_Puli-ras_toont,_Bestanddeelnr_918-3858.jpg" target="_blank" rel="noopener noreferrer">Jack de Nijs / Anefo, Nationaal Archief</a>, CC0 1.0, via Wikimedia Commons. Bearbeitung: für die Website verkleinert und komprimiert.</li>
+          </ul>
+          </div>
+
+          <div class="article-message">
+            <p id="article-message-text">Hast du Gedanken zu diesem Beitrag? Dann schreibe doch eine Nachricht.</p>
+            <a class="secondary-button" href="../nachricht.html?bezug=Die%20Geschichte%20des%20Puli" id="article-message-button">Nachricht</a>
+          </div>
+
+          <div class="article-nav">
+            <a class="secondary-button" href="Beitrag2.html" id="prev-link">Vorheriger Beitrag</a>
+            <a class="button" href="../stories.html" id="back-board">Zur Pinnwand</a>
+            <a class="secondary-button" href="Beitrag4.html" id="next-link">Nächster Beitrag</a>
+          </div>
+        </article>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+  <div>© 2026</div>
+  <a href="../impressum.html#impressum" id="footer-imprint">Impressum</a>
+  <span class="footer-separator" aria-hidden="true">·</span>
+  <a href="../impressum.html#datenschutz" id="footer-privacy">Datenschutz</a>
+</footer>
+
+  <script>
+    /* =========================================================
+       SPRACHWECHSEL FÜR EINZELBEITRAG
+       articleContent darf HTML enthalten.
+       ========================================================= */
+
+    const translations = {
+      de:{
+        pageTitle:"Die Geschichte des Puli | Irka‑Firka Stories",
+
+        navContact:"Gefunden?",
+        navAbout:"Über Irka‑Firka",
+        navRules:"Umgangstipps",
+        navFaq:"FAQ",
+        navStories:"Stories",
+        navInstagram:"Instagram",
+
+        kicker:"HISTORIE",
+        date:"5. Juli 2025",
+        title:"Die Geschichte des Puli",
+        intro:"Ein kleiner ungarischer Hirtenhund mit großem Charakter, langer Vergangenheit und einem Fell, das man nicht so schnell vergisst.",
+        articleContent:document.getElementById("article-content").innerHTML,
+
+        previous:"Vorheriger Beitrag",
+        next:"Nächster Beitrag",
+        backBoard:"Zur Pinnwand",
+        articleMessageText:"Hast du Gedanken zu diesem Beitrag? Dann schreibe doch eine Nachricht.",
+        articleMessageButton:"Nachricht",
+        footerImprint:"Impressum",
+    footerPrivacy:"Datenschutz"
+      },
+
+      en:{
+        pageTitle:"The history of the Puli | Irka‑Firka Stories",
+
+        navContact:"Found him?",
+        navAbout:"About Irka‑Firka",
+        navRules:"Interaction tips",
+        navFaq:"FAQ",
+        navStories:"Stories",
+        navInstagram:"Instagram",
+
+        kicker:"HISTORY",
+        date:"July 5, 2025",
+        title:"The history of the Puli",
+        intro:"A small Hungarian herding dog with a big character, a long past and a coat no one forgets quickly.",
+        articleContent:`
+
+          <p>
+            Anyone who meets a Puli usually notices the coat first. Understandably so. This dog does not look as if someone simply brushed him and sent him out the door. He looks more like a living mop with opinions, temperament and an astonishing amount of self-confidence.
+          </p>
+
+          <p>
+            But that is exactly where the misunderstanding begins: the Puli is not a curious fashion dog with an unusual hairstyle. He is an old Hungarian herding breed whose history is closely connected with shepherds, flocks, open countryside and hard work. His special coat is not just for show. It belongs to a dog that spent centuries outdoors, thinking along, moving livestock and working as a reliable partner to his human.
+          </p>
+
+          <h2>The Hungarian shepherd and his Puli</h2>
+
+          <figure class="article-image magazine-figure float-right square">
+            <img src="Stories_Images/puli-historie-ungarischer-hirte.jpg"
+                 alt="Illustration of a Hungarian shepherd with a white Puli in the Puszta"
+                 loading="lazy"
+                 decoding="async">
+            <figcaption class="article-caption">
+              The Hungarian shepherd and his Puli: an illustration of the old bond between shepherd, landscape and herding dog.
+            </figcaption>
+          </figure>
+
+          <p>
+            The image of a Hungarian shepherd with his Puli is almost symbolic of the breed. The human stands in the wide landscape, the dog right at his side: not as decoration, but as a working partner. This is exactly the world the Puli comes from.
+          </p>
+
+          <p>
+            He was small enough to be fast, brave enough to hold his ground, and clever enough not to need a written invitation for every movement. A good Puli had to observe, assess and act — often faster than a human could even call.
+          </p>
+
+          <div class="magazine-break"></div>
+
+          <h2>Old roots in Hungary</h2>
+
+          <figure class="article-image magazine-figure float-left">
+            <img src="Stories_Images/puli-historisch-1938-fortepan-zeitung.jpg"
+                 alt="Historic everyday scene with a Puli in Hungary, 1938"
+                 loading="lazy"
+                 decoding="async">
+            <figcaption class="article-caption">
+              Everyday scene with a Puli, Hungary, 1938. Photo: FORTEPAN / Fóris Gábor / Vastagh Miklós hagyatéka.
+            </figcaption>
+          </figure>
+
+          <p>
+            The roots of the Puli reach far back into history. His exact origin can no longer be reconstructed with certainty. Many sources connect him with the old Magyars, who came from Asia into the Carpathian Basin and brought their flocks, their way of life and probably their dogs with them. The official FCI standard phrases this carefully: the Puli is a Hungarian herding breed of Asiatic origin whose ancestors most probably came to the Carpathian Basin with the migrating Magyars.
+          </p>
+
+          <p>
+            That may sound rather dry, but it really means this: the Puli is not a dog that appeared yesterday. He belongs to a very old shepherding culture. While large, powerful dogs such as the Kuvasz or Komondor were more responsible for guarding the flocks, the Puli had another job: he was the agile worker around the livestock.
+          </p>
+
+          <div class="magazine-break"></div>
+
+          <h2>A valuable helper for shepherds</h2>
+
+          <p>
+            A Puli did not have to look imposing. He had to work. For shepherds, what mattered was not whether a dog stood beautifully, but whether he did his job. He had to be attentive, react quickly, keep sheep together, drive them, stop them and still work closely with the human.
+          </p>
+
+          <p>
+            A good Puli was valuable. Very valuable, in fact. The German Puli Club reports that shepherds were once willing to pay up to a full year's income for an especially good Puli. That says a great deal about this breed. A Puli was not a nice extra on the farm. He was a real co-worker, one who understood his job and took it seriously.
+          </p>
+
+          <p>
+            Perhaps that also explains the old saying still often used about the breed: “A Puli is not a dog – he is a Puli.”
+          </p>
+
+          <p>
+            Of course, that sentence is exaggerated. But like many good exaggerations, it contains a true core. The Puli has character. He does not merely watch; he assesses. He does not move just somehow, but with remarkable agility. He is alert, quick, lively and often quite convinced of his own view of the situation. Anyone living with a Puli does not simply have a dog at home, but a small character actor with built-in herding heritage.
+          </p>
+
+          <h2>The corded coat had a purpose</h2>
+
+          <p>
+            The famous coat also fits this history. The cords are not merely a visual trademark. The dense, corded coat protected the dog from wind, weather, cold and heat. It made him more resilient for outdoor life. At the same time, it probably made it harder for predators to get a proper grip on him. Under all those cords, however, there is no clumsy carpet, but a wiry, muscular and agile dog.
+          </p>
+
+          <p>
+            A Puli is not simply born “finished” with cords. The puppy coat is first soft, dense, wavy or curly. Only later do the typical cords develop. This coat makes the Puli unmistakable, but it also requires care and experience. Natural matting should become orderly cords — not neglected mats.
+          </p>
+
+          <h2>From working dog to pedigree dog</h2>
+
+          <figure class="article-image magazine-figure float-right wide">
+            <img src="Stories_Images/puli-historisch-1947-hundeausstellung-funkturm.jpg"
+                 alt="Pulis at a dog show near the Berlin Funkturm, 1947"
+                 loading="lazy"
+                 decoding="async">
+            <figcaption class="article-caption">
+              Pulik during the award ceremony at a dog show near the Berlin Funkturm, June 1947. Photo: German Federal Archives.
+            </figcaption>
+          </figure>
+
+          <p>
+            Organized breeding began much later, in the early 20th century. Professor Emil Raitsits played an important role: he studied the Hungarian herding dogs closely and described the Puli in detail around 1920. Before that, the Puli had mainly been a practical working dog for shepherds.
+          </p>
+
+          <p>
+            After the First World War, Hungary lost large territories, and with them many flocks and many Pulik. In the 1920s, efforts were made to organize breeding more effectively. According to the United Kennel Club, the Puli was first shown at a dog show in Budapest in 1923. This marked his gradual move from farm and flock into the world of shows and studbooks.
+          </p>
+
+          <div class="magazine-break"></div>
+
+          <h2>A brief excursion into police work</h2>
+
+          <p>
+            In the 1930s, there were even attempts to use the Puli as a police dog. From today's perspective this may seem surprising if one first thinks of cords and family dogs. But in fact it fits: the Puli is attentive, teachable, watchful and brave.
+          </p>
+
+          <p>
+            The German Puli Club reports that in 1933 a Hungarian Puli won first place at an international police dog competition. For a time, there were even size categories including the so-called “police Puli”. In the long run, however, this direction did not become established.
+          </p>
+
+          <h2>War, loss and a new beginning</h2>
+
+          <figure class="article-image magazine-figure float-left portrait">
+            <img src="Stories_Images/puli-historisch-1965-amsterdam-hundeausstellung.jpg"
+                 alt="A Puli at an international dog show in Amsterdam, 1965"
+                 loading="lazy"
+                 decoding="async">
+            <figcaption class="article-caption">
+              A Puli at the International Dog Show at the RAI Amsterdam, October 30, 1965. Photo: Jack de Nijs / Anefo, Nationaal Archief.
+            </figcaption>
+          </figure>
+
+          <p>
+            The Second World War was a severe setback for the breed. Many dogs were lost, breeding lines were destroyed, and hunger as well as a lack of medicine made the situation even harder. After the war, Puli breeding in Hungary had to be rebuilt with difficulty.
+          </p>
+
+          <p>
+            From around 1950 onward, things slowly improved. After the Hungarian Revolution of 1956, dogs could once again be exported. In 1960 the standard was reformulated, and the breed gradually stabilized.
+          </p>
+
+          <div class="magazine-break"></div>
+
+          <h2>The Puli today</h2>
+
+          <p>
+            Today the Puli is officially recognized as a Hungarian herding breed. The FCI lists him among the herding and cattle dogs. The modern Puli is no longer found only on the pastures of Hungary. He now lives as a family dog, sport dog and companion. But he has not shed his origins. They are still part of his nature.
+          </p>
+
+          <p>
+            Anyone who judges a Puli only by his appearance misses the best part. The cords are only the packaging. Underneath is a dog with history, energy and brains — a dog bred over many generations to work with humans while still thinking independently. That makes him fascinating, but also demanding.
+          </p>
+
+          <p>
+            A Puli is not a dog for people who merely want a pretty decoration for the sofa. He wants to be kept busy. He wants to be understood. And he will probably also occasionally explain that he has assessed the situation better than everyone else in the room.
+          </p>
+
+          <h2>Famous Puli people</h2>
+
+          <p>
+            The fact that the Puli is not a dog for complete inconspicuousness is also shown by some well-known people connected with the breed. German actor Heinz Rühmann owned a black male Puli named Arpad, Thomas Gottschalk has been linked with a white Puli, and Mark Zuckerberg's white Puli Beast almost became a small internet star in his own right.
+          </p>
+
+          <p>
+            Pulik also appear in literature. The American writer T. C. Boyle lived with his Puli bitch Ilka, who died in 2026; in an interview she was explicitly introduced as a Hungarian Puli. And science-fiction writer Harlan Ellison had a Puli named Ahbhu, who inspired him literarily.
+          </p>
+
+          <p>
+            One might say: the Puli is rare — but when he appears, he tends to make an entrance.
+          </p>
+
+          <h2>A piece of Hungarian shepherding culture</h2>
+
+          <p>
+            That is precisely why his history is so interesting. The Puli is not simply an unusual-looking dog. He is a piece of Hungarian shepherding culture on four legs: agile, alert, headstrong, loyal and equipped with a coat that is not easily forgotten.
+          </p>
+
+          <p>
+            Perhaps that is the core of his fascination. The Puli looks like no other dog, but he is not special only because of his appearance. His history explains why he is the way he is: a small, brave herding dog with a sharp mind, a big character and a very personal idea of how the world should work.
+          </p>
+
+          <h2 class="source-heading">Text sources</h2>
+
+          <ul class="source-list">
+            <li>German Puli Club: <a href="https://www.puli.de/hunderasse-puli-hund/die-geschichte-des-puli/" target="_blank" rel="noopener noreferrer">Die Geschichte des Puli</a></li>
+            <li>FCI: <a href="https://www.fci.be/Nomenclature/Standards/055g01-en.pdf" target="_blank" rel="noopener noreferrer">Official Puli Standard No. 55</a></li>
+            <li>Hungária Puli Klub: <a href="https://puli.hu/en/standard/" target="_blank" rel="noopener noreferrer">Puli standard and historical overview</a></li>
+            <li>American Kennel Club: <a href="https://www.akc.org/expert-advice/dog-breeds/puli-history/" target="_blank" rel="noopener noreferrer">Puli History: How the Ancient Hungarian Sheepdog Became Corded</a></li>
+            <li>American Kennel Club: <a href="https://www.akc.org/dog-breeds/puli/" target="_blank" rel="noopener noreferrer">Puli Dog Breed Information</a></li>
+            <li>United Kennel Club: <a href="https://www.ukcdogs.com/puli" target="_blank" rel="noopener noreferrer">Puli Breed Standard / History</a></li>
+            <li>Reuters: <a href="https://www.reuters.com/article/markets/hungarian-dogs-draw-celebrity-interest-but-no-money-idUSL6N0GT2M6/" target="_blank" rel="noopener noreferrer">Hungarian dogs draw celebrity interest, but no money</a></li>
+            <li>brand eins: <a href="https://www.brandeins.de/magazine/brand-eins-wirtschaftsmagazin/2019/unabhaengigkeit/t-c-boyle-wer-mir-folgen-will-soll-das-gerne-tun" target="_blank" rel="noopener noreferrer">Interview with T. C. Boyle</a></li>
+            <li>Animal Fair: <a href="https://animalfair.com/furry-muse-renowned-writers-four-legged-inspirations/" target="_blank" rel="noopener noreferrer">Furry Muse – Renowned Writers and Their Four-legged Inspirations</a></li>
+            <li>Animal Fair: <a href="https://animalfair.com/ahbhu-passing-mans-inspiration-friend/" target="_blank" rel="noopener noreferrer">AHBHU – The Passing of One Man’s Inspiration and Best Friend</a></li>
+          </ul>
+
+          <h2 class="source-heading">Image credits</h2>
+
+          <ul class="source-list">
+            <li>Illustration “The Hungarian shepherd and his Puli”: own/uploaded image, optimized as JPG for the website.</li>
+            <li>Historic everyday scene with a Puli, Hungary, 1938: <a href="https://mandadb.hu/tetel/913553" target="_blank" rel="noopener noreferrer">FORTEPAN / Fóris Gábor / Vastagh Miklós hagyatéka</a>, image no. 226437, CC BY-SA. Edited: resized and compressed for the website.</li>
+            <li>Pulik during the award ceremony at a dog show near the Berlin Funkturm, June 1947: <a href="https://commons.wikimedia.org/wiki/File:Bundesarchiv_Bild_183-2005-0626-517,_Berlin,_Hundeausstellung_am_Funkturm.jpg" target="_blank" rel="noopener noreferrer">Bundesarchiv, Bild 183-2005-0626-517</a>, CC-BY-SA 3.0 DE. Edited: resized and compressed for the website.</li>
+            <li>Puli at the International Dog Show at the RAI Amsterdam, October 30, 1965: <a href="https://commons.wikimedia.org/wiki/File:Vrouw_terwijl_ze_een_Hongaarse_herdershond_van_het_Puli-ras_toont,_Bestanddeelnr_918-3858.jpg" target="_blank" rel="noopener noreferrer">Jack de Nijs / Anefo, Nationaal Archief</a>, CC0 1.0, via Wikimedia Commons. Edited: resized and compressed for the website.</li>
+          </ul>
+
+
+
+
+        `,
+
+        previous:"Previous post",
+        next:"Next post",
+        backBoard:"Back to pinboard",
+        articleMessageText:"Do you have thoughts about this post? Feel free to send a message.",
+        articleMessageButton:"Message",
+        footerImprint:"Imprint",
+    footerPrivacy:"Privacy"
+      }
+    };
+
+    function setText(id, value){
+      const element = document.getElementById(id);
+      if(element) element.innerText = value;
+    }
+
+    function setHTML(id, value){
+      const element = document.getElementById(id);
+      if(element) element.innerHTML = value;
+    }
+
+    const LANGUAGE_STORAGE_KEY = "irkaLanguage";
+
+function getLanguagePreference(){
+  try {
+    const lang = localStorage.getItem(LANGUAGE_STORAGE_KEY);
+    return translations[lang] ? lang : "de";
+  } catch(error){
+    return "de";
+  }
+}
+
+function saveLanguagePreference(lang){
+  try {
+    localStorage.setItem(LANGUAGE_STORAGE_KEY, lang);
+  } catch(error){}
+}
+
+function setLanguage(lang){
+  if(!translations[lang]){
+    lang = "de";
+  }
+
+  const t = translations[lang];
+  saveLanguagePreference(lang);
+
+      document.documentElement.lang = lang;
+      document.title = t.pageTitle;
+
+      setText("nav-contact", t.navContact);
+      setText("nav-about", t.navAbout);
+      setText("nav-rules", t.navRules);
+      setText("nav-faq", t.navFaq);
+      setText("nav-stories", t.navStories);
+      setText("nav-instagram", t.navInstagram);
+
+      setText("article-kicker", t.kicker);
+      setText("article-date", t.date);
+      setText("article-title", t.title);
+      setText("article-intro", t.intro);
+      setHTML("article-content", t.articleContent);
+
+      setText("prev-link", t.previous);
+      setText("next-link", t.next);
+      setText("back-board", t.backBoard);
+      setText("article-message-text", t.articleMessageText);
+      setText("article-message-button", t.articleMessageButton);
+      setText("footer-imprint", t.footerImprint);
+  setText("footer-privacy", t.footerPrivacy);
+
+      document.querySelectorAll(".lang button")
+        .forEach(btn => btn.classList.remove("active"));
+
+      document.querySelector(`.lang button[onclick="setLanguage('${lang}')"]`)
+        .classList.add("active");
+    }
+    setLanguage(getLanguagePreference());
+  
+
+function syncMobileNavLabels(){
+  const pairs = [
+    ["nav-contact", "mobile-nav-contact"],
+    ["nav-about", "mobile-nav-about"],
+    ["nav-rules", "mobile-nav-rules"],
+    ["nav-faq", "mobile-nav-faq"],
+    ["nav-stories", "mobile-nav-stories"],
+    ["nav-instagram", "mobile-nav-instagram"]
+  ];
+
+  pairs.forEach(function(pair){
+    const source = document.getElementById(pair[0]);
+    const target = document.getElementById(pair[1]);
+    if(source && target){
+      target.innerText = source.innerText;
+    }
+  });
+
+  const lang = document.documentElement.lang === "en" ? "en" : "de";
+  const title = document.getElementById("mobile-nav-title");
+  const toggle = document.getElementById("mobile-menu-toggle");
+  const close = document.getElementById("mobile-nav-close");
+
+  if(title){
+    title.innerText = "Navigation";
+  }
+
+  if(toggle){
+    toggle.setAttribute("aria-label", lang === "en" ? "Open navigation" : "Navigation öffnen");
+  }
+
+  if(close){
+    close.setAttribute("aria-label", lang === "en" ? "Close navigation" : "Navigation schließen");
+  }
+}
+
+function setMobileNav(open){
+  const panel = document.getElementById("mobile-nav-panel");
+  const scrim = document.getElementById("mobile-nav-scrim");
+  const toggle = document.getElementById("mobile-menu-toggle");
+
+  if(!panel || !scrim || !toggle) return;
+
+  panel.classList.toggle("open", open);
+  scrim.classList.toggle("open", open);
+  document.body.classList.toggle("mobile-nav-open", open);
+  panel.setAttribute("aria-hidden", open ? "false" : "true");
+  toggle.setAttribute("aria-expanded", open ? "true" : "false");
+  scrim.hidden = !open;
+}
+
+function toggleMobileNav(){
+  const panel = document.getElementById("mobile-nav-panel");
+  if(panel){
+    setMobileNav(!panel.classList.contains("open"));
+  }
+}
+
+function initMobileNav(){
+  const toggle = document.getElementById("mobile-menu-toggle");
+  const close = document.getElementById("mobile-nav-close");
+  const scrim = document.getElementById("mobile-nav-scrim");
+
+  if(!toggle || !close || !scrim) return;
+
+  toggle.addEventListener("click", toggleMobileNav);
+  close.addEventListener("click", function(){
+    setMobileNav(false);
+  });
+  scrim.addEventListener("click", function(){
+    setMobileNav(false);
+  });
+  document.querySelectorAll(".mobile-nav-links a").forEach(function(link){
+    link.addEventListener("click", function(){
+      setMobileNav(false);
+    });
+  });
+  document.addEventListener("keydown", function(event){
+    if(event.key === "Escape"){
+      setMobileNav(false);
+    }
+  });
+  window.addEventListener("resize", function(){
+    if(!window.matchMedia("(max-width:920px)").matches){
+      setMobileNav(false);
+    }
+  });
+
+  syncMobileNavLabels();
+}
+
+initMobileNav();
+</script>
+</body>
+</html>

@@ -1,0 +1,1939 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Umgangstipps | Irka‑Firka</title>
+<meta name="description" content="Umgangstipps für Begegnungen mit Irka-Firka: ruhig bleiben, Abstand respektieren und Puli-Eigenheiten besser verstehen.">
+
+<link rel="icon" type="image/png" href="images/favicon.png">
+
+<meta name="robots" content="noindex,nofollow,noarchive,nosnippet">
+<meta name="googlebot" content="noindex,nofollow">
+
+<link rel="stylesheet" href="assets/fonts/inter/inter.css">
+<link rel="stylesheet" href="assets/fontawesome/css/all.min.css">
+<link rel="stylesheet" href="assets/css/site-shared.css">
+
+<style>
+*{
+  margin:0;
+  padding:0;
+  box-sizing:border-box;
+}
+
+:root{
+  --bg:#17110e;
+  --text:#fff7ef;
+  --muted:#c6b6a8;
+  --accent:#e2c39a;
+  --accent-dark:#b98d62;
+  --line-progress:0%;
+}
+
+html{
+  scroll-behavior:smooth;
+}
+
+body{
+  font-family:'Inter',sans-serif;
+  background:
+    linear-gradient(
+      180deg,
+      #3a2a20 0%,
+      #302219 18%,
+      #251a14 42%,
+      #1a120f 72%,
+      #0f0b09 100%
+    );
+  color:var(--text);
+  line-height:1.7;
+  overflow-x:hidden;
+  -webkit-font-smoothing:antialiased;
+}
+
+@media(min-width:921px){
+  body{
+    background:
+      linear-gradient(
+        180deg,
+        #463125 0%,
+        #3a291f 16%,
+        #2b1f18 38%,
+        #1c1410 70%,
+        #0f0b09 100%
+      );
+  }
+}
+
+img{
+  max-width:100%;
+  display:block;
+}
+a:focus-visible,
+button:focus-visible,
+textarea:focus-visible,
+input:focus-visible{
+  outline:2px solid var(--accent);
+  outline-offset:4px;
+}
+
+
+a{
+  color:inherit;
+  text-decoration:none;
+}
+
+.container{
+  width:min(1120px,92%);
+  margin:auto;
+}
+
+/* HEADER */
+
+header{
+  position:fixed;
+  top:18px;
+  left:0;
+  width:100%;
+  padding:0 18px;
+  z-index:1000;
+}
+
+.header-inner{
+  width:min(1160px,96%);
+  margin:auto;
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  gap:22px;
+  padding:7px 22px;
+  border-radius:999px;
+  background:
+    linear-gradient(
+      135deg,
+      rgba(255,255,255,0.07),
+      rgba(255,255,255,0.015)
+    );
+  backdrop-filter:blur(30px);
+  -webkit-backdrop-filter:blur(30px);
+  border:1px solid rgba(255,255,255,0.055);
+  box-shadow:
+    inset 0 1px 0 rgba(255,255,255,0.07),
+    0 12px 30px rgba(0,0,0,0.14);
+}
+
+.logo{
+  display:flex;
+  align-items:center;
+  justify-content:flex-start;
+  flex:1 1 auto;
+  min-width:0;
+  overflow:hidden;
+}
+
+.logo img{
+  width:631px;
+  max-width:24vw;
+  max-height:66px;
+  height:auto;
+  object-fit:contain;
+  object-position:left center;
+  display:block;
+  transform:translateY(1px);
+  filter:none;
+}
+
+.nav{
+  display:flex;
+  gap:18px;
+  align-items:center;
+  margin-left:auto;
+  flex-shrink:0;
+}
+
+.nav a{
+  font-size:0.78rem;
+  letter-spacing:0.075em;
+  color:var(--muted);
+  transition:0.3s ease;
+  position:relative;
+  white-space:nowrap;
+}
+
+.nav a:hover,
+.nav a.active{
+  color:var(--text);
+}
+
+.nav a::after{
+  content:"";
+  position:absolute;
+  left:0;
+  bottom:-6px;
+  width:0;
+  height:1px;
+  background:var(--accent);
+  transition:0.3s ease;
+}
+
+.nav a:hover::after,
+.nav a.active::after{
+  width:100%;
+}
+
+.lang{
+  display:flex;
+  gap:8px;
+  flex-shrink:0;
+}
+
+.lang button{
+  border:none;
+  background:rgba(255,255,255,0.08);
+  color:var(--text);
+  padding:8px 12px;
+  border-radius:999px;
+  font-size:0.74rem;
+  letter-spacing:0.08em;
+  cursor:pointer;
+  transition:0.3s ease;
+}
+
+.lang button.active,
+.lang button:hover{
+  background:var(--accent);
+  color:#17110e;
+}
+
+/* GENERAL */
+
+section{
+  padding:110px 0;
+}
+
+.section-title{
+  margin-bottom:42px;
+}
+
+.section-title span{
+  display:block;
+  font-size:0.78rem;
+  letter-spacing:0.18em;
+  text-transform:uppercase;
+  color:var(--accent);
+  margin-bottom:12px;
+}
+
+.section-title h1,
+.section-title h2{
+  font-size:clamp(2.8rem,7vw,5.6rem);
+  letter-spacing:0;
+  line-height:0.95;
+  color:var(--text);
+  text-shadow:0 18px 32px rgba(0,0,0,0.38);
+}
+
+.section-title h2{
+  font-size:clamp(2.3rem,5vw,3.5rem);
+  letter-spacing:0;
+  line-height:1;
+}
+
+.glass{
+  background:
+    linear-gradient(
+      145deg,
+      rgba(255,255,255,0.09),
+      rgba(255,255,255,0.03)
+    );
+  border:1px solid rgba(255,255,255,0.1);
+  backdrop-filter:blur(24px);
+  -webkit-backdrop-filter:blur(24px);
+  box-shadow:
+    inset 0 1px 0 rgba(255,255,255,0.08),
+    0 30px 80px rgba(0,0,0,0.22);
+}
+
+.button{
+  display:inline-flex;
+  align-items:center;
+  justify-content:center;
+  gap:12px;
+  padding:17px 34px;
+  border-radius:999px;
+  background:
+    linear-gradient(
+      180deg,
+      var(--accent),
+      var(--accent-dark)
+    );
+  color:#17110e;
+  font-weight:800;
+  transition:0.3s ease;
+  will-change:transform;
+}
+
+.button:hover{
+  transform:translateY(-5px) scale(1.03);
+  box-shadow:0 18px 40px rgba(185,141,98,0.35);
+}
+
+/* HERO */
+
+.hero{
+  min-height:78vh;
+  display:flex;
+  align-items:center;
+  padding:160px 0 90px;
+  position:relative;
+  overflow:hidden;
+}
+
+.hero-grid{
+  display:grid;
+  grid-template-columns:1.05fr 0.95fr;
+  gap:70px;
+  align-items:center;
+}
+
+.hero-text{
+  color:var(--muted);
+  font-size:1.12rem;
+  line-height:1.9;
+  max-width:680px;
+  margin-top:28px;
+}
+
+.hero-card{
+  position:relative;
+  padding:42px;
+  border-radius:42px;
+  overflow:hidden;
+}
+
+.hero-card::before{
+  content:"";
+  position:absolute;
+  width:320px;
+  height:320px;
+  right:-90px;
+  top:-90px;
+  border-radius:50%;
+  background:rgba(226,195,154,0.22);
+  filter:blur(60px);
+}
+
+.hero-card-image{
+  position:relative;
+  margin:-18px -18px 28px;
+  border-radius:30px;
+  overflow:hidden;
+  border:1px solid rgba(255,255,255,0.08);
+  box-shadow:0 22px 55px rgba(0,0,0,0.28);
+}
+
+.hero-card-image img{
+  width:100%;
+  height:360px;
+  object-fit:cover;
+  object-position:center center;
+  transition:0.55s ease;
+}
+
+.hero-card:hover .hero-card-image img{
+  transform:scale(1.035);
+}
+
+.hero-card h2{
+  position:relative;
+  font-size:clamp(1.8rem,3vw,2.5rem);
+  line-height:1.05;
+  letter-spacing:0;
+  margin-bottom:18px;
+}
+
+.hero-card p{
+  position:relative;
+  color:var(--muted);
+  font-size:1.04rem;
+  line-height:1.9;
+}
+
+.hero-actions{
+  display:flex;
+  gap:14px;
+  flex-wrap:wrap;
+  margin-top:36px;
+}
+
+.secondary-button{
+  display:inline-flex;
+  align-items:center;
+  justify-content:center;
+  gap:12px;
+  padding:17px 28px;
+  border-radius:999px;
+  background:rgba(255,255,255,0.055);
+  border:1px solid rgba(255,255,255,0.08);
+  color:var(--muted);
+  font-weight:800;
+  transition:0.3s ease;
+}
+
+.secondary-button:hover{
+  color:var(--text);
+  border-color:rgba(226,195,154,0.32);
+  transform:translateY(-4px);
+}
+
+/* VISUAL */
+
+.rules-visual-section{
+  padding:40px 0 70px;
+}
+
+.rules-visual{
+  position:relative;
+  overflow:hidden;
+  border-radius:44px;
+  min-height:680px;
+}
+
+.rules-visual img{
+  width:100%;
+  height:760px;
+  object-fit:cover;
+  object-position:70% 86%;
+  border-radius:44px;
+  transition:0.65s ease;
+  transform:translateY(18px) scale(1.04);
+}
+
+.rules-visual:hover img{
+  transform:translateY(18px) scale(1.065);
+}
+
+.rules-visual::after{
+  content:"";
+  position:absolute;
+  inset:0;
+  background:
+    linear-gradient(
+      90deg,
+      rgba(15,11,9,0.72) 0%,
+      rgba(15,11,9,0.28) 46%,
+      rgba(15,11,9,0.05) 100%
+    ),
+    linear-gradient(
+      180deg,
+      rgba(226,195,154,0.05),
+      rgba(15,11,9,0.36)
+    );
+  pointer-events:none;
+}
+
+.rules-visual-caption{
+  position:absolute;
+  left:42px;
+  bottom:48px;
+  top:auto;
+  transform:none;
+  z-index:2;
+  max-width:560px;
+  text-align:left;
+}
+
+.rules-visual-caption span{
+  display:block;
+  font-size:0.78rem;
+  letter-spacing:0.18em;
+  text-transform:uppercase;
+  color:var(--accent);
+  margin-bottom:12px;
+}
+
+.rules-visual-caption h2{
+  font-size:clamp(2rem,4.4vw,3.6rem);
+  line-height:1;
+  letter-spacing:0;
+}
+
+/* RULE PATH */
+
+.rules-section{
+  padding-top:70px;
+}
+
+.rules-shell{
+  position:relative;
+}
+
+.rules-path{
+  position:absolute;
+  left:74px;
+  top:12px;
+  bottom:12px;
+  width:8px;
+  background:
+    linear-gradient(
+      180deg,
+      rgba(255,255,255,0.08),
+      rgba(255,255,255,0.16),
+      rgba(255,255,255,0.08)
+    );
+  overflow:visible;
+  border-radius:999px;
+  box-shadow:
+    inset 0 0 14px rgba(0,0,0,0.65),
+    0 0 18px rgba(226,195,154,0.16),
+    0 0 42px rgba(226,195,154,0.08);
+}
+
+.rules-path::before{
+  content:"";
+  position:absolute;
+  left:50%;
+  top:0;
+  width:30px;
+  height:100%;
+  transform:translateX(-50%);
+  border-radius:999px;
+  background:
+    linear-gradient(
+      180deg,
+      rgba(226,195,154,0.06),
+      rgba(226,195,154,0.18),
+      rgba(226,195,154,0.06)
+    );
+  filter:blur(14px);
+  opacity:0.95;
+  pointer-events:none;
+}
+
+.rules-path::after{
+  content:"";
+  position:absolute;
+  left:0;
+  top:0;
+  width:100%;
+  height:var(--line-progress);
+  border-radius:999px;
+  background:
+    linear-gradient(
+      180deg,
+      rgba(255,247,239,1) 0%,
+      rgba(255,226,177,1) 18%,
+      rgba(226,195,154,1) 48%,
+      rgba(185,141,98,1) 78%,
+      rgba(255,247,239,0.95) 100%
+    );
+  box-shadow:
+    0 0 14px rgba(255,247,239,0.95),
+    0 0 28px rgba(226,195,154,0.85),
+    0 0 58px rgba(226,195,154,0.48),
+    0 0 110px rgba(226,195,154,0.24);
+}
+
+.rules-path-glow{
+  position:absolute;
+  left:78px;
+  top:calc(var(--line-progress) - 8px);
+  width:12px;
+  height:12px;
+  transform:translateX(-50%);
+  border-radius:50%;
+  background:
+    radial-gradient(
+      circle,
+      rgba(255,247,239,0.58) 0%,
+      rgba(226,195,154,0.42) 42%,
+      rgba(226,195,154,0.16) 64%,
+      transparent 80%
+    );
+  box-shadow:
+    0 0 7px rgba(255,247,239,0.32),
+    0 0 16px rgba(226,195,154,0.24),
+    0 0 32px rgba(226,195,154,0.12);
+  z-index:3;
+  pointer-events:none;
+  opacity:0;
+  transition:opacity 0.25s ease;
+}
+
+.rules-shell.path-active .rules-path-glow{
+  opacity:0.48;
+}
+
+.rule-list{
+  display:flex;
+  flex-direction:column;
+  gap:24px;
+}
+
+.rule-card{
+  position:relative;
+  display:grid;
+  grid-template-columns:96px 1fr;
+  gap:28px;
+  align-items:stretch;
+  border-radius:34px;
+  padding:30px;
+  opacity:0.46;
+  transform:translateY(38px) scale(0.975);
+  transition:
+    opacity 0.75s ease,
+    transform 0.75s ease,
+    border-color 0.45s ease,
+    box-shadow 0.45s ease,
+    background 0.45s ease,
+    filter 0.45s ease;
+  filter:saturate(0.8) brightness(0.84);
+}
+
+.rule-card::before{
+  content:"";
+  position:absolute;
+  inset:-1px;
+  border-radius:inherit;
+  background:
+    radial-gradient(
+      circle at 70% 20%,
+      rgba(226,195,154,0.18),
+      transparent 44%
+    );
+  opacity:0;
+  pointer-events:none;
+  transition:0.45s ease;
+}
+
+.rule-card.visible{
+  opacity:1;
+  transform:translateY(0) scale(1);
+  filter:saturate(1) brightness(1);
+}
+
+.rule-card.active{
+  border-color:rgba(226,195,154,0.55);
+  box-shadow:
+    inset 0 1px 0 rgba(255,255,255,0.16),
+    0 34px 90px rgba(0,0,0,0.34),
+    0 0 46px rgba(226,195,154,0.22),
+    0 0 100px rgba(226,195,154,0.09);
+  background:
+    linear-gradient(
+      145deg,
+      rgba(255,255,255,0.16),
+      rgba(255,255,255,0.05)
+    );
+  transform:translateY(-4px) scale(1.012);
+}
+
+.rule-card.active::before{
+  opacity:1;
+}
+
+.rule-number{
+  width:62px;
+  height:62px;
+  border-radius:50%;
+  display:grid;
+  place-items:center;
+  align-self:start;
+  justify-self:center;
+  background:
+    linear-gradient(
+      180deg,
+      rgba(255,235,199,1),
+      rgba(226,195,154,1) 42%,
+      rgba(185,141,98,1)
+    );
+  color:#17110e;
+  font-size:1.26rem;
+  font-weight:900;
+  box-shadow:
+    0 14px 34px rgba(0,0,0,0.32),
+    0 0 0 9px rgba(226,195,154,0.075),
+    0 0 28px rgba(226,195,154,0.18);
+  transition:0.45s ease;
+}
+
+.rule-card.active .rule-number{
+  transform:scale(1.18);
+  box-shadow:
+    0 18px 38px rgba(0,0,0,0.34),
+    0 0 0 12px rgba(226,195,154,0.12),
+    0 0 36px rgba(226,195,154,0.72),
+    0 0 82px rgba(226,195,154,0.36);
+}
+
+.rule-content{
+  position:relative;
+  z-index:1;
+}
+
+.rule-content h3{
+  font-size:clamp(1.3rem,2.4vw,1.95rem);
+  line-height:1.1;
+  letter-spacing:0;
+  margin-bottom:14px;
+}
+
+.rule-content p{
+  color:var(--muted);
+  font-size:1.03rem;
+  line-height:1.9;
+  max-width:820px;
+}
+
+.rule-note{
+  margin-top:18px;
+  padding:15px 18px;
+  border-radius:20px;
+  background:rgba(226,195,154,0.075);
+  border:1px solid rgba(226,195,154,0.12);
+  color:#ead4b8;
+  font-size:0.95rem;
+  line-height:1.7;
+}
+
+/* CLOSING */
+
+.closing{
+  padding-top:70px;
+}
+
+.closing-card{
+  padding:52px;
+  border-radius:42px;
+  display:grid;
+  grid-template-columns:1fr 0.78fr;
+  align-items:stretch;
+  gap:36px;
+}
+
+.closing-card h2{
+  font-size:clamp(2.1rem,4vw,3.4rem);
+  line-height:1;
+  letter-spacing:0;
+  margin-bottom:18px;
+}
+
+.closing-card p{
+  color:var(--muted);
+  font-size:1.06rem;
+  line-height:1.9;
+  max-width:760px;
+}
+
+.closing-card .button{
+  margin-top:30px;
+}
+
+.closing-image{
+  border-radius:32px;
+  overflow:hidden;
+  border:1px solid rgba(255,255,255,0.08);
+  box-shadow:0 24px 60px rgba(0,0,0,0.28);
+  min-height:420px;
+}
+
+.closing-image img{
+  width:100%;
+  height:100%;
+  object-fit:cover;
+  object-position:center center;
+  transition:0.55s ease;
+}
+
+.closing-card:hover .closing-image img{
+  transform:scale(1.035);
+}
+
+/* DOWNLOAD */
+
+.download-section{
+  padding-top:70px;
+}
+
+.download-card{
+  padding:52px;
+  border-radius:42px;
+  display:grid;
+  grid-template-columns:1fr 0.58fr;
+  gap:42px;
+  align-items:center;
+  overflow:hidden;
+}
+
+.download-card span{
+  display:block;
+  font-size:0.78rem;
+  letter-spacing:0.18em;
+  text-transform:uppercase;
+  color:var(--accent);
+  margin-bottom:12px;
+}
+
+.download-card h2{
+  font-size:clamp(2.1rem,4vw,3.4rem);
+  line-height:1;
+  letter-spacing:0;
+  margin-bottom:18px;
+}
+
+.download-card p{
+  color:var(--muted);
+  font-size:1.06rem;
+  line-height:1.9;
+  max-width:660px;
+}
+
+.download-actions{
+  display:flex;
+  flex-wrap:wrap;
+  gap:14px;
+  margin-top:30px;
+}
+
+.download-preview{
+  border-radius:30px;
+  overflow:hidden;
+  border:1px solid rgba(255,255,255,0.08);
+  box-shadow:0 24px 60px rgba(0,0,0,0.28);
+  max-height:520px;
+  background:rgba(0,0,0,0.22);
+}
+
+.download-preview img{
+  width:100%;
+  height:100%;
+  max-height:520px;
+  object-fit:cover;
+  object-position:top center;
+  transition:0.55s ease;
+}
+
+.download-card:hover .download-preview img{
+  transform:scale(1.035);
+}
+
+/* FOOTER */
+
+footer{
+  padding:40px 0 60px;
+  text-align:center;
+  color:var(--muted);
+  font-size:0.9rem;
+  display:flex;
+  flex-direction:column;
+  gap:10px;
+  align-items:center;
+}
+
+footer a:hover{
+  color:var(--accent);
+}
+
+footer{
+  flex-direction:row;
+  flex-wrap:wrap;
+  justify-content:center;
+  gap:8px 12px;
+}
+
+footer div{
+  flex:0 0 100%;
+}
+
+.footer-separator{
+  color:rgba(226,195,154,0.72);
+}
+
+/* MOBILE */
+
+@media(max-width:920px){
+
+  .nav{
+    display:none;
+  }
+
+  .logo img{
+    width:347px;
+    max-width:38vw;
+    max-height:49px;
+  }
+
+  .hero{
+    min-height:auto;
+    padding:145px 0 70px;
+  }
+
+  .hero-grid{
+    grid-template-columns:1fr;
+    gap:34px;
+  }
+
+  section{
+    padding:80px 0;
+  }
+
+  .hero-card,
+  .closing-card,
+  .download-card{
+    padding:34px;
+    border-radius:34px;
+  }
+
+  .hero-card-image img{
+    height:300px;
+  }
+
+  .rules-visual-section{
+    padding:20px 0 50px;
+  }
+
+  .rules-visual{
+    min-height:auto;
+    border-radius:34px;
+  }
+
+  .rules-visual img{
+    height:520px;
+    border-radius:34px;
+    object-position:center bottom;
+    transform:none;
+  }
+
+  .rules-visual:hover img{
+    transform:scale(1.035);
+  }
+
+  .rules-visual-caption{
+    left:28px;
+    right:28px;
+    top:auto;
+    bottom:30px;
+    transform:none;
+  }
+
+  .rules-path,
+  .rules-path-glow{
+    display:none;
+  }
+
+  .rule-list{
+    gap:18px;
+  }
+
+  .rule-card{
+    grid-template-columns:1fr;
+    gap:20px;
+    padding:28px;
+    border-radius:30px;
+    opacity:1;
+    transform:none;
+    filter:none;
+  }
+
+  .rule-card.active{
+    transform:none;
+  }
+
+  .rule-number{
+    justify-self:start;
+  }
+
+  .closing-card,
+  .download-card{
+    grid-template-columns:1fr;
+  }
+
+  .closing-card .button,
+  .download-actions .button{
+    width:100%;
+    text-align:center;
+  }
+
+  .closing-image{
+    min-height:auto;
+  }
+
+  .closing-image img{
+    height:auto;
+  }
+
+  .download-actions{
+    flex-direction:column;
+  }
+
+  .download-preview{
+    max-height:none;
+  }
+
+  .download-preview img{
+    height:auto;
+    max-height:none;
+  }
+
+  .button:active,
+  .secondary-button:active,
+  .rule-card:active{
+    transform:scale(0.98);
+    transition:0.15s ease;
+  }
+}
+
+@media(max-width:620px){
+  .hero-actions{
+    flex-direction:column;
+  }
+
+  .button,
+  .secondary-button{
+    width:100%;
+    text-align:center;
+  }
+
+  .section-title h1{
+    font-size:clamp(2.7rem,15vw,4rem);
+  }
+
+  .hero-text{
+    font-size:1.04rem;
+  }
+}
+
+@media(prefers-reduced-motion:reduce){
+  html{
+    scroll-behavior:auto;
+  }
+
+  *,
+  *::before,
+  *::after{
+    transition:none !important;
+  }
+
+  .rule-card{
+    opacity:1;
+    transform:none;
+    filter:none;
+  }
+}
+
+
+.mobile-menu-toggle{
+  display:none;
+  width:26px;
+  height:34px;
+  border:none;
+  border-radius:0;
+  background:transparent;
+  color:var(--accent);
+  cursor:pointer;
+  align-items:center;
+  justify-content:center;
+  flex-shrink:0;
+  padding:0;
+  font-size:1.35rem;
+  line-height:1;
+  font-weight:300;
+  letter-spacing:0;
+  transition:0.3s ease;
+}
+
+.mobile-menu-toggle:hover,
+.mobile-menu-toggle[aria-expanded="true"]{
+  color:var(--text);
+  transform:rotate(45deg);
+}
+
+.mobile-nav-scrim{
+  position:fixed;
+  inset:0;
+  z-index:1400;
+  background:rgba(10,7,6,0.34);
+  opacity:0;
+  pointer-events:none;
+  transition:0.28s ease;
+}
+
+.mobile-nav-panel{
+  position:fixed;
+  left:14px;
+  right:14px;
+  bottom:14px;
+  z-index:1500;
+  padding:18px;
+  border-radius:28px;
+  background:linear-gradient(145deg,rgba(47,34,26,0.82),rgba(18,13,10,0.78));
+  border:1px solid rgba(255,255,255,0.09);
+  box-shadow:0 24px 70px rgba(0,0,0,0.38),inset 0 1px 0 rgba(255,255,255,0.06);
+  backdrop-filter:blur(28px);
+  -webkit-backdrop-filter:blur(28px);
+  transform:translateY(calc(100% + 24px));
+  opacity:0;
+  pointer-events:none;
+  transition:0.34s cubic-bezier(.2,.8,.2,1);
+}
+
+.mobile-nav-panel.open{
+  transform:translateY(0);
+  opacity:1;
+  pointer-events:auto;
+}
+
+.mobile-nav-scrim.open{
+  opacity:1;
+  pointer-events:auto;
+}
+
+.mobile-nav-head{
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:16px;
+  padding:2px 2px 12px;
+  color:var(--accent);
+  font-size:0.72rem;
+  letter-spacing:0.18em;
+  text-transform:uppercase;
+}
+
+.mobile-nav-close{
+  width:36px;
+  height:36px;
+  border:none;
+  border-radius:999px;
+  background:rgba(255,255,255,0.06);
+  color:var(--muted);
+  font-size:1.2rem;
+  line-height:1;
+  cursor:pointer;
+}
+
+.mobile-nav-links{
+  display:grid;
+}
+
+.mobile-nav-links a{
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:18px;
+  min-height:54px;
+  padding:0 2px;
+  border-top:1px solid rgba(255,255,255,0.075);
+  color:var(--text);
+  font-size:1rem;
+  letter-spacing:0.02em;
+}
+
+.mobile-nav-links a::after{
+  content:"";
+  width:6px;
+  height:6px;
+  border-top:1px solid var(--accent);
+  border-right:1px solid var(--accent);
+  transform:rotate(45deg);
+  opacity:0.68;
+}
+
+body.mobile-nav-open{
+  overflow:hidden;
+}
+
+@media(max-width:920px){
+  .mobile-menu-toggle{
+    display:inline-flex;
+  }
+
+  .header-inner{
+    gap:14px;
+    padding:7px 18px;
+  }
+}
+
+@media(max-width:430px){
+  .header-inner{
+    gap:10px;
+    padding:7px 14px;
+  }
+
+  .logo img{
+    max-width:34vw;
+    max-height:44px;
+  }
+
+  .lang{
+    gap:5px;
+  }
+
+  .lang button{
+    padding:7px 10px;
+  }
+}
+
+</style>
+</head>
+
+<body id="top">
+<a class="skip-link" href="#main-content">Zum Inhalt springen</a>
+
+<header>
+  <div class="header-inner">
+
+    <a class="logo" href="index.html" aria-label="Zur Startseite">
+      <img src="images/irka_firka_logo_gross.png?v=20260521-clean" alt="Irka‑Firka Logo" width="1160" height="366">
+    </a>
+
+    <nav class="nav" aria-label="Hauptnavigation">
+      <a href="index.html#kontakt" id="nav-contact">Gefunden?</a>
+      <a href="index.html#about" id="nav-about">Über Irka&#8209;Firka</a>
+      <a href="regeln.html" id="nav-rules" class="active" aria-current="page">Umgangstipps</a>
+      <a href="index.html#faq" id="nav-faq">FAQ</a>
+      <a href="stories.html" id="nav-stories">Stories</a>
+      <a href="index.html#instagram" id="nav-instagram">Instagram</a>
+    </nav>
+
+    <div class="lang">
+      <button class="active" onclick="setLanguage('de')" aria-label="Sprache Deutsch">DE</button>
+      <button onclick="setLanguage('en')" aria-label="Switch to English">EN</button>
+    </div>
+
+    <button class="mobile-menu-toggle" id="mobile-menu-toggle" type="button" aria-label="Navigation öffnen" aria-expanded="false" aria-controls="mobile-nav-panel">+</button>
+
+  </div>
+</header>
+
+<div class="mobile-nav-scrim" id="mobile-nav-scrim" hidden></div>
+
+<aside class="mobile-nav-panel" id="mobile-nav-panel" aria-hidden="true">
+  <div class="mobile-nav-head">
+    <span id="mobile-nav-title">Navigation</span>
+    <button class="mobile-nav-close" type="button" id="mobile-nav-close" aria-label="Navigation schließen">&times;</button>
+  </div>
+  <nav class="mobile-nav-links" aria-label="Mobile Navigation">
+    <a href="index.html#kontakt" id="mobile-nav-contact">Gefunden?</a>
+    <a href="index.html#about" id="mobile-nav-about">Über Irka&#8209;Firka</a>
+    <a href="regeln.html" id="mobile-nav-rules" aria-current="page">Umgangstipps</a>
+    <a href="index.html#faq" id="mobile-nav-faq">FAQ</a>
+    <a href="stories.html" id="mobile-nav-stories">Stories</a>
+    <a href="index.html#instagram" id="mobile-nav-instagram">Instagram</a>
+  </nav>
+</aside>
+
+
+<main id="main-content">
+
+<section class="hero">
+  <div class="container hero-grid">
+
+    <div>
+      <div class="section-title">
+        <span id="hero-kicker">Umgangstipps</span>
+        <h1 id="hero-title">Umgang mit Irka‑Firka</h1>
+      </div>
+
+      <p class="hero-text" id="hero-text">
+        Irka‑Firka ist ein freundlicher, aufmerksamer und sensibler Puli. Am wohlsten fühlt er sich, wenn Menschen ihm ruhig, klar und respektvoll begegnen. Besonders wichtig sind Abstand, Geduld und ein souveräner Umgang.
+        <br><br>
+        Diese Hinweise helfen dabei, Begegnungen für Irka‑Firka und für Menschen angenehm, sicher und entspannt zu gestalten.
+      </p>
+
+      <div class="hero-actions">
+        <a class="button" href="#regeln" id="hero-button">
+          Tipps ansehen
+        </a>
+
+        <a class="secondary-button" href="index.html" id="hero-back">
+          Zur Startseite
+        </a>
+      </div>
+    </div>
+
+    <aside class="hero-card glass">
+
+      <div class="hero-card-image">
+        <img src="images/irka_regeln_innen.webp"
+             alt="Irka‑Firka entspannt im Innenraum"
+             loading="lazy"
+             decoding="async">
+      </div>
+
+      <h2 id="important-title">Das Wichtigste zuerst</h2>
+
+      <p id="important-text">
+        Bitte lass Irka‑Firka selbst entscheiden, ob und wann er Kontakt aufnehmen möchte. Nicht ansprechen, nicht locken, nicht anfassen und nicht bedrängen. Ruhige Menschen, klare Grenzen und etwas Abstand helfen ihm am meisten.
+      </p>
+
+    </aside>
+
+  </div>
+</section>
+
+<section class="rules-visual-section">
+  <div class="container">
+
+    <div class="rules-visual glass">
+      <img src="images/irka_regeln_waldweg.webp?v=20260522-3"
+           alt="Irka‑Firka auf einem ruhigen Waldweg"
+           loading="lazy"
+           decoding="async">
+
+      <div class="rules-visual-caption">
+        <span id="visual-kicker">Der ruhige Weg</span>
+        <h2 id="visual-title">Schritt für Schritt zu einer entspannten Begegnung</h2>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<section class="rules-section" id="regeln">
+  <div class="container">
+
+    <div class="section-title">
+      <span id="rules-kicker">Die Regeln</span>
+      <h2 id="rules-title">So begegnet man Irka‑Firka richtig</h2>
+    </div>
+
+    <div class="rules-shell">
+
+      <div class="rules-path" aria-hidden="true"></div>
+      <div class="rules-path-glow" aria-hidden="true"></div>
+
+      <div class="rule-list">
+
+        <article class="rule-card glass">
+          <div class="rule-number">1</div>
+          <div class="rule-content">
+            <h3 id="rule1-title">Bitte ignoriere ihn zunächst freundlich</h3>
+            <p id="rule1-text">
+              Sprich Irka‑Firka am Anfang bitte nicht direkt an, fasse ihn nicht an, locke ihn nicht und starre ihn nicht an. Für viele Hunde wirkt direkte Aufmerksamkeit schnell bedrängend. Am besten ist es, ruhig zu bleiben und ihm etwas Raum zu geben. Irka‑Firka entscheidet selbst, ob er Kontakt aufnehmen möchte.
+              <br><br>
+              Wenn du dich von Irka bedrängt fühlst, drehe dich einfach von ihm weg und schenke ihm keine Beachtung.
+            </p>
+            <div class="rule-note" id="rule1-note">
+              Ruhige Anwesenheit ist oft hilfreicher als direkte Aufmerksamkeit.
+            </div>
+          </div>
+        </article>
+
+        <article class="rule-card glass">
+          <div class="rule-number">2</div>
+          <div class="rule-content">
+            <h3 id="rule2-title">Bitte gib ihm nichts zu fressen</h3>
+            <p id="rule2-text">
+              Bitte gib Irka‑Firka keine Leckerlis, Snacks oder Essensreste. Auch gut gemeinte Kleinigkeiten können problematisch sein. Manche Lebensmittel sind für Hunde unverträglich oder giftig, zum Beispiel Schokolade oder Macadamianüsse. Außerdem soll Irka‑Firka nicht lernen, bei anderen Menschen nach Futter zu suchen.
+            </p>
+            <div class="rule-note" id="rule2-note">
+              Futter bitte nur nach ausdrücklicher Absprache.
+            </div>
+          </div>
+        </article>
+
+        <article class="rule-card glass">
+          <div class="rule-number">3</div>
+          <div class="rule-content">
+            <h3 id="rule3-title">Bitte halte Taschen, Essen und Medikamente außer Reichweite</h3>
+            <p id="rule3-text">
+              Lass bitte keine Taschen, Lebensmittel, Medikamente oder kleine Gegenstände offen liegen. Irka‑Firka könnte daran schnuppern, etwas anknabbern oder versehentlich verschlucken. Besonders bei Medikamenten, Süßigkeiten, Verpackungen und Essensresten ist Vorsicht wichtig.
+            </p>
+            <div class="rule-note" id="rule3-note">
+              Alles, was interessant riecht, sollte sicher verstaut sein.
+            </div>
+          </div>
+        </article>
+
+        <article class="rule-card glass">
+          <div class="rule-number">4</div>
+          <div class="rule-content">
+            <h3 id="rule4-title">Bitte steige nicht über ihn hinweg</h3>
+            <p id="rule4-text">
+              Wenn Irka‑Firka im Weg liegt, steige bitte nicht über ihn hinweg. Das kann ihn erschrecken oder verunsichern. Warte kurz, sprich ihn ruhig an oder gehe einfach um ihn herum. Mache sanfte Bewegungen. So bleibt die Situation entspannt.
+            </p>
+            <div class="rule-note" id="rule4-note">
+              Etwas Abstand wirkt höflich und sicher für Irka‑Firka.
+            </div>
+          </div>
+        </article>
+
+        <article class="rule-card glass">
+          <div class="rule-number">5</div>
+          <div class="rule-content">
+            <h3 id="rule5-title">Bitte achte auf Türen</h3>
+            <p id="rule5-text">
+              Bitte halte Türen geschlossen und achte beim Öffnen darauf, dass Irka‑Firka nicht unbemerkt hinausläuft. Als aufmerksamer und neugieriger Hund kann er schnell reagieren. Besonders Haustüren, Gartentore, Autotüren und Bürotüren sollten bewusst geöffnet und geschlossen werden.
+            </p>
+            <div class="rule-note" id="rule5-note">
+              Erst schauen, dann öffnen.
+            </div>
+          </div>
+        </article>
+
+        <article class="rule-card glass">
+          <div class="rule-number">6</div>
+          <div class="rule-content">
+            <h3 id="rule6-title">Bitte sage ruhig und souverän „Nein“</h3>
+            <p id="rule6-text">
+              Wenn Irka‑Firka etwas Unerwünschtes macht, genügt ein klares, ruhiges und souveränes „Irka, Nein!“. Bitte nicht hektisch werden, nicht laut schimpfen und keine Diskussion beginnen. Eine klare, ruhige Grenze hilft ihm mehr als Aufregung.
+            </p>
+            <div class="rule-note" id="rule6-note">
+              Klarheit ist besser als Lautstärke.
+            </div>
+          </div>
+        </article>
+
+        <article class="rule-card glass">
+          <div class="rule-number">7</div>
+          <div class="rule-content">
+            <h3 id="rule7-title">Bitte keine eigenen Kommandos ausprobieren</h3>
+            <p id="rule7-text">
+              Bitte probiere keine eigenen Kommandos, Tricks oder Trainingsversuche mit Irka‑Firka aus. Unterschiedliche Signale können ihn verwirren oder verunsichern. Wenn etwas nötig ist, frage bitte vorher nach. So bleiben die Regeln für ihn eindeutig.
+            </p>
+            <div class="rule-note" id="rule7-note">
+              Einheitliche Signale geben Sicherheit.
+            </div>
+          </div>
+        </article>
+
+        <article class="rule-card glass">
+          <div class="rule-number">8</div>
+          <div class="rule-content">
+            <h3 id="rule8-title">Falls etwas passiert, sag bitte Bescheid</h3>
+            <p id="rule8-text">
+              Wenn etwas verschmutzt, beschädigt oder versehentlich gefressen wurde, sag bitte direkt Bescheid. Das ist kein Problem — wichtig ist nur, dass ich es weiß. Dann kann ich mich darum kümmern und bei Bedarf richtig reagieren.
+            </p>
+            <div class="rule-note" id="rule8-note">
+              Eine kurze Info hilft mehr als stilles Wegsehen.
+            </div>
+          </div>
+        </article>
+
+        <article class="rule-card glass">
+          <div class="rule-number">9</div>
+          <div class="rule-content">
+            <h3 id="rule9-title">Bei Unsicherheit bitte fragen</h3>
+            <p id="rule9-text">
+              Wenn du unsicher bist, wie du dich verhalten sollst, frag bitte einfach nach. Lieber einmal mehr fragen als eine Situation falsch einschätzen. Das hilft Irka‑Firka und sorgt dafür, dass alle entspannt bleiben.
+            </p>
+            <div class="rule-note" id="rule9-note">
+              Fragen ist ausdrücklich erwünscht.
+            </div>
+          </div>
+        </article>
+
+        <article class="rule-card glass">
+          <div class="rule-number">10</div>
+          <div class="rule-content">
+            <h3 id="rule10-title">Genieße seine Gegenwart</h3>
+            <p id="rule10-text">
+              Irka‑Firka muss nicht ständig beschäftigt, angesprochen oder bespielt werden. Oft reicht es völlig, wenn er einfach dabei sein darf. Ein Hund bringt Freude, Ruhe und Entspannung in den Alltag — besonders dann, wenn man ihm mit Gelassenheit begegnet.
+            </p>
+            <div class="rule-note" id="rule10-note">
+              Dabei sein ist alles. Ein Hund macht alles besser.
+            </div>
+          </div>
+        </article>
+
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<section class="closing">
+  <div class="container">
+
+    <div class="closing-card glass">
+      <div>
+        <h2 id="closing-title">Ruhig, freundlich, klar</h2>
+        <p id="closing-text">
+          Der beste Umgang mit Irka‑Firka ist ruhig, freundlich und eindeutig. Gib ihm Raum, bedränge ihn nicht und frage lieber nach, wenn du unsicher bist. So kann er Vertrauen fassen und Begegnungen bleiben für alle angenehm.
+          <br><br>
+          Irka‑Firka ist ein lieber Hund, der freundlich ist, gerne spielt und ausgiebiges Kuscheln liebt. Aber gerade am Anfang ist eine freundliche Distanz wichtig. Wenn du keinen Kontakt zu Irka‑Firka möchtest, ignoriere ihn einfach weiter und sag Bescheid, dass er zukünftig etwas Abstand zu dir halten soll. Das ist total okay.
+        </p>
+
+        <a class="button" href="index.html" id="closing-button">
+          Zurück zur Startseite
+        </a>
+      </div>
+
+      <div class="closing-image">
+        <img src="images/irka_regeln_baumstamm.webp"
+             alt="Irka‑Firka im Wald auf einem Baumstamm"
+             loading="lazy"
+             decoding="async">
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<section class="download-section">
+  <div class="container">
+
+    <div class="download-card glass">
+      <div>
+        <span id="download-kicker">Zum Mitnehmen</span>
+        <h2 id="download-title">Tipps herunterladen</h2>
+
+        <p id="download-text">
+          Die wichtigsten Umgangstipps gibt es auch als kompakte Übersicht zum Herunterladen.
+        </p>
+
+        <div class="download-actions">
+          <a class="button"
+             href="images/irka_firka_umgangsregeln_download.pdf"
+             download
+             id="download-pdf">
+            PDF herunterladen
+          </a>
+        </div>
+      </div>
+
+      <div class="download-preview">
+        <img src="images/irka_firka_umgangsregeln_download.jpg"
+             alt="Übersicht der Umgangsregeln für Irka‑Firka"
+             loading="lazy"
+             decoding="async"
+             id="download-preview-image">
+      </div>
+    </div>
+
+  </div>
+</section>
+
+</main>
+
+<footer>
+  <div>© 2026</div>
+  <a href="impressum.html#impressum" id="footer-imprint">Impressum</a>
+  <span class="footer-separator" aria-hidden="true">·</span>
+  <a href="impressum.html#datenschutz" id="footer-privacy">Datenschutz</a>
+</footer>
+
+<script>
+if ("scrollRestoration" in history) {
+  history.scrollRestoration = "manual";
+}
+
+function forceTopOnNormalPageLoad(){
+  if (!window.location.hash) {
+    window.scrollTo(0, 0);
+  }
+}
+
+window.addEventListener("load", forceTopOnNormalPageLoad);
+window.addEventListener("pageshow", function(event){
+  if (event.persisted || !window.location.hash) {
+    forceTopOnNormalPageLoad();
+  }
+});
+
+const translations = {
+  de:{
+    navContact:"Gefunden?",
+    navAbout:"Über Irka‑Firka",
+    navRules:"Umgangstipps",
+    navFaq:"FAQ",
+    navStories:"Stories",
+    navInstagram:"Instagram",
+
+    heroKicker:"Umgangstipps",
+    heroTitle:"Umgang mit Irka‑Firka",
+    heroText:"Irka‑Firka ist ein freundlicher, aufmerksamer und sensibler Puli. Am wohlsten fühlt er sich, wenn Menschen ihm ruhig, klar und respektvoll begegnen. Besonders wichtig sind Abstand, Geduld und ein souveräner Umgang.<br><br>Diese Hinweise helfen dabei, Begegnungen für Irka‑Firka und für Menschen angenehm, sicher und entspannt zu gestalten.",
+    heroButton:"Tipps ansehen",
+    heroBack:"Zur Startseite",
+
+    importantTitle:"Das Wichtigste zuerst",
+    importantText:"Bitte lass Irka‑Firka selbst entscheiden, ob und wann er Kontakt aufnehmen möchte. Nicht ansprechen, nicht locken, nicht anfassen und nicht bedrängen. Ruhige Menschen, klare Grenzen und etwas Abstand helfen ihm am meisten.",
+
+    visualKicker:"Der ruhige Weg",
+    visualTitle:"Schritt für Schritt zu einer entspannten Begegnung",
+
+    rulesKicker:"Die Regeln",
+    rulesTitle:"So begegnet man Irka‑Firka richtig",
+
+    rule1Title:"Bitte ignoriere ihn zunächst freundlich",
+    rule1Text:"Sprich Irka‑Firka am Anfang bitte nicht direkt an, fasse ihn nicht an, locke ihn nicht und starre ihn nicht an. Für viele Hunde wirkt direkte Aufmerksamkeit schnell bedrängend. Am besten ist es, ruhig zu bleiben und ihm etwas Raum zu geben. Irka‑Firka entscheidet selbst, ob er Kontakt aufnehmen möchte.<br><br>Wenn du dich von Irka bedrängt fühlst, drehe dich einfach von ihm weg und schenke ihm keine Beachtung.",
+    rule1Note:"Ruhige Anwesenheit ist oft hilfreicher als direkte Aufmerksamkeit.",
+
+    rule2Title:"Bitte gib ihm nichts zu fressen",
+    rule2Text:"Bitte gib Irka‑Firka keine Leckerlis, Snacks oder Essensreste. Auch gut gemeinte Kleinigkeiten können problematisch sein. Manche Lebensmittel sind für Hunde unverträglich oder giftig, zum Beispiel Schokolade oder Macadamianüsse. Außerdem soll Irka‑Firka nicht lernen, bei anderen Menschen nach Futter zu suchen.",
+    rule2Note:"Futter bitte nur nach ausdrücklicher Absprache.",
+
+    rule3Title:"Bitte halte Taschen, Essen und Medikamente außer Reichweite",
+    rule3Text:"Lass bitte keine Taschen, Lebensmittel, Medikamente oder kleine Gegenstände offen liegen. Irka‑Firka könnte daran schnuppern, etwas anknabbern oder versehentlich verschlucken. Besonders bei Medikamenten, Süßigkeiten, Verpackungen und Essensresten ist Vorsicht wichtig.",
+    rule3Note:"Alles, was interessant riecht, sollte sicher verstaut sein.",
+
+    rule4Title:"Bitte steige nicht über ihn hinweg",
+    rule4Text:"Wenn Irka‑Firka im Weg liegt, steige bitte nicht über ihn hinweg. Das kann ihn erschrecken oder verunsichern. Warte kurz, sprich ihn ruhig an oder gehe einfach um ihn herum. Mache sanfte Bewegungen. So bleibt die Situation entspannt.",
+    rule4Note:"Etwas Abstand wirkt höflich und sicher für Irka‑Firka.",
+
+    rule5Title:"Bitte achte auf Türen",
+    rule5Text:"Bitte halte Türen geschlossen und achte beim Öffnen darauf, dass Irka‑Firka nicht unbemerkt hinausläuft. Als aufmerksamer und neugieriger Hund kann er schnell reagieren. Besonders Haustüren, Gartentore, Autotüren und Bürotüren sollten bewusst geöffnet und geschlossen werden.",
+    rule5Note:"Erst schauen, dann öffnen.",
+
+    rule6Title:"Bitte sage ruhig und souverän „Nein“",
+    rule6Text:"Wenn Irka‑Firka etwas Unerwünschtes macht, genügt ein klares, ruhiges und souveränes „Irka, Nein!“. Bitte nicht hektisch werden, nicht laut schimpfen und keine Diskussion beginnen. Eine klare, ruhige Grenze hilft ihm mehr als Aufregung.",
+    rule6Note:"Klarheit ist besser als Lautstärke.",
+
+    rule7Title:"Bitte keine eigenen Kommandos ausprobieren",
+    rule7Text:"Bitte probiere keine eigenen Kommandos, Tricks oder Trainingsversuche mit Irka‑Firka aus. Unterschiedliche Signale können ihn verwirren oder verunsichern. Wenn etwas nötig ist, frage bitte vorher nach. So bleiben die Regeln für ihn eindeutig.",
+    rule7Note:"Einheitliche Signale geben Sicherheit.",
+
+    rule8Title:"Falls etwas passiert, sag bitte Bescheid",
+    rule8Text:"Wenn etwas verschmutzt, beschädigt oder versehentlich gefressen wurde, sag bitte direkt Bescheid. Das ist kein Problem — wichtig ist nur, dass ich es weiß. Dann kann ich mich darum kümmern und bei Bedarf richtig reagieren.",
+    rule8Note:"Eine kurze Info hilft mehr als stilles Wegsehen.",
+
+    rule9Title:"Bei Unsicherheit bitte fragen",
+    rule9Text:"Wenn du unsicher bist, wie du dich verhalten sollst, frag bitte einfach nach. Lieber einmal mehr fragen als eine Situation falsch einschätzen. Das hilft Irka‑Firka und sorgt dafür, dass alle entspannt bleiben.",
+    rule9Note:"Fragen ist ausdrücklich erwünscht.",
+
+    rule10Title:"Genieße seine Gegenwart",
+    rule10Text:"Irka‑Firka muss nicht ständig beschäftigt, angesprochen oder bespielt werden. Oft reicht es völlig, wenn er einfach dabei sein darf. Ein Hund bringt Freude, Ruhe und Entspannung in den Alltag — besonders dann, wenn man ihm mit Gelassenheit begegnet.",
+    rule10Note:"Dabei sein ist alles. Ein Hund macht alles besser.",
+
+    closingTitle:"Ruhig, freundlich, klar",
+    closingText:"Der beste Umgang mit Irka‑Firka ist ruhig, freundlich und eindeutig. Gib ihm Raum, bedränge ihn nicht und frage lieber nach, wenn du unsicher bist. So kann er Vertrauen fassen und Begegnungen bleiben für alle angenehm.<br><br>Irka‑Firka ist ein lieber Hund, der freundlich ist, gerne spielt und ausgiebiges Kuscheln liebt. Aber gerade am Anfang ist eine freundliche Distanz wichtig. Wenn du keinen Kontakt zu Irka‑Firka möchtest, ignoriere ihn einfach weiter und sag Bescheid, dass er zukünftig etwas Abstand zu dir halten soll. Das ist total okay.",
+    closingButton:"Zurück zur Startseite",
+
+    downloadKicker:"Zum Mitnehmen",
+    downloadTitle:"Tipps herunterladen",
+    downloadText:"Die wichtigsten Umgangstipps gibt es auch als kompakte Übersicht zum Herunterladen.",
+    downloadPdf:"PDF herunterladen",
+    downloadPdfHref:"images/irka_firka_umgangsregeln_download.pdf",
+    downloadPreviewSrc:"images/irka_firka_umgangsregeln_download.jpg",
+    downloadPreviewAlt:"Übersicht der Umgangsregeln für Irka‑Firka",
+
+    footerImprint:"Impressum",
+    footerPrivacy:"Datenschutz"
+  },
+
+  en:{
+    navContact:"Found him?",
+    navAbout:"About Irka‑Firka",
+    navRules:"Interaction tips",
+    navFaq:"FAQ",
+    navStories:"Stories",
+    navInstagram:"Instagram",
+
+    heroKicker:"Interaction tips",
+    heroTitle:"How to handle Irka‑Firka",
+    heroText:"Irka‑Firka is a friendly, attentive and sensitive Puli. He feels most comfortable when people approach him calmly, clearly and respectfully. Distance, patience and a confident manner are especially important.<br><br>These notes help make encounters pleasant, safe and relaxed for both Irka‑Firka and the people around him.",
+    heroButton:"View tips",
+    heroBack:"Back to homepage",
+
+    importantTitle:"The most important point first",
+    importantText:"Please let Irka‑Firka decide for himself whether and when he wants to make contact. Do not address him directly, do not lure him, do not touch him and do not crowd him. Calm people, clear boundaries and a little distance help him most.",
+
+    visualKicker:"The calm path",
+    visualTitle:"Step by step towards a relaxed encounter",
+
+    rulesKicker:"The rules",
+    rulesTitle:"How to approach Irka‑Firka properly",
+
+    rule1Title:"Please ignore him kindly at first",
+    rule1Text:"Please do not address Irka‑Firka directly at the beginning, do not touch him, do not lure him and do not stare at him. For many dogs, direct attention can quickly feel intrusive. It is best to stay calm and give him some space. Irka‑Firka decides for himself whether he wants to make contact.<br><br>If you feel crowded by Irka, simply turn away from him and give him no attention.",
+    rule1Note:"Calm presence is often more helpful than direct attention.",
+
+    rule2Title:"Please do not give him anything to eat",
+    rule2Text:"Please do not give Irka‑Firka treats, snacks or leftovers. Even well-meant little bites can be problematic. Some foods are unsuitable or toxic for dogs, such as chocolate or macadamia nuts. Irka‑Firka should also not learn to look for food from other people.",
+    rule2Note:"Food only after explicit agreement.",
+
+    rule3Title:"Please keep bags, food and medication out of reach",
+    rule3Text:"Please do not leave bags, food, medication or small objects lying around openly. Irka‑Firka might sniff them, chew them or accidentally swallow something. Special care is needed with medication, sweets, packaging and food leftovers.",
+    rule3Note:"Anything that smells interesting should be stored safely.",
+
+    rule4Title:"Please do not step over him",
+    rule4Text:"If Irka‑Firka is lying in the way, please do not step over him. This may startle or unsettle him. Wait a moment, speak to him calmly or simply walk around him. Make gentle movements. That keeps the situation relaxed.",
+    rule4Note:"A little distance feels polite and safe for Irka‑Firka.",
+
+    rule5Title:"Please watch the doors",
+    rule5Text:"Please keep doors closed and make sure Irka‑Firka does not slip out unnoticed when you open them. As an attentive and curious dog, he can react quickly. Front doors, garden gates, car doors and office doors should be opened and closed deliberately.",
+    rule5Note:"Look first, then open.",
+
+    rule6Title:"Please say “No” calmly and confidently",
+    rule6Text:"If Irka‑Firka does something unwanted, a clear, calm and confident “Irka, nein!” is enough. Please note: Irka‑Firka only understands German and Hungarian. Please do not become hectic, do not shout and do not start a discussion. A clear, calm boundary helps him more than excitement.",
+    rule6Note:"Clarity is better than volume.",
+
+    rule7Title:"Please do not try your own commands",
+    rule7Text:"Please do not try your own commands, tricks or training attempts with Irka‑Firka. Different signals may confuse or unsettle him. If something is necessary, please ask first. This keeps the rules clear for him.",
+    rule7Note:"Consistent signals create security.",
+
+    rule8Title:"If something happens, please tell me",
+    rule8Text:"If something gets dirty, damaged or accidentally eaten, please tell me directly. That is not a problem — it is only important that I know. Then I can take care of it and react properly if needed.",
+    rule8Note:"A short note helps more than silently ignoring it.",
+
+    rule9Title:"If in doubt, please ask",
+    rule9Text:"If you are unsure how to behave, simply ask. It is better to ask once too often than to misjudge a situation. This helps Irka‑Firka and keeps things relaxed for everyone.",
+    rule9Note:"Questions are explicitly welcome.",
+
+    rule10Title:"Enjoy his presence",
+    rule10Text:"Irka‑Firka does not need to be constantly entertained, addressed or played with. Often it is enough for him simply to be there. A dog brings joy, calm and relaxation into everyday life — especially when approached with composure.",
+    rule10Note:"Being there is everything. A dog makes everything better.",
+
+    closingTitle:"Calm, kind, clear",
+    closingText:"The best way to handle Irka‑Firka is calmly, kindly and clearly. Give him space, do not crowd him and ask rather than guess if you are unsure. This helps him build trust and keeps encounters pleasant for everyone.<br><br>Irka‑Firka is a sweet dog who is friendly, enjoys playing and loves long cuddles. But especially at the beginning, friendly distance is important. If you do not want contact with Irka‑Firka, simply continue to ignore him and let me know that he should keep a little distance from you in the future. That is completely okay.",
+    closingButton:"Back to homepage",
+
+    downloadKicker:"Takeaway",
+    downloadTitle:"Download the tips",
+    downloadText:"The most important interaction tips are also available as a compact overview to download.",
+    downloadPdf:"Download PDF",
+    downloadPdfHref:"images/irka_firka_interaction_rules_download_en.pdf",
+    downloadPreviewSrc:"images/irka_firka_umgangsregeln_download_en.webp",
+    downloadPreviewAlt:"Overview of the interaction rules for Irka‑Firka",
+
+    footerImprint:"Imprint",
+    footerPrivacy:"Privacy"
+  }
+};
+
+const LANGUAGE_STORAGE_KEY = "irkaLanguage";
+
+function getLanguagePreference(){
+  try {
+    const lang = localStorage.getItem(LANGUAGE_STORAGE_KEY);
+    return translations[lang] ? lang : "de";
+  } catch(error){
+    return "de";
+  }
+}
+
+function saveLanguagePreference(lang){
+  try {
+    localStorage.setItem(LANGUAGE_STORAGE_KEY, lang);
+  } catch(error){}
+}
+
+function setLanguage(lang){
+  if(!translations[lang]){
+    lang = "de";
+  }
+
+  const t = translations[lang];
+  saveLanguagePreference(lang);
+
+  document.documentElement.lang = lang;
+
+  document.getElementById("nav-contact").innerText = t.navContact;
+  document.getElementById("nav-about").innerText = t.navAbout;
+  document.getElementById("nav-rules").innerText = t.navRules;
+  document.getElementById("nav-faq").innerText = t.navFaq;
+  document.getElementById("nav-stories").innerText = t.navStories;
+  document.getElementById("nav-instagram").innerText = t.navInstagram;
+
+  document.getElementById("hero-kicker").innerText = t.heroKicker;
+  document.getElementById("hero-title").innerText = t.heroTitle;
+  document.getElementById("hero-text").innerHTML = t.heroText;
+  document.getElementById("hero-button").innerText = t.heroButton;
+  document.getElementById("hero-back").innerText = t.heroBack;
+
+  document.getElementById("important-title").innerText = t.importantTitle;
+  document.getElementById("important-text").innerText = t.importantText;
+
+  document.getElementById("visual-kicker").innerText = t.visualKicker;
+  document.getElementById("visual-title").innerText = t.visualTitle;
+
+  document.getElementById("rules-kicker").innerText = t.rulesKicker;
+  document.getElementById("rules-title").innerText = t.rulesTitle;
+
+  for(let i=1;i<=10;i++){
+    document.getElementById(`rule${i}-title`).innerText = t[`rule${i}Title`];
+    document.getElementById(`rule${i}-text`).innerHTML = t[`rule${i}Text`];
+    document.getElementById(`rule${i}-note`).innerText = t[`rule${i}Note`];
+  }
+
+  document.getElementById("closing-title").innerText = t.closingTitle;
+  document.getElementById("closing-text").innerHTML = t.closingText;
+  document.getElementById("closing-button").innerText = t.closingButton;
+
+  document.getElementById("download-kicker").innerText = t.downloadKicker;
+  document.getElementById("download-title").innerText = t.downloadTitle;
+  document.getElementById("download-text").innerText = t.downloadText;
+
+  const downloadPdf = document.getElementById("download-pdf");
+  downloadPdf.innerText = t.downloadPdf;
+  downloadPdf.href = t.downloadPdfHref;
+
+  const downloadPreviewImage = document.getElementById("download-preview-image");
+  if(downloadPreviewImage){
+    downloadPreviewImage.src = t.downloadPreviewSrc;
+    downloadPreviewImage.alt = t.downloadPreviewAlt;
+  }
+
+  document.getElementById("footer-imprint").innerText = t.footerImprint;
+  document.getElementById("footer-privacy").innerText = t.footerPrivacy;
+
+  document.querySelectorAll(".lang button")
+    .forEach(btn => btn.classList.remove("active"));
+
+  document.querySelector(`.lang button[onclick="setLanguage('${lang}')"]`)
+    .classList.add("active");
+}
+
+setLanguage(getLanguagePreference());
+
+const ruleCards = Array.from(document.querySelectorAll(".rule-card"));
+const rulesShell = document.querySelector(".rules-shell");
+
+const observer = new IntersectionObserver((entries) => {
+  entries.forEach(entry => {
+    if(entry.isIntersecting){
+      entry.target.classList.add("visible");
+    }
+  });
+}, {
+  threshold:0.18
+});
+
+ruleCards.forEach(card => observer.observe(card));
+
+function updateRulePath(){
+  if(!rulesShell || ruleCards.length === 0) return;
+
+  const rect = rulesShell.getBoundingClientRect();
+  const viewportHeight = window.innerHeight;
+
+  const start = viewportHeight * 0.78;
+  const total = rect.height + viewportHeight * 0.35;
+
+  let progress = (start - rect.top) / total;
+  progress = Math.max(0, Math.min(1, progress));
+
+  document.documentElement.style.setProperty("--line-progress", `${progress * 100}%`);
+
+  if(progress > 0.02 && progress < 0.98){
+    rulesShell.classList.add("path-active");
+  } else {
+    rulesShell.classList.remove("path-active");
+  }
+
+  let activeCard = null;
+  let closestDistance = Infinity;
+
+  ruleCards.forEach(card => {
+    const cardRect = card.getBoundingClientRect();
+    const cardCenter = cardRect.top + cardRect.height / 2;
+    const distance = Math.abs(cardCenter - viewportHeight * 0.42);
+
+    if(distance < closestDistance){
+      closestDistance = distance;
+      activeCard = card;
+    }
+  });
+
+  ruleCards.forEach(card => card.classList.remove("active"));
+
+  if(activeCard){
+    activeCard.classList.add("active");
+  }
+}
+
+window.addEventListener("scroll", updateRulePath, { passive:true });
+window.addEventListener("resize", updateRulePath);
+window.addEventListener("load", updateRulePath);
+updateRulePath();
+
+
+function syncMobileNavLabels(){
+  const pairs = [
+    ["nav-contact", "mobile-nav-contact"],
+    ["nav-about", "mobile-nav-about"],
+    ["nav-rules", "mobile-nav-rules"],
+    ["nav-faq", "mobile-nav-faq"],
+    ["nav-stories", "mobile-nav-stories"],
+    ["nav-instagram", "mobile-nav-instagram"]
+  ];
+
+  pairs.forEach(function(pair){
+    const source = document.getElementById(pair[0]);
+    const target = document.getElementById(pair[1]);
+    if(source && target){
+      target.innerText = source.innerText;
+    }
+  });
+
+  const lang = document.documentElement.lang === "en" ? "en" : "de";
+  const title = document.getElementById("mobile-nav-title");
+  const toggle = document.getElementById("mobile-menu-toggle");
+  const close = document.getElementById("mobile-nav-close");
+
+  if(title){
+    title.innerText = "Navigation";
+  }
+
+  if(toggle){
+    toggle.setAttribute("aria-label", lang === "en" ? "Open navigation" : "Navigation öffnen");
+  }
+
+  if(close){
+    close.setAttribute("aria-label", lang === "en" ? "Close navigation" : "Navigation schließen");
+  }
+}
+
+function setMobileNav(open){
+  const panel = document.getElementById("mobile-nav-panel");
+  const scrim = document.getElementById("mobile-nav-scrim");
+  const toggle = document.getElementById("mobile-menu-toggle");
+
+  if(!panel || !scrim || !toggle) return;
+
+  panel.classList.toggle("open", open);
+  scrim.classList.toggle("open", open);
+  document.body.classList.toggle("mobile-nav-open", open);
+  panel.setAttribute("aria-hidden", open ? "false" : "true");
+  toggle.setAttribute("aria-expanded", open ? "true" : "false");
+  scrim.hidden = !open;
+}
+
+function toggleMobileNav(){
+  const panel = document.getElementById("mobile-nav-panel");
+  if(panel){
+    setMobileNav(!panel.classList.contains("open"));
+  }
+}
+
+function initMobileNav(){
+  const toggle = document.getElementById("mobile-menu-toggle");
+  const close = document.getElementById("mobile-nav-close");
+  const scrim = document.getElementById("mobile-nav-scrim");
+
+  if(!toggle || !close || !scrim) return;
+
+  toggle.addEventListener("click", toggleMobileNav);
+  close.addEventListener("click", function(){
+    setMobileNav(false);
+  });
+  scrim.addEventListener("click", function(){
+    setMobileNav(false);
+  });
+  document.querySelectorAll(".mobile-nav-links a").forEach(function(link){
+    link.addEventListener("click", function(){
+      setMobileNav(false);
+    });
+  });
+  document.addEventListener("keydown", function(event){
+    if(event.key === "Escape"){
+      setMobileNav(false);
+    }
+  });
+  window.addEventListener("resize", function(){
+    if(!window.matchMedia("(max-width:920px)").matches){
+      setMobileNav(false);
+    }
+  });
+
+  syncMobileNavLabels();
+}
+
+initMobileNav();
+</script>
+
+</body>
+</html>

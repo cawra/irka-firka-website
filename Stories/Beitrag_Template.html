@@ -138,6 +138,34 @@ footer div{
   color:rgba(226,195,154,0.72);
 }
 
+
+.footer-build{
+  flex:0 0 100%;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  gap:8px;
+  margin-top:2px;
+  color:rgba(226,195,154,0.5);
+  font-family:ui-monospace,SFMono-Regular,Menlo,Monaco,Consolas,"Liberation Mono","Courier New",monospace;
+  font-size:0.64rem;
+  font-weight:700;
+  letter-spacing:0.08em;
+  line-height:1.35;
+  text-transform:uppercase;
+}
+
+.footer-build-mark{
+  display:block;
+  width:40px;
+  height:auto;
+  flex:0 0 auto;
+  opacity:0.58;
+}
+
+.footer-build-text{
+  display:block;
+}
 @media(max-width:920px){
   .article-headline-row{align-items:flex-start;flex-direction:column;gap:8px}
   .article-image.float-left,.article-image.float-right{float:none;width:100%;margin:8px 0 34px}
@@ -323,6 +351,10 @@ body.mobile-nav-open{overflow:hidden}
   <a href="../impressum.html#impressum" id="footer-imprint">Impressum</a>
   <span class="footer-separator" aria-hidden="true">·</span>
   <a href="../impressum.html#datenschutz" id="footer-privacy">Datenschutz</a>
+  <div class="footer-build" aria-label="Build-Stand">
+    <span class="footer-build-text">Build 2026.06.04.1632</span>
+    <img class="footer-build-mark" src="../assets/brand/build-dog.png" alt="" width="260" height="252" loading="lazy" decoding="async">
+  </div>
 </footer>
 
   <script>

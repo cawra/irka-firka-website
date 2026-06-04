@@ -58,6 +58,34 @@ p{max-width:680px;color:var(--muted);font-size:1.08rem;margin-bottom:28px}
 .button:hover,.secondary-button:hover{transform:translateY(-4px)}
 footer{padding:0 0 60px;text-align:center;color:var(--muted);font-size:.9rem;display:flex;flex-wrap:wrap;justify-content:center;gap:8px 12px}
 footer div{flex:0 0 100%}.footer-separator{color:rgba(226,195,154,.72)}
+
+.footer-build{
+  flex:0 0 100%;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  gap:8px;
+  margin-top:2px;
+  color:rgba(226,195,154,0.5);
+  font-family:ui-monospace,SFMono-Regular,Menlo,Monaco,Consolas,"Liberation Mono","Courier New",monospace;
+  font-size:0.64rem;
+  font-weight:700;
+  letter-spacing:0.08em;
+  line-height:1.35;
+  text-transform:uppercase;
+}
+
+.footer-build-mark{
+  display:block;
+  width:40px;
+  height:auto;
+  flex:0 0 auto;
+  opacity:0.58;
+}
+
+.footer-build-text{
+  display:block;
+}
 @media(max-width:920px){
   .nav{display:none}
   .logo img{width:347px;max-width:38vw;max-height:49px}
@@ -104,6 +132,10 @@ footer div{flex:0 0 100%}.footer-separator{color:rgba(226,195,154,.72)}
   <a href="/impressum.html#impressum">Impressum</a>
   <span class="footer-separator" aria-hidden="true">·</span>
   <a href="/impressum.html#datenschutz">Datenschutz</a>
+  <div class="footer-build" aria-label="Build-Stand">
+    <span class="footer-build-text">Build 2026.06.04.1632</span>
+    <img class="footer-build-mark" src="/assets/brand/build-dog.png" alt="" width="260" height="252" loading="lazy" decoding="async">
+  </div>
 </footer>
 </body>
 </html>

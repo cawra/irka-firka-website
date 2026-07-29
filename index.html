@@ -14,7 +14,7 @@
 
 <link rel="stylesheet" href="assets/fonts/inter/inter.css">
 <link rel="stylesheet" href="assets/fontawesome/css/all.min.css">
-<link rel="stylesheet" href="assets/css/site-shared.css">
+<link rel="stylesheet" href="assets/css/site-shared.css?v=20260729-pattern">
 
 <style>
 *{
@@ -37,6 +37,7 @@ html{
 
 body{
   font-family:'Inter',sans-serif;
+  background-color:#0f0b09;
   background:
     linear-gradient(
       180deg,
@@ -646,6 +647,46 @@ section[id]{
 .contact-card textarea::placeholder,
 .contact-card input::placeholder{
   color:rgba(198,182,168,0.66);
+}
+
+.captcha-check{
+  margin-top:24px;
+  padding:18px;
+  border-radius:24px;
+  background:rgba(226,195,154,0.07);
+  border:1px solid rgba(226,195,154,0.16);
+}
+
+.captcha-row{
+  display:grid;
+  grid-template-columns:minmax(90px,1fr) minmax(100px,120px);
+  gap:14px;
+  align-items:center;
+}
+
+.captcha-row input{
+  padding:16px;
+}
+
+.captcha-question{
+  color:var(--text);
+  font-weight:800;
+  font-size:1.08rem;
+  letter-spacing:0.04em;
+}
+
+.captcha-check .captcha-help{
+  margin:10px 0 0;
+  font-size:0.86rem;
+  line-height:1.55;
+}
+
+.spam-trap{
+  position:absolute !important;
+  left:-10000px !important;
+  width:1px !important;
+  height:1px !important;
+  overflow:hidden !important;
 }
 
 .contact-card p{
@@ -1453,6 +1494,18 @@ footer div{
     margin-bottom:12px;
   }
 
+  #kontakt .call-button,
+  #kontakt .call-button:hover,
+  #kontakt .call-button:active{
+    -webkit-appearance:none;
+    appearance:none;
+    background:#67cf86;
+    background-image:none;
+    border:0;
+    box-shadow:none;
+    transform:none;
+  }
+
   #kontakt .found-reveal .call-note{
     margin-top:10px;
     font-size:0.84rem;
@@ -1621,6 +1674,19 @@ footer div{
 }
 
 @media(max-width:430px){
+  #kontakt .captcha-row{
+    grid-template-columns:minmax(0,1fr) 94px;
+    gap:10px;
+  }
+
+  #kontakt .captcha-row input{
+    min-width:0;
+    padding:12px 9px;
+    font-size:0.78rem;
+    letter-spacing:-0.01em;
+    text-align:center;
+  }
+
   .header-inner{
     gap:10px;
     padding:7px 14px;
@@ -1786,6 +1852,15 @@ footer div{
 
             <form class="contact-card" id="found-form" method="post" action="kontakt.php">
 
+              <div class="spam-trap" aria-hidden="true">
+                <label for="website">Website</label>
+                <input id="website"
+                       name="website"
+                       type="text"
+                       tabindex="-1"
+                       autocomplete="off">
+              </div>
+
               <label for="found-message" id="message-label">Nachricht</label>
 
               <textarea id="found-message"
@@ -1804,6 +1879,31 @@ footer div{
                      maxlength="1000"
                      autocomplete="on">
 
+              <div class="captcha-check">
+                <label for="captcha-answer" id="captcha-label">Kurzer Sicherheitscheck</label>
+                <div class="captcha-row">
+                  <span class="captcha-question"
+                        id="captcha-question"
+                        aria-live="polite">–</span>
+                  <input id="captcha-answer"
+                         name="captcha_answer"
+                         type="text"
+                         inputmode="numeric"
+                         pattern="[0-9]*"
+                         maxlength="2"
+                         placeholder="Ergebnis"
+                         autocomplete="off"
+                         required
+                         aria-describedby="captcha-help">
+                </div>
+                <p class="captcha-help" id="captcha-help">
+                  Bitte löse die einfache Aufgabe, damit wir wissen, dass du kein Spam-Bot bist.
+                </p>
+                <input id="captcha-first" name="captcha_first" type="hidden">
+                <input id="captcha-second" name="captcha_second" type="hidden">
+                <input id="form-started-at" name="form_started_at" type="hidden">
+              </div>
+
               <div class="location-note" id="location-note">
                 Der Standort wird nur übertragen, wenn du der Freigabe ausdrücklich zustimmst.
               </div>
@@ -1820,7 +1920,8 @@ footer div{
 
                 <button class="button"
                         type="submit"
-                        id="send-button">
+                        id="send-button"
+                        disabled>
                   <i class="fa-solid fa-envelope"></i>
                   <span id="send-button-text">Nachricht senden</span>
                 </button>
@@ -2194,7 +2295,7 @@ footer div{
   <span class="footer-separator" aria-hidden="true">·</span>
   <a href="impressum.html#datenschutz" id="footer-privacy">Datenschutz</a>
   <div class="footer-build" aria-label="Build-Stand">
-    <span class="footer-build-text">Build 2026.06.04.1940</span>
+    <span class="footer-build-text">Build 2026.07.29.1810</span>
     <img class="footer-build-mark" src="assets/brand/build-dog.png" alt="" width="260" height="252" loading="lazy" decoding="async">
   </div>
 </footer>
@@ -2303,6 +2404,10 @@ const translations = {
     messagePlaceholder:"Schreibe hier bitte kurz, wo und wann du Irka‑Firka gesehen oder gefunden hast.",
     foundContactLabel:"Kontakt für Rückfragen",
     foundContactPlaceholder:"Optional: Name, Mail, Telefon",
+    captchaLabel:"Kurzer Sicherheitscheck",
+    captchaPlaceholder:"Ergebnis",
+    captchaHelp:"Bitte löse die einfache Aufgabe, damit wir wissen, dass du kein Spam-Bot bist.",
+    captchaError:"Die Antwort war nicht richtig oder die Aufgabe ist abgelaufen. Bitte löse die neue Aufgabe.",
     locationNote:"Der Standort wird nur übertragen, wenn du der Freigabe ausdrücklich zustimmst.",
     privacyNote:'Mit dem Absenden des Formulars werden die eingegebenen Daten zur Bearbeitung deiner Nachricht verarbeitet. Weitere Informationen findest du in der <a href="impressum.html#datenschutz">Datenschutzerklärung</a>.',
     locationButton:"Standort teilen",
@@ -2419,6 +2524,10 @@ const translations = {
     messagePlaceholder:"Please briefly describe where and when you saw or found Irka‑Firka.",
     foundContactLabel:"Contact for replies",
     foundContactPlaceholder:"Optional: name, mail, phone",
+    captchaLabel:"Quick security check",
+    captchaPlaceholder:"Answer",
+    captchaHelp:"Please solve this simple question so we know you are not a spam bot.",
+    captchaError:"The answer was incorrect or the question expired. Please solve the new question.",
     locationNote:"The location is only transmitted if you explicitly allow it.",
     privacyNote:'By submitting this form, the data entered will be processed in order to handle your message. You can find more information in the <a href="impressum.html#datenschutz">privacy policy</a>.',
     locationButton:"Share location",
@@ -2710,8 +2819,32 @@ function shareLocation(){
 }
 
 const foundForm = document.getElementById("found-form");
+let captchaReady = false;
+
+function createCaptcha(){
+  if(!foundForm) return;
+
+  const question = document.getElementById("captcha-question");
+  const answer = document.getElementById("captcha-answer");
+  const firstField = document.getElementById("captcha-first");
+  const secondField = document.getElementById("captcha-second");
+  const startedAtField = document.getElementById("form-started-at");
+  const button = document.getElementById("send-button");
+  const firstNumber = Math.floor(Math.random() * 8) + 2;
+  const secondNumber = Math.floor(Math.random() * 8) + 2;
+
+  question.innerText = `${firstNumber} + ${secondNumber} = ?`;
+  answer.value = "";
+  firstField.value = String(firstNumber);
+  secondField.value = String(secondNumber);
+  startedAtField.value = String(Math.floor(Date.now() / 1000));
+  captchaReady = true;
+  button.disabled = false;
+}
 
 if(foundForm){
+  createCaptcha();
+
   foundForm.addEventListener("submit", async function(event){
     event.preventDefault();
 
@@ -2720,6 +2853,16 @@ if(foundForm){
     const button = document.getElementById("send-button");
     const buttonText = document.getElementById("send-button-text");
     const formData = new FormData(foundForm);
+
+    if(!captchaReady){
+      status.innerHTML = `
+        <div class="status-message status-error">
+          ${t.captchaError}
+        </div>
+      `;
+      createCaptcha();
+      return;
+    }
 
     button.disabled = true;
     buttonText.innerText = t.sending;
@@ -2760,11 +2903,15 @@ if(foundForm){
         locationAdded = false;
         locationRequestInProgress = false;
         resetLocationButton();
+        createCaptcha();
 
       } else {
+        if(result.error_code === "captcha_invalid"){
+          createCaptcha();
+        }
         status.innerHTML = `
           <div class="status-message status-error">
-            ${result.message || t.sendError}
+            ${result.error_code === "captcha_invalid" ? t.captchaError : (result.message || t.sendError)}
           </div>
         `;
       }
@@ -2779,7 +2926,7 @@ if(foundForm){
       `;
     }
 
-    button.disabled = false;
+    button.disabled = !captchaReady;
     buttonText.innerText = t.sendButton;
   });
 }
@@ -2843,6 +2990,9 @@ function setLanguage(lang){
   document.getElementById("found-message").placeholder = t.messagePlaceholder;
   document.getElementById("found-contact-label").innerText = t.foundContactLabel;
   document.getElementById("found-contact").placeholder = t.foundContactPlaceholder;
+  document.getElementById("captcha-label").innerText = t.captchaLabel;
+  document.getElementById("captcha-answer").placeholder = t.captchaPlaceholder;
+  document.getElementById("captcha-help").innerText = t.captchaHelp;
   document.getElementById("location-note").innerText = t.locationNote;
   document.getElementById("found-privacy-note").innerHTML = t.privacyNote;
   document.getElementById("send-button-text").innerText = t.sendButton;

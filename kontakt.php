@@ -1,35 +1,68 @@
 <?php
 
 header('Content-Type: application/json; charset=utf-8');
+header('Cache-Control: no-store, no-cache, must-revalidate, max-age=0');
+header('X-Content-Type-Options: nosniff');
 
-if ($_SERVER['REQUEST_METHOD'] !== 'POST') {
-    http_response_code(405);
-    echo json_encode([
-        'success' => false,
-        'message' => 'Ungültige Anfrage.'
-    ]);
+function jsonResponse(bool $success, string $message, int $status = 200, array $extra = []): void
+{
+    http_response_code($status);
+    echo json_encode(array_merge([
+        'success' => $success,
+        'message' => $message
+    ], $extra));
     exit;
 }
 
-$message = trim($_POST['message'] ?? '');
-$contact = trim($_POST['contact'] ?? '');
+function postString(string $key): string
+{
+    $value = $_POST[$key] ?? '';
+    return is_string($value) ? trim($value) : '';
+}
+
+if ($_SERVER['REQUEST_METHOD'] !== 'POST') {
+    header('Allow: POST');
+    jsonResponse(false, 'Ungültige Anfrage.', 405);
+}
+
+$message = postString('message');
+$contact = postString('contact');
+$website = postString('website');
+$captchaFirst = postString('captcha_first');
+$captchaSecond = postString('captcha_second');
+$captchaAnswer = postString('captcha_answer');
+$formStartedAt = postString('form_started_at');
+
+// Bots füllen dieses für Menschen unsichtbare Feld häufig automatisch aus.
+if ($website !== '') {
+    jsonResponse(true, 'Nachricht erfolgreich gesendet.');
+}
+
+$now = time();
+$firstNumber = (int) $captchaFirst;
+$secondNumber = (int) $captchaSecond;
+$startedAt = (int) $formStartedAt;
+
+$challengeIsValid = preg_match('/^[2-9]$/', $captchaFirst)
+    && preg_match('/^[2-9]$/', $captchaSecond)
+    && preg_match('/^\d{1,2}$/', $captchaAnswer)
+    && preg_match('/^\d{9,11}$/', $formStartedAt)
+    && $startedAt <= $now - 2
+    && $startedAt >= $now - 7200
+    && (int) $captchaAnswer === $firstNumber + $secondNumber;
+
+if (!$challengeIsValid) {
+    jsonResponse(false, 'Bitte löse die neue Sicherheitsfrage.', 400, [
+        'error_code' => 'captcha_invalid'
+    ]);
+}
 
 if (empty($message)) {
-    http_response_code(400);
-    echo json_encode([
-        'success' => false,
-        'message' => 'Bitte eine Nachricht eingeben.'
-    ]);
-    exit;
+    jsonResponse(false, 'Bitte eine Nachricht eingeben.', 400);
 }
 
 if (mb_strlen($message) > 5000 || mb_strlen($contact) > 1000) {
-    http_response_code(400);
-    echo json_encode([
-        'success' => false,
-        'message' => 'Die Eingabe ist zu lang.'
-    ]);
-    exit;
+    jsonResponse(false, 'Die Eingabe ist zu lang.', 400);
 }
 
 $to = 'hallo@irkafirka.de';
@@ -66,14 +99,7 @@ $success = mail(
 );
 
 if ($success) {
-    echo json_encode([
-        'success' => true,
-        'message' => 'Nachricht erfolgreich gesendet.'
-    ]);
+    jsonResponse(true, 'Nachricht erfolgreich gesendet.');
 } else {
-    http_response_code(500);
-    echo json_encode([
-        'success' => false,
-        'message' => 'Versand fehlgeschlagen.'
-    ]);
+    jsonResponse(false, 'Versand fehlgeschlagen.', 500);
 }

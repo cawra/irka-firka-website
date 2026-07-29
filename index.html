@@ -29,7 +29,7 @@
   --muted:#c6b6a8;
   --accent:#e2c39a;
   --accent-dark:#b98d62;
-  --fur-pattern:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='240' height='180' viewBox='0 0 240 180'%3E%3Cg fill='none' stroke='%23e2c39a' stroke-opacity='.038' stroke-width='.9' stroke-linecap='round'%3E%3Cpath d='M-35 5C8-19 38 19 72 7S126-11 160 12 214 25 275-3'/%3E%3Cpath d='M-38 27C4 2 39 39 75 28S129 8 164 31 218 44 278 18'/%3E%3Cpath d='M-34 49C10 24 43 61 78 50S132 30 168 53 220 66 275 41'/%3E%3Cpath d='M-39 71C3 46 37 83 73 72S128 52 162 75 217 88 279 62'/%3E%3Cpath d='M-35 93C9 68 41 105 77 94S131 74 166 97 221 110 276 85'/%3E%3Cpath d='M-38 115C4 90 39 127 74 116S129 96 164 119 218 132 278 106'/%3E%3Cpath d='M-34 137C10 112 43 149 78 138S132 118 168 141 220 154 275 129'/%3E%3Cpath d='M-39 159C3 134 37 171 73 160S128 140 162 163 217 176 279 150'/%3E%3Cpath d='M-35 181C9 156 41 193 77 182S131 162 166 185 221 198 276 173'/%3E%3C/g%3E%3C/svg%3E");
+  --fur-pattern:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='240' height='180' viewBox='0 0 240 180'%3E%3Cg fill='none' stroke='%23e2c39a' stroke-opacity='.03' stroke-width='.9' stroke-linecap='round'%3E%3Cpath d='M-35 5C8-19 38 19 72 7S126-11 160 12 214 25 275-3'/%3E%3Cpath d='M-38 27C4 2 39 39 75 28S129 8 164 31 218 44 278 18'/%3E%3Cpath d='M-34 49C10 24 43 61 78 50S132 30 168 53 220 66 275 41'/%3E%3Cpath d='M-39 71C3 46 37 83 73 72S128 52 162 75 217 88 279 62'/%3E%3Cpath d='M-35 93C9 68 41 105 77 94S131 74 166 97 221 110 276 85'/%3E%3Cpath d='M-38 115C4 90 39 127 74 116S129 96 164 119 218 132 278 106'/%3E%3Cpath d='M-34 137C10 112 43 149 78 138S132 118 168 141 220 154 275 129'/%3E%3Cpath d='M-39 159C3 134 37 171 73 160S128 140 162 163 217 176 279 150'/%3E%3Cpath d='M-35 181C9 156 41 193 77 182S131 162 166 185 221 198 276 173'/%3E%3C/g%3E%3C/svg%3E");
 }
 
 html{
@@ -41,6 +41,7 @@ body{
   background-color:#0f0b09;
   background-image:
     var(--fur-pattern),
+    var(--fur-pattern),
     linear-gradient(
       180deg,
       #3a2a20 0%,
@@ -49,9 +50,9 @@ body{
       #1a120f 72%,
       #0f0b09 100%
     );
-  background-position:center top,center top;
-  background-repeat:repeat,no-repeat;
-  background-size:220px auto,100% 100%;
+  background-position:center top,calc(50% + 13px) 11px,center top;
+  background-repeat:repeat,repeat,no-repeat;
+  background-size:220px auto,220px auto,100% 100%;
   color:var(--text);
   line-height:1.7;
   overflow-x:hidden;
@@ -62,6 +63,7 @@ body{
   body{
     background-image:
       var(--fur-pattern),
+      var(--fur-pattern),
       linear-gradient(
         180deg,
         #463125 0%,
@@ -70,7 +72,8 @@ body{
         #1c1410 70%,
         #0f0b09 100%
       );
-    background-size:260px auto,100% 100%;
+    background-position:center top,calc(50% + 16px) 13px,center top;
+    background-size:260px auto,260px auto,100% 100%;
   }
 }
 
@@ -2302,7 +2305,7 @@ footer div{
   <span class="footer-separator" aria-hidden="true">·</span>
   <a href="impressum.html#datenschutz" id="footer-privacy">Datenschutz</a>
   <div class="footer-build" aria-label="Build-Stand">
-    <span class="footer-build-text">Build 2026.07.29.1725</span>
+    <span class="footer-build-text">Build 2026.07.29.1731</span>
     <img class="footer-build-mark" src="assets/brand/build-dog.png" alt="" width="260" height="252" loading="lazy" decoding="async">
   </div>
 </footer>

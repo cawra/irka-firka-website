@@ -1,3 +1,31 @@
+:root{
+  --fur-pattern:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='240' height='180' viewBox='0 0 240 180'%3E%3Cg fill='none' stroke='%23e2c39a' stroke-opacity='.03' stroke-width='.9' stroke-linecap='round'%3E%3Cpath d='M-35 5C8-19 38 19 72 7S126-11 160 12 214 25 275-3'/%3E%3Cpath d='M-38 27C4 2 39 39 75 28S129 8 164 31 218 44 278 18'/%3E%3Cpath d='M-34 49C10 24 43 61 78 50S132 30 168 53 220 66 275 41'/%3E%3Cpath d='M-39 71C3 46 37 83 73 72S128 52 162 75 217 88 279 62'/%3E%3Cpath d='M-35 93C9 68 41 105 77 94S131 74 166 97 221 110 276 85'/%3E%3Cpath d='M-38 115C4 90 39 127 74 116S129 96 164 119 218 132 278 106'/%3E%3Cpath d='M-34 137C10 112 43 149 78 138S132 118 168 141 220 154 275 129'/%3E%3Cpath d='M-39 159C3 134 37 171 73 160S128 140 162 163 217 176 279 150'/%3E%3Cpath d='M-35 181C9 156 41 193 77 182S131 162 166 185 221 198 276 173'/%3E%3C/g%3E%3C/svg%3E");
+}
+
+body{
+  position:relative;
+  isolation:isolate;
+}
+
+body::before{
+  content:"";
+  position:fixed;
+  inset:0;
+  z-index:-1;
+  pointer-events:none;
+  background-image:var(--fur-pattern),var(--fur-pattern);
+  background-position:center top,calc(50% + 13px) 11px;
+  background-repeat:repeat,repeat;
+  background-size:220px auto,220px auto;
+}
+
+@media(min-width:921px){
+  body::before{
+    background-position:center top,calc(50% + 16px) 13px;
+    background-size:260px auto,260px auto;
+  }
+}
+
 html{
   scroll-padding-top:120px;
 }

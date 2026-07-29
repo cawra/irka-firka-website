@@ -1493,6 +1493,18 @@ footer div{
     margin-bottom:12px;
   }
 
+  #kontakt .call-button,
+  #kontakt .call-button:hover,
+  #kontakt .call-button:active{
+    -webkit-appearance:none;
+    appearance:none;
+    background:#67cf86;
+    background-image:none;
+    border:0;
+    box-shadow:none;
+    transform:none;
+  }
+
   #kontakt .found-reveal .call-note{
     margin-top:10px;
     font-size:0.84rem;
@@ -1661,6 +1673,19 @@ footer div{
 }
 
 @media(max-width:430px){
+  #kontakt .captcha-row{
+    grid-template-columns:minmax(0,1fr) 94px;
+    gap:10px;
+  }
+
+  #kontakt .captcha-row input{
+    min-width:0;
+    padding:12px 9px;
+    font-size:0.78rem;
+    letter-spacing:-0.01em;
+    text-align:center;
+  }
+
   .header-inner{
     gap:10px;
     padding:7px 14px;
@@ -2269,7 +2294,7 @@ footer div{
   <span class="footer-separator" aria-hidden="true">·</span>
   <a href="impressum.html#datenschutz" id="footer-privacy">Datenschutz</a>
   <div class="footer-build" aria-label="Build-Stand">
-    <span class="footer-build-text">Build 2026.07.29.1619</span>
+    <span class="footer-build-text">Build 2026.07.29.1633</span>
     <img class="footer-build-mark" src="assets/brand/build-dog.png" alt="" width="260" height="252" loading="lazy" decoding="async">
   </div>
 </footer>
